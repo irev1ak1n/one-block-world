@@ -793,14 +793,188 @@
  },
  {
   "scenario": "end",
-  "check": "info",
+  "check": "distribution delivered 12 End portal frames and 12 Eyes of Ender",
   "passed": true,
-  "detail": "inventory: [[36, 'ender_eye', 12]]"
+  "detail": "(12, 12)"
  },
  {
   "scenario": "end",
-  "check": "scenario completed without an unexpected error",
-  "passed": false,
-  "detail": "TimeoutError('timed out waiting for 12 frames and 12 eyes')"
+  "check": "all 12 frames placed by the player",
+  "passed": true,
+  "detail": "12"
+ },
+ {
+  "scenario": "end",
+  "check": "all 12 frames filled with Eyes of Ender",
+  "passed": true,
+  "detail": "12"
+ },
+ {
+  "scenario": "end",
+  "check": "portal interior is active (9 end_portal blocks)",
+  "passed": true,
+  "detail": ""
+ },
+ {
+  "scenario": "end",
+  "check": "player entered the End through the portal",
+  "passed": true,
+  "detail": "minecraft:the_end"
+ },
+ {
+  "scenario": "end",
+  "check": "arrival: on the obsidian platform at the vanilla spawn point",
+  "passed": true,
+  "detail": "(100.5, 49.0, 0.5)"
+ },
+ {
+  "scenario": "end",
+  "check": "arrival: not falling",
+  "passed": true,
+  "detail": "(100.5, 49.0, 0.5)"
+ },
+ {
+  "scenario": "end",
+  "check": "info",
+  "passed": true,
+  "detail": "End blocks after arrival (chunks -6..12 x -6..6): {'minecraft:end_stone': 16, 'minecraft:bedrock': 41, 'minecraft:wall_torch': 4, 'minecraft:obsidian': 25}"
+ },
+ {
+  "scenario": "end",
+  "check": "5x5 obsidian arrival platform, one block thick",
+  "passed": true,
+  "detail": "(25, [48])"
+ },
+ {
+  "scenario": "end",
+  "check": "info",
+  "passed": true,
+  "detail": "platform y level [48]"
+ },
+ {
+  "scenario": "end",
+  "check": "no other obsidian (no towers, no cages)",
+  "passed": true,
+  "detail": "[]"
+ },
+ {
+  "scenario": "end",
+  "check": "no End island: the only end stone is the fountain's own base",
+  "passed": true,
+  "detail": "16"
+ },
+ {
+  "scenario": "end",
+  "check": "no crystals or cage blocks",
+  "passed": true,
+  "detail": ""
+ },
+ {
+  "scenario": "end",
+  "check": "info",
+  "passed": true,
+  "detail": "bedrock at [(-3, 64, -1), (-3, 64, 0), (-3, 64, 1), (-2, 63, -1), (-2, 63, 0), (-2, 63, 1), (-2, 64, -2), (-2, 64, 2), (-1, 63, -2), (-1, 63, -1), (-1, 63, 0), (-1, 63, 1), (-1, 63, 2), (-1, 64, -3), (-1, 64, 3), (0, 63, -2), (0, 63, -1), (0, 63, 0), (0, 63, 1), (0, 63, 2), (0, 64, -3), (0, 64, 0), (0, 64, 3), (0, 65, 0), (0, 66, 0), (0, 67, 0), (1, 63, -2), (1, 63, -1), (1, 63, 0), (1, 63, 1)]"
+ },
+ {
+  "scenario": "end",
+  "check": "central exit portal fountain exists (bedrock)",
+  "passed": true,
+  "detail": "41"
+ },
+ {
+  "scenario": "end",
+  "check": "fountain is centred on x=0, z=0",
+  "passed": true,
+  "detail": "[(-1, 63, -2), (-2, 63, -1), (-1, 63, -1), (-1, 64, -3), (-2, 64, -2)]"
+ },
+ {
+  "scenario": "end",
+  "check": "exactly one Ender Dragon",
+  "passed": true,
+  "detail": "1"
+ },
+ {
+  "scenario": "end",
+  "check": "dragon has full health at the start",
+  "passed": true,
+  "detail": "200.0"
+ },
+ {
+  "scenario": "end",
+  "check": "info",
+  "passed": true,
+  "detail": "dragon phases seen: [0, 2, 3, 8]; the player's lowest health: 20.0"
+ },
+ {
+  "scenario": "end",
+  "check": "dragon moves through several phases",
+  "passed": true,
+  "detail": "[0, 2, 3, 8]"
+ },
+ {
+  "scenario": "end",
+  "check": "dragon takes damage",
+  "passed": true,
+  "detail": "(200.0, 196.5, 'System chat: Applied 10.0 damage to Ender Dragon')"
+ },
+ {
+  "scenario": "end",
+  "check": "the dragon dies (death animation finishes and it is removed)",
+  "passed": true,
+  "detail": ""
+ },
+ {
+  "scenario": "end",
+  "check": "player received experience from the dragon",
+  "passed": true,
+  "detail": "System chat: Alice has the following entity data: 48"
+ },
+ {
+  "scenario": "end",
+  "check": "info",
+  "passed": true,
+  "detail": "XP orbs still around: 0; server says: System chat: Alice has the following entity data: 48; bot level 48"
+ },
+ {
+  "scenario": "end",
+  "check": "info",
+  "passed": true,
+  "detail": "End blocks after the kill: {'minecraft:end_stone': 16, 'minecraft:end_portal': 20, 'minecraft:wall_torch': 4, 'minecraft:end_gateway': 1, 'minecraft:obsidian': 50, 'minecraft:dragon_egg': 1}"
+ },
+ {
+  "scenario": "end",
+  "check": "exit portal is active after the kill",
+  "passed": true,
+  "detail": "20"
+ },
+ {
+  "scenario": "end",
+  "check": "dragon egg appeared",
+  "passed": true,
+  "detail": "1"
+ },
+ {
+  "scenario": "end",
+  "check": "the win-game (credits) screen is triggered by the exit portal",
+  "passed": true,
+  "detail": ""
+ },
+ {
+  "scenario": "end",
+  "check": "after the credits the player is back in the Overworld",
+  "passed": true,
+  "detail": "minecraft:overworld"
+ },
+ {
+  "scenario": "end",
+  "check": "returns to the world spawn area (vanilla respawn picks a solid column near the start)",
+  "passed": true,
+  "detail": "(32.5, 65.0, 86.5)"
+ },
+ {
+  "scenario": "end",
+  "check": "no errors or exceptions in the server log",
+  "passed": true,
+  "detail": "[]"
  }
 ]

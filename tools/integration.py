@@ -777,6 +777,7 @@ def sc_end():
 
         # build the ring: frames face inward because the player looks outward from the centre
         server.command(f"fill {cx - 4} 64 {cz - 4} {cx + 4} 64 {cz + 4} stone")
+        server.command(f"forceload add {cx - 8} {cz - 8} {cx + 8} {cz + 8}")
         server.command(f"tp Alice {cx + 0.5} 65 {cz + 0.5}")
         time.sleep(1)
         bot.call("equip", item="end_portal_frame")
@@ -822,8 +823,8 @@ def sc_end():
         note(f"platform y level {sorted({p[1] for p in platform})}")
         others = [p for p in obs if p not in platform]
         check("no other obsidian (no towers, no cages)", not others, others[:5])
-        end_stone = counts.get("minecraft:end_stone", 0)
-        check("no End island, no end stone anywhere", end_stone == 0, end_stone)
+        stones = positions.get("minecraft:end_stone", [])
+        check("no End island: the only end stone is the fountain's own base", all(abs(p[0]) <= 4 and abs(p[2]) <= 4 for p in stones), len(stones))
         check("no crystals or cage blocks", entity_count(server, "@e[type=end_crystal]", END) == 0 and counts.get("minecraft:iron_bars", 0) == 0)
         bed = positions.get("minecraft:bedrock", [])
         note(f"bedrock at {sorted(bed)[:30]}")
@@ -831,6 +832,83 @@ def sc_end():
         check("fountain is centred on x=0, z=0", all(abs(b[0]) <= 3 and abs(b[2]) <= 3 for b in bed), bed[:5])
         check("exactly one Ender Dragon", wait_until(lambda: entity_count(server, "@e[type=ender_dragon]", END) >= 1, 60, what="dragon") and
               entity_count(server, "@e[type=ender_dragon]", END) == 1, entity_count(server, "@e[type=ender_dragon]", END))
+
+        # the fight itself
+        def dragon_data(path):
+            return server.text(f"execute in {END} run data get entity @e[type=ender_dragon,limit=1] {path}")
+
+        def number(text):
+            found = re.findall(r"(-?\d+(?:\.\d+)?)[dfLb]?\]?$", text.strip())
+            return float(found[-1]) if found else None
+
+        server.command(f"execute in {END} run effect give Alice minecraft:resistance 1000 3 true")
+        phases, health_low = set(), 20.0
+        hp_before = number(dragon_data("Health"))
+        check("dragon has full health at the start", hp_before is not None and hp_before >= 199, hp_before)
+        for _ in range(8):
+            server.send("tick sprint 400")
+            server.wait_for(r"Sprint completed", 300)
+            phase = number(dragon_data("DragonPhase"))
+            if phase is not None:
+                phases.add(int(phase))
+            hp = bot.state()["health"]
+            health_low = min(health_low, hp)
+            if hp <= 0:
+                bot.call("respawn")
+                break
+        note(f"dragon phases seen: {sorted(phases)}; the player's lowest health: {health_low}")
+        check("dragon moves through several phases", len(phases) >= 2, sorted(phases))
+        if bot.state()["health"] <= 0 or not bot_dim(bot).endswith("the_end"):
+            server.command(f"execute in {END} run tp Alice 100.5 49 0.5")
+            time.sleep(2)
+        out = server.text(f"execute in {END} run damage @e[type=ender_dragon,limit=1] 10 minecraft:player_attack by Alice")
+        time.sleep(1)
+        hp_after = number(dragon_data("Health"))
+        check("dragon takes damage", hp_after is not None and hp_after < hp_before, (hp_before, hp_after, out))
+
+        # freeze time, put a platform under the dragon so the XP orbs reach the player, then kill it
+        server.command("tick freeze")
+        dpos = re.findall(r"-?\d+\.\d+", dragon_data("Pos"))
+        dx, dy, dz = (float(v) for v in dpos[:3])
+        plat = (int(dx) - 2, max(int(dy) - 4, 5), int(dz) - 2)
+        server.command(f"execute in {END} run forceload add {plat[0]} {plat[2]} {plat[0] + 4} {plat[2] + 4}")
+        time.sleep(1)
+        server.command(f"execute in {END} run fill {plat[0]} {plat[1]} {plat[2]} {plat[0] + 4} {plat[1]} {plat[2] + 4} obsidian")
+        server.command(f"execute in {END} run tp Alice {plat[0] + 2.5} {plat[1] + 1} {plat[2] + 2.5}")
+        time.sleep(1)
+        server.command(f"execute in {END} run effect give Alice minecraft:resistance 1000 4 true")
+        server.command(f"execute in {END} run data modify entity @e[type=ender_dragon,limit=1] Health set value 0f")
+        server.command("tick unfreeze")
+        server.send("tick sprint 700")
+        server.wait_for(r"Sprint completed", 300)
+        time.sleep(2)
+        check("the dragon dies (death animation finishes and it is removed)", entity_count(server, "@e[type=ender_dragon]", END) == 0)
+        xp_server = server.text("data get entity Alice XpLevel")
+        check("player received experience from the dragon", number(xp_server) is not None and number(xp_server) > 0, xp_server)
+        note(f"XP orbs still around: {entity_count(server, '@e[type=experience_orb]', END)}; server says: {xp_server}; bot level {bot.state()['xpLevel']}")
+        save(server)
+        counts, positions = non_air(read_dim(server, END))
+        note(f"End blocks after the kill: { {k: v for k, v in counts.items() if k != 'minecraft:bedrock'} }")
+        portal = positions.get("minecraft:end_portal", [])
+        check("exit portal is active after the kill", len(portal) >= 9, len(portal))
+        check("dragon egg appeared", counts.get("minecraft:dragon_egg", 0) == 1, counts.get("minecraft:dragon_egg", 0))
+
+        # leave through the exit portal: credits (win game), then back in the Overworld
+        if portal:
+            px, py, pz = min(portal, key=lambda b: abs(b[0]) + abs(b[2]) + (b[1] < 60) * 100)
+            server.command(f"execute in {END} run tp Alice {px + 0.5} {py} {pz + 0.5}")
+            wait_until(lambda: bot.event_count("win_game") >= 1, 30, what="credits")
+            check("the win-game (credits) screen is triggered by the exit portal", bot.event_count("win_game") >= 1)
+            time.sleep(2)
+            try:
+                wait_until(lambda: bot_dim(bot).endswith("overworld"), 15, what="return to the Overworld")
+            except TimeoutError:
+                note("the client had to be told to leave the credits screen a second time")
+                bot.call("respawn")
+                wait_until(lambda: bot_dim(bot).endswith("overworld"), 30, what="return to the Overworld")
+            check("after the credits the player is back in the Overworld", bot_dim(bot).endswith("overworld"), bot_dim(bot))
+            after = player_pos(server, "Alice")
+            check("returns to the world spawn area (vanilla respawn picks a solid column near the start)", after is not None and abs(after[0] - 24.5) < 15 and abs(after[2] - 88.5) < 15 and after[1] > 60, after)
 
         problems = log_problems(server)
         check("no errors or exceptions in the server log", not problems, problems[:3])
