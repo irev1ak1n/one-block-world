@@ -106,14 +106,25 @@ def log_problems(server):
     return bad
 
 
-def execute_ids(server, selector):
-    """Entity ids matching a selector, one per entity."""
-    out = server.text(f"execute as {selector} run data get entity @s id")
-    return re.findall(r'"(minecraft:[a-z_]+)"', out)
-
-
 def entity_count(server, selector):
-    return len(execute_ids(server, selector))
+    """Number of entities matching a selector."""
+    out = server.text(f"execute if entity {selector}")
+    found = re.search(r"Count: (\d+)", out)
+    return int(found.group(1)) if found else 0
+
+
+def entity_types(server, area, types):
+    """Counts per entity type for the given types inside the selector arguments of an area."""
+    counts = {}
+    for t in types:
+        n = entity_count(server, f"@e[type={t},{area}]")
+        if n:
+            counts[t] = n
+    return counts
+
+
+HOSTILE = ["zombie", "skeleton", "creeper", "spider", "enderman", "witch", "slime", "zombie_villager", "drowned",
+           "husk", "stray", "bogged", "cave_spider", "phantom", "pillager"]
 
 
 # ---------------------------------------------------------------- scenarios
@@ -194,7 +205,82 @@ def sc_generation():
         mod.kill()
 
 
-SCENARIOS = {"generation": sc_generation}
+def bot_dim(bot):
+    return bot.state()["dimension"]
+
+
+def sc_overworld():
+    """Single start block, first join, reconnect, death and respawn, restart persistence, mob spawning."""
+    server = start_server("it-overworld")
+    try:
+        wait_until(lambda: (server.world / "oneblock" / "state.json").exists(), 30, what="state file")
+        start = tuple(state(server)["startPos"])
+        bot = Bot("Alice", server)
+        wait_until(lambda: bot.state()["chunksReceived"] > 20, 60, what="chunks")
+        info = bot.state()
+        check("first join: survival mode", info["gameMode"] == "SURVIVAL", info["gameMode"])
+        x, y, z = info["position"]
+        check("first join: standing on the start block",
+              abs(x - (start[0] + .5)) < 1.5 and abs(z - (start[2] + .5)) < 1.5 and abs(y - (start[1] + 1)) < 1.5,
+              f"{info['position']} start={start}")
+        check("first join: start block is grass", bot.block(start)["name"] == "grass_block", bot.block(start))
+        check("player recorded as known", len(state(server)["knownPlayers"]) == 1, state(server)["knownPlayers"])
+
+        server.command("tp Alice 40.5 200 120.5")
+        time.sleep(1)
+        bot.quit()
+        bot = Bot("Alice", server)
+        time.sleep(2)
+        y2 = bot.state()["position"]
+        check("reconnect: not teleported back to the start block", y2[1] > 100 and abs(y2[0] - 40.5) < 3, y2)
+        check("reconnect: start block not placed again or moved", state(server)["startPos"] == list(start))
+
+        server.command("tp Alice %s 66 %s" % (start[0] + .5, start[2] + .5))
+        time.sleep(1)
+        server.command("kill Alice")
+        time.sleep(1)
+        bot.call("respawn")
+        wait_until(lambda: bot.state()["health"] > 0 and bot.state()["position"][1] < 70, 30, what="respawn")
+        time.sleep(1)
+        r = bot.state()["position"]
+        check("death: respawns on the start block (vanilla respawn)",
+              abs(r[0] - (start[0] + .5)) < 2 and abs(r[2] - (start[2] + .5)) < 2 and r[1] > start[1], r)
+        bot.quit()
+
+        # mob spawning on a player-built platform, 40+ blocks from the player
+        bot = Bot("Alice", server)
+        time.sleep(2)
+        server.command("difficulty normal")
+        sx, sz = start[0] + 40, start[2] - 16
+        server.command(f"fill {sx} {start[1]} {sz} {sx + 32} {start[1]} {sz + 32} stone")
+        server.command("time set midnight")
+        server.command("tick sprint 3000", 300)
+        time.sleep(8)
+        area = f"x={sx},y={start[1] + 1},z={sz},dx=32,dy=6,dz=32"
+        mobs = entity_types(server, area, HOSTILE)
+        total = entity_count(server, f"@e[type=!player,type=!item,type=!experience_orb,{area}]")
+        note(f"hostile mobs on the platform: {mobs}; all non-item entities: {total}")
+        check("natural hostile mobs spawn on a player-built platform in the void", sum(mobs.values()) > 0, mobs)
+        removed = server.text(f"setblock {start[0]} {start[1]} {start[2]} air")
+        check("start block removed by an operator", "Changed the block" in removed, removed)
+        bot.quit()
+
+        # restart persistence
+        server.stop()
+        server.start()
+        wait_until(lambda: "Done" in server.log_text(), 5)
+        forceload(server, OVERWORLD, 0, 4, 3, 7)
+        out = server.text(f"execute if block {start[0]} {start[1]} {start[2]} air")
+        check("restart: removed start block is not regenerated", "Test passed" in out, out)
+        check("restart: start position unchanged", state(server)["startPos"] == list(start))
+        problems = log_problems(server)
+        check("no errors or exceptions in the server log", not problems, problems[:3])
+        server.stop()
+    finally:
+        server.kill()
+
+
+SCENARIOS = {"generation": sc_generation, "overworld": sc_overworld}
 
 
 def main():

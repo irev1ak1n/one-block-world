@@ -1,0 +1,182 @@
+[
+ {
+  "scenario": "generation",
+  "check": "info",
+  "passed": true,
+  "detail": "reference chunks: overworld=361, the_nether=361, the_end=361"
+ },
+ {
+  "scenario": "generation",
+  "check": "state file written after first start",
+  "passed": true,
+  "detail": ""
+ },
+ {
+  "scenario": "generation",
+  "check": "start position recorded",
+  "passed": true,
+  "detail": "(24, 63, 88)"
+ },
+ {
+  "scenario": "generation",
+  "check": "overworld: exactly one non-air block in the loaded area",
+  "passed": true,
+  "detail": "{'minecraft:grass_block': 1}"
+ },
+ {
+  "scenario": "generation",
+  "check": "overworld: that block is a grass block at the recorded start position",
+  "passed": true,
+  "detail": "{'minecraft:grass_block': [(24, 63, 88)]}"
+ },
+ {
+  "scenario": "generation",
+  "check": "reference overworld really has terrain",
+  "passed": true,
+  "detail": "11609920"
+ },
+ {
+  "scenario": "generation",
+  "check": "nether: no blocks at all (no terrain, lava, bedrock or structures)",
+  "passed": true,
+  "detail": "{}"
+ },
+ {
+  "scenario": "generation",
+  "check": "reference nether really has terrain",
+  "passed": true,
+  "detail": "7537205"
+ },
+ {
+  "scenario": "generation",
+  "check": "end: no blocks before anyone arrives (no island, towers or crystals' bedrock)",
+  "passed": true,
+  "detail": "{}"
+ },
+ {
+  "scenario": "generation",
+  "check": "reference end really has an island",
+  "passed": true,
+  "detail": "983595"
+ },
+ {
+  "scenario": "generation",
+  "check": "overworld: biomes identical to vanilla",
+  "passed": true,
+  "detail": "8664 sections in 361 chunks compared, 0 differ"
+ },
+ {
+  "scenario": "generation",
+  "check": "overworld: structure starts and bounding boxes identical to vanilla",
+  "passed": true,
+  "detail": "1 starts: ['minecraft:mineshaft']"
+ },
+ {
+  "scenario": "generation",
+  "check": "the_nether: biomes identical to vanilla",
+  "passed": true,
+  "detail": "5776 sections in 361 chunks compared, 0 differ"
+ },
+ {
+  "scenario": "generation",
+  "check": "the_nether: structure starts and bounding boxes identical to vanilla",
+  "passed": true,
+  "detail": "0 starts: []"
+ },
+ {
+  "scenario": "generation",
+  "check": "the_end: biomes identical to vanilla",
+  "passed": true,
+  "detail": "5776 sections in 361 chunks compared, 0 differ"
+ },
+ {
+  "scenario": "generation",
+  "check": "the_end: structure starts and bounding boxes identical to vanilla",
+  "passed": true,
+  "detail": "0 starts: []"
+ },
+ {
+  "scenario": "generation",
+  "check": "no errors or exceptions in the server log",
+  "passed": true,
+  "detail": "[]"
+ },
+ {
+  "scenario": "overworld",
+  "check": "first join: survival mode",
+  "passed": true,
+  "detail": "SURVIVAL"
+ },
+ {
+  "scenario": "overworld",
+  "check": "first join: standing on the start block",
+  "passed": true,
+  "detail": "[24.5, 64.0, 88.5] start=(24, 63, 88)"
+ },
+ {
+  "scenario": "overworld",
+  "check": "first join: start block is grass",
+  "passed": true,
+  "detail": "{'name': 'grass_block', 'properties': {'snowy': 'false'}}"
+ },
+ {
+  "scenario": "overworld",
+  "check": "player recorded as known",
+  "passed": true,
+  "detail": "['10920508-d5d8-3eed-93d2-92f193afe7d7']"
+ },
+ {
+  "scenario": "overworld",
+  "check": "reconnect: not teleported back to the start block",
+  "passed": true,
+  "detail": "[40.5, 200.0, 120.5]"
+ },
+ {
+  "scenario": "overworld",
+  "check": "reconnect: start block not placed again or moved",
+  "passed": true,
+  "detail": ""
+ },
+ {
+  "scenario": "overworld",
+  "check": "death: respawns on the start block (vanilla respawn)",
+  "passed": true,
+  "detail": "[24.5, 64.0, 88.5]"
+ },
+ {
+  "scenario": "overworld",
+  "check": "info",
+  "passed": true,
+  "detail": "hostile mobs on the platform: {'zombie': 17, 'skeleton': 22, 'creeper': 17, 'spider': 13, 'enderman': 1}; all non-item entities: 70"
+ },
+ {
+  "scenario": "overworld",
+  "check": "natural hostile mobs spawn on a player-built platform in the void",
+  "passed": true,
+  "detail": "{'zombie': 17, 'skeleton': 22, 'creeper': 17, 'spider': 13, 'enderman': 1}"
+ },
+ {
+  "scenario": "overworld",
+  "check": "start block removed by an operator",
+  "passed": true,
+  "detail": "System chat: Changed the block at 24, 63, 88"
+ },
+ {
+  "scenario": "overworld",
+  "check": "restart: removed start block is not regenerated",
+  "passed": true,
+  "detail": "System chat: Test passed"
+ },
+ {
+  "scenario": "overworld",
+  "check": "restart: start position unchanged",
+  "passed": true,
+  "detail": ""
+ },
+ {
+  "scenario": "overworld",
+  "check": "no errors or exceptions in the server log",
+  "passed": true,
+  "detail": "[]"
+ }
+]
