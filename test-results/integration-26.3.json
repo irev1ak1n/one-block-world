@@ -646,5 +646,149 @@
   "check": "no errors or exceptions in the server log",
   "passed": true,
   "detail": "[]"
+ },
+ {
+  "scenario": "nether_biomes",
+  "check": "info",
+  "passed": true,
+  "detail": "biome at the netherrack platform: nether_wastes"
+ },
+ {
+  "scenario": "nether_biomes",
+  "check": "info",
+  "passed": true,
+  "detail": "trial netherrack at (-5, 64, 25, 13, 43): player at (53.5, 65.0, 25.5), entities in dimension 70"
+ },
+ {
+  "scenario": "nether_biomes",
+  "check": "info",
+  "passed": true,
+  "detail": "nether_wastes: spawned {'piglin': 13, 'zombified_piglin': 64, 'magma_cube': 2}"
+ },
+ {
+  "scenario": "nether_biomes",
+  "check": "nether_wastes: only mobs from the vanilla list spawn",
+  "passed": true,
+  "detail": "['magma_cube', 'piglin', 'zombified_piglin'] vs ['enderman', 'ghast', 'magma_cube', 'piglin', 'strider', 'zombified_piglin']"
+ },
+ {
+  "scenario": "nether_biomes",
+  "check": "nether_wastes: natural mobs do spawn",
+  "passed": true,
+  "detail": "{'piglin': 13, 'zombified_piglin': 64, 'magma_cube': 2}"
+ },
+ {
+  "scenario": "nether_biomes",
+  "check": "info",
+  "passed": true,
+  "detail": "biome at the netherrack platform: crimson_forest"
+ },
+ {
+  "scenario": "nether_biomes",
+  "check": "info",
+  "passed": true,
+  "detail": "trial netherrack at (-37, 64, -29, -19, -11): player at (21.5, 65.0, -28.5), entities in dimension 60"
+ },
+ {
+  "scenario": "nether_biomes",
+  "check": "info",
+  "passed": true,
+  "detail": "crimson_forest: spawned {'hoglin': 32, 'piglin': 26, 'zombified_piglin': 10}"
+ },
+ {
+  "scenario": "nether_biomes",
+  "check": "crimson_forest: only mobs from the vanilla list spawn",
+  "passed": true,
+  "detail": "['hoglin', 'piglin', 'zombified_piglin'] vs ['hoglin', 'piglin', 'strider', 'zombified_piglin']"
+ },
+ {
+  "scenario": "nether_biomes",
+  "check": "crimson_forest: natural mobs do spawn",
+  "passed": true,
+  "detail": "{'hoglin': 32, 'piglin': 26, 'zombified_piglin': 10}"
+ },
+ {
+  "scenario": "nether_biomes",
+  "check": "info",
+  "passed": true,
+  "detail": "biome at the netherrack platform: warped_forest"
+ },
+ {
+  "scenario": "nether_biomes",
+  "check": "info",
+  "passed": true,
+  "detail": "trial netherrack at (467, 64, 261, 485, 279): player at (525.5, 65.0, 261.5), entities in dimension 2"
+ },
+ {
+  "scenario": "nether_biomes",
+  "check": "info",
+  "passed": true,
+  "detail": "warped_forest: spawned {'enderman': 3}"
+ },
+ {
+  "scenario": "nether_biomes",
+  "check": "warped_forest: only mobs from the vanilla list spawn",
+  "passed": true,
+  "detail": "['enderman'] vs ['enderman', 'strider']"
+ },
+ {
+  "scenario": "nether_biomes",
+  "check": "info",
+  "passed": true,
+  "detail": "biome at the netherrack platform: soul_sand_valley"
+ },
+ {
+  "scenario": "nether_biomes",
+  "check": "info",
+  "passed": true,
+  "detail": "trial netherrack at (231, 64, 293, 249, 311): player at (289.5, 65.0, 293.5), entities in dimension 7"
+ },
+ {
+  "scenario": "nether_biomes",
+  "check": "info",
+  "passed": true,
+  "detail": "soul_sand_valley: spawned {'skeleton': 4}"
+ },
+ {
+  "scenario": "nether_biomes",
+  "check": "soul_sand_valley: only mobs from the vanilla list spawn",
+  "passed": true,
+  "detail": "['skeleton'] vs ['enderman', 'ghast', 'skeleton', 'strider']"
+ },
+ {
+  "scenario": "nether_biomes",
+  "check": "soul_sand_valley: natural mobs do spawn",
+  "passed": true,
+  "detail": "{'skeleton': 4}"
+ },
+ {
+  "scenario": "nether_biomes",
+  "check": "info",
+  "passed": true,
+  "detail": "biome at the netherrack platform: basalt_deltas"
+ },
+ {
+  "scenario": "nether_biomes",
+  "check": "info",
+  "passed": true,
+  "detail": "trial netherrack at (-69, 64, 257, -51, 275): player at (-10.5, 65.0, 257.5), entities in dimension 60"
+ },
+ {
+  "scenario": "nether_biomes",
+  "check": "info",
+  "passed": true,
+  "detail": "basalt_deltas: spawned {'magma_cube': 67}"
+ },
+ {
+  "scenario": "nether_biomes",
+  "check": "basalt_deltas: only mobs from the vanilla list spawn",
+  "passed": true,
+  "detail": "['magma_cube'] vs ['ghast', 'magma_cube', 'strider']"
+ },
+ {
+  "scenario": "nether_biomes",
+  "check": "no errors or exceptions in the server log",
+  "passed": true,
+  "detail": "[]"
  }
 ]

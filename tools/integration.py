@@ -694,7 +694,62 @@ def sc_fortress():
         server.kill()
 
 
-SCENARIOS = {"generation": sc_generation, "overworld": sc_overworld, "distribution": sc_distribution, "nether": sc_nether, "fortress": sc_fortress}
+ALLOWED = {
+    "nether_wastes": {"ghast", "zombified_piglin", "magma_cube", "enderman", "piglin", "strider"},
+    "crimson_forest": {"zombified_piglin", "hoglin", "piglin", "strider"},
+    "warped_forest": {"enderman", "strider"},
+    "soul_sand_valley": {"skeleton", "ghast", "enderman", "strider"},
+    "basalt_deltas": {"ghast", "magma_cube", "strider"},
+}
+
+
+def sc_nether_biomes():
+    """Each Nether biome keeps its own natural spawn list on a player-built platform."""
+    server = start_server("it-biomes", properties={"allow-flight": "true"})
+    try:
+        wait_until(lambda: (server.world / "oneblock" / "state.json").exists(), 30, what="state file")
+        bot = Bot("Alice", server)
+        wait_until(lambda: bot.state()["chunksReceived"] > 20, 60, what="chunks")
+        server.command("difficulty normal")
+        server.command(f"execute in {NETHER} run setblock 0 100 0 obsidian")
+        server.command(f"execute in {NETHER} run tp Alice 0.5 101 0.5")
+        for biome, allowed in ALLOWED.items():
+            where = locate(server, NETHER, "biome", f"minecraft:{biome}")
+            if where is None:
+                check(f"{biome}: located", False)
+                continue
+            cx, cz = where[0] >> 4, where[2] >> 4
+            y = where[1] if where[1] is not None else 64
+            forceload(server, NETHER, cx - 4, cz - 4, cx + 4, cz + 4)
+            spot = None
+            for gx in range(where[0] - 40, where[0] + 40, 6):
+                for gz in range(where[2] - 40, where[2] + 40, 6):
+                    pts = ((gx, gz), (gx + 18, gz + 18), (gx, gz + 18), (gx + 18, gz), (gx + 9, gz + 9))
+                    if all("Test passed" in server.text(f"execute in {NETHER} if biome {a} {y + 1} {b} minecraft:{biome}") for a, b in pts):
+                        spot = (gx, y, gz, gx + 18, gz + 18)
+                        break
+                if spot:
+                    break
+            server.command(f"execute in {NETHER} run forceload remove all")
+            if spot is None:
+                check(f"{biome}: found a big enough area", False, where)
+                continue
+            seen = spawn_trial(server, bot, NETHER, spot, "netherrack", ticks=9000, area_types=sorted(NETHER_MOBS))
+            seen.pop("(any entity)", None)
+            names = set(seen)
+            note(f"{biome}: spawned {seen}")
+            check(f"{biome}: only mobs from the vanilla list spawn", names <= allowed, f"{sorted(names)} vs {sorted(allowed)}")
+            if biome not in ("warped_forest", "basalt_deltas"):
+                check(f"{biome}: natural mobs do spawn", bool(names), seen)
+        problems = log_problems(server)
+        check("no errors or exceptions in the server log", not problems, problems[:3])
+        bot.quit()
+        server.stop()
+    finally:
+        server.kill()
+
+
+SCENARIOS = {"generation": sc_generation, "overworld": sc_overworld, "distribution": sc_distribution, "nether": sc_nether, "fortress": sc_fortress, "nether_biomes": sc_nether_biomes}
 
 
 def main():
