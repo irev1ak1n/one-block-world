@@ -23,6 +23,9 @@ public final class RuntimeState {
     /** The starting block has been placed in this world. Never placed twice. */
     public boolean startBlockPlaced;
 
+    /** Block position {x, y, z} of the starting block; null until it has been placed. */
+    public int[] startPos;
+
     /** The End's exit portal fountain has been placed in this world. */
     public boolean endFountainPlaced;
 
@@ -49,6 +52,9 @@ public final class RuntimeState {
         }
         if (portalBoostRemaining < 0) {
             portalBoostRemaining = 0;
+        }
+        if (startPos != null && startPos.length != 3) {
+            startPos = null;
         }
         if (overrides == null) {
             overrides = new ArrayList<>();

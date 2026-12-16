@@ -118,7 +118,7 @@ class CommandTest {
             }
         };
         dispatcher = new CommandDispatcher<>();
-        dispatcher.register(new CommandTree<>(platform, controller, host).build());
+        dispatcher.register(new CommandTree<>(platform, () -> controller, () -> host).build());
         host.online.add(alice);
         host.online.add(bob);
     }

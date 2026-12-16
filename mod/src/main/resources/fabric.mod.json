@@ -6,10 +6,11 @@
   "description": "Minecraft, but you start on one block and receive random items every 15 seconds.",
   "authors": ["Illia Reviakin"],
   "license": "MIT",
-  "environment": "server",
+  "environment": "*",
   "entrypoints": {
     "main": ["dev.oneblock.mod.OneBlock"]
   },
+  "mixins": ["oneblock.mixins.json"],
   "depends": {
     "fabricloader": ">=0.17.0",
     "minecraft": "${minecraft}",
