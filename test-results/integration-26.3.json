@@ -178,5 +178,251 @@
   "check": "no errors or exceptions in the server log",
   "passed": true,
   "detail": "[]"
+ },
+ {
+  "scenario": "distribution",
+  "check": "status when stopped",
+  "passed": true,
+  "detail": "System chat: Distribution: stopped\nSystem chat: Item pool: 1640 items\nSystem chat: Interval: 2 s\nSystem chat: Next distribution: -"
+ },
+ {
+  "scenario": "distribution",
+  "check": "stop when not running is refused",
+  "passed": true,
+  "detail": "System chat: Item distribution is not running."
+ },
+ {
+  "scenario": "distribution",
+  "check": "overwrite with nobody online gives clear feedback",
+  "passed": true,
+  "detail": "System chat: No players are online."
+ },
+ {
+  "scenario": "distribution",
+  "check": "start with nobody online works and says so",
+  "passed": true,
+  "detail": "System chat: No players were online to teleport.\nSystem chat: Item distribution started: one item per player every 2 s."
+ },
+ {
+  "scenario": "distribution",
+  "check": "second start is refused (no duplicate timers)",
+  "passed": true,
+  "detail": "System chat: Item distribution is already running."
+ },
+ {
+  "scenario": "distribution",
+  "check": "stop pauses",
+  "passed": true,
+  "detail": "System chat: Item distribution paused. The world and player progress are untouched."
+ },
+ {
+  "scenario": "distribution",
+  "check": "no items while stopped",
+  "passed": true,
+  "detail": ""
+ },
+ {
+  "scenario": "distribution",
+  "check": "non-operator does not see /oneblock",
+  "passed": true,
+  "detail": "['me', 'help', 'list', 'msg', 'tell', 'w', 'random', 'teammsg']"
+ },
+ {
+  "scenario": "distribution",
+  "check": "non-operator cannot run /oneblock start",
+  "passed": true,
+  "detail": "['{\"color\":\"red\",\"extra\":[{\"translate\":\"command.unknown.command\"}],\"text\":\"\"}', '{\"color\":\"red\",\"extra\":[{\"color\":\"gray\",\"click_event\":{\"action\":\"suggest_command\",\"command\":\"/oneblock start\"},\"extra\":[{\"underlined\":true,\"color\":\"red\",\"text\":\"oneblock start\"},{\"italic\":true,\"color\":\"red\",\"translate\":\"command.context.here\"}],\"text\":\"\"}],\"text\":\"\"}']"
+ },
+ {
+  "scenario": "distribution",
+  "check": "denied command gave Alice no items",
+  "passed": true,
+  "detail": ""
+ },
+ {
+  "scenario": "distribution",
+  "check": "operator can run /oneblock from a client",
+  "passed": true,
+  "detail": "['\"Item pool: 1640 items\"', '\"Interval: 2 s\"', '\"Next distribution: -\"']"
+ },
+ {
+  "scenario": "distribution",
+  "check": "invalid input rejected: oneblock overwrite not_an_item",
+  "passed": true,
+  "detail": "System chat: Unknown item: minecraft:not_an_item"
+ },
+ {
+  "scenario": "distribution",
+  "check": "invalid input rejected: oneblock overwrite diamond Nobody",
+  "passed": true,
+  "detail": "System chat: No player was found"
+ },
+ {
+  "scenario": "distribution",
+  "check": "invalid input rejected: oneblock portalboost 0",
+  "passed": true,
+  "detail": "System chat: Integer must not be less than 1: found 0\nSystem chat: ...rtalboost 0<--[HERE]"
+ },
+ {
+  "scenario": "distribution",
+  "check": "invalid input rejected: oneblock portalboost abc",
+  "passed": true,
+  "detail": "System chat: Expected integer\nSystem chat: ...rtalboost abc<--[HERE]"
+ },
+ {
+  "scenario": "distribution",
+  "check": "invalid input rejected: oneblock bogus",
+  "passed": true,
+  "detail": "System chat: Incorrect argument for command\nSystem chat: oneblock bogus<--[HERE]"
+ },
+ {
+  "scenario": "distribution",
+  "check": "start teleports the online players",
+  "passed": true,
+  "detail": "System chat: Teleported 2 player(s) to the starting block.\nSystem chat: Item distribution started: one item per player every 2 s."
+ },
+ {
+  "scenario": "distribution",
+  "check": "every player gets items on the interval (>=3 each within 30 s)",
+  "passed": true,
+  "detail": "6.0s"
+ },
+ {
+  "scenario": "distribution",
+  "check": "items are independent per player",
+  "passed": true,
+  "detail": "alice=['end_portal_frame', 'prismarine', 'wolf_armor'] bob=['acacia_button', 'lodestone', 'orange_candle']"
+ },
+ {
+  "scenario": "distribution",
+  "check": "status while running",
+  "passed": true,
+  "detail": "System chat: Distribution: running\nSystem chat: Item pool: 1640 items\nSystem chat: Interval: 2 s\nSystem chat: Next distribution: in 1.95 s"
+ },
+ {
+  "scenario": "distribution",
+  "check": "overwrite accepted",
+  "passed": true,
+  "detail": "System chat: Alice will receive minecraft:netherite_ingot instead of their next random item."
+ },
+ {
+  "scenario": "distribution",
+  "check": "override delivered exactly once, to the target",
+  "passed": true,
+  "detail": ""
+ },
+ {
+  "scenario": "distribution",
+  "check": "override is not repeated",
+  "passed": true,
+  "detail": ""
+ },
+ {
+  "scenario": "distribution",
+  "check": "portalboost accepted",
+  "passed": true,
+  "detail": "System chat: The next 3 distribution(s) will give End portal frames instead of random items."
+ },
+ {
+  "scenario": "distribution",
+  "check": "portal boost gives exactly 3 frames",
+  "passed": true,
+  "detail": "(3, 3)"
+ },
+ {
+  "scenario": "distribution",
+  "check": "boost finished: status no longer lists it",
+  "passed": true,
+  "detail": ""
+ },
+ {
+  "scenario": "distribution",
+  "check": "rejoin: no catch-up for the time spent offline (12 s = 6 cycles)",
+  "passed": true,
+  "detail": "0 new items on rejoin"
+ },
+ {
+  "scenario": "distribution",
+  "check": "player joining mid-run is included in later cycles",
+  "passed": true,
+  "detail": "2"
+ },
+ {
+  "scenario": "distribution",
+  "check": "inventory filled with 36 stacks",
+  "passed": true,
+  "detail": "36"
+ },
+ {
+  "scenario": "distribution",
+  "check": "full inventory: items drop at the player's feet",
+  "passed": true,
+  "detail": "(0, 4)"
+ },
+ {
+  "scenario": "distribution",
+  "check": "full inventory: the inventory itself is unchanged",
+  "passed": true,
+  "detail": ""
+ },
+ {
+  "scenario": "distribution",
+  "check": "player is in the nether",
+  "passed": true,
+  "detail": "minecraft:the_nether"
+ },
+ {
+  "scenario": "distribution",
+  "check": "items are delivered in the nether",
+  "passed": true,
+  "detail": "2"
+ },
+ {
+  "scenario": "distribution",
+  "check": "reload applies a changed interval",
+  "passed": true,
+  "detail": "System chat: The item pool now has 1640 items.\nSystem chat: Configuration reloaded."
+ },
+ {
+  "scenario": "distribution",
+  "check": "status shows the new interval",
+  "passed": true,
+  "detail": ""
+ },
+ {
+  "scenario": "distribution",
+  "check": "reload with a broken file keeps the old settings",
+  "passed": true,
+  "detail": "System chat: oneblock.json is not valid JSON: com.google.gson.stream.MalformedJsonException: Expected ':' at line 1 column 9 path $.this; keeping the current settings\nSystem chat: Configuration not changed."
+ },
+ {
+  "scenario": "distribution",
+  "check": "reload with black/whitelist changes the pool",
+  "passed": true,
+  "detail": "System chat: Distribution: running\nSystem chat: Item pool: 1 items\nSystem chat: Interval: 5 s\nSystem chat: Next distribution: in 1.65 s"
+ },
+ {
+  "scenario": "distribution",
+  "check": "state saved: active, boost and overrides",
+  "passed": true,
+  "detail": "{'version': 1, 'active': True, 'ticksRemaining': 34, 'portalBoostRemaining': 7, 'overrides': [{'player': 'faa5dca3-c3d4-354b-ae1b-dde9e5a14b3b', 'item': 'minecraft:diamond_block'}], 'startBlockPlaced': True, 'startPos': [24, 63, 88], 'endFountainPlaced': False, 'knownPlayers': ['10920508-d5d8-3eed-93d2-92f193afe7d7', 'faa5dca3-c3d4-354b-ae1b-dde9e5a14b3b', '0af3f783-cbb9-32f0-953c-0d7e29e82d58']}"
+ },
+ {
+  "scenario": "distribution",
+  "check": "restart: distribution still running",
+  "passed": true,
+  "detail": "Saving chunks for level 'ServerLevel[world]'/minecraft:overworld\nSaving chunks for level 'ServerLevel[world]'/minecraft:the_end\nSaving chunks for level 'ServerLevel[world]'/minecraft:the_nether\nSystem chat: Distribution: running\nSystem chat: Item pool: 1640 items\nSystem chat: Interval: 2 s\nSystem chat: Next distribution: in 1.70 s\nSystem chat: Pending overrides: 1\nSystem chat: Portal boost: 7 more cycle(s)"
+ },
+ {
+  "scenario": "distribution",
+  "check": "restart: portal boost survived",
+  "passed": true,
+  "detail": "Saving chunks for level 'ServerLevel[world]'/minecraft:overworld\nSaving chunks for level 'ServerLevel[world]'/minecraft:the_end\nSaving chunks for level 'ServerLevel[world]'/minecraft:the_nether\nSystem chat: Distribution: running\nSystem chat: Item pool: 1640 items\nSystem chat: Interval: 2 s\nSystem chat: Next distribution: in 1.70 s\nSystem chat: Pending overrides: 1\nSystem chat: Portal boost: 7 more cycle(s)"
+ },
+ {
+  "scenario": "distribution",
+  "check": "no errors or exceptions in the server log",
+  "passed": true,
+  "detail": "[]"
  }
 ]

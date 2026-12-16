@@ -257,7 +257,8 @@ class Bot:
         return self.state()["items"]
 
     def count(self, item):
-        return sum(amount for _, name, amount in self.state()["stacks"] if name == item)
+        short = item.replace("minecraft:", "")
+        return sum(amount for _, name, amount in self.state()["stacks"] if name.replace("minecraft:", "") == short)
 
     def event_count(self, name):
         return sum(1 for e in self.events if e.get("event") == name)

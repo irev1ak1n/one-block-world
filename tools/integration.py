@@ -280,7 +280,168 @@ def sc_overworld():
         server.kill()
 
 
-SCENARIOS = {"generation": sc_generation, "overworld": sc_overworld}
+def total_items(bot):
+    return sum(amount for _, _, amount in bot.state()["stacks"])
+
+
+def names(bot):
+    return sorted({name for _, name, _ in bot.state()["stacks"]})
+
+
+FAST = '{"intervalSeconds": 2, "autoStart": false}'
+
+
+def sc_distribution():
+    """Commands, permissions, timing, independent players, join/leave, full inventories, dimensions, reload."""
+    server = start_server("it-dist", config=FAST)
+    try:
+        wait_until(lambda: (server.world / "oneblock" / "state.json").exists(), 30, what="state file")
+        out = server.text("oneblock status")
+        check("status when stopped", "stopped" in out and "Item pool:" in out and "Interval: 2 s" in out, out)
+        out = server.text("oneblock stop")
+        check("stop when not running is refused", "not running" in out, out)
+        out = server.text("oneblock overwrite diamond")
+        check("overwrite with nobody online gives clear feedback", "No players are online" in out, out)
+        out = server.text("oneblock start")
+        check("start with nobody online works and says so", "No players were online" in out and "started" in out, out)
+        out = server.text("oneblock start")
+        check("second start is refused (no duplicate timers)", "already running" in out, out)
+        out = server.text("oneblock stop")
+        check("stop pauses", "paused" in out, out)
+
+        alice = Bot("Alice", server)
+        bob = Bot("Bob", server)
+        time.sleep(2)
+        check("no items while stopped", total_items(alice) == 0 and total_items(bob) == 0)
+        commands = alice.state()["commands"]
+        check("non-operator does not see /oneblock", "oneblock" not in commands, commands[:8])
+        alice.call("chat", text="/oneblock start")
+        time.sleep(2)
+        check("non-operator cannot run /oneblock start", "stopped" in server.text("oneblock status"),
+              alice.messages()[-2:])
+        check("denied command gave Alice no items", total_items(alice) == 0)
+
+        server.command("op Alice")
+        time.sleep(1)
+        alice.call("chat", text="/oneblock status")
+        time.sleep(2)
+        replies = alice.messages()
+        check("operator can run /oneblock from a client", any("Distribution:" in m for m in replies), replies[-3:])
+
+        for bad, expect in (("oneblock overwrite not_an_item", "Unknown item"), ("oneblock overwrite diamond Nobody", ""),
+                            ("oneblock portalboost 0", ""), ("oneblock portalboost abc", ""), ("oneblock bogus", "")):
+            out = server.text(bad)
+            check(f"invalid input rejected: {bad}", "Unknown" in out or "Incorrect" in out or "must" in out or "No entity" in out
+                  or "Expected" in out or "No player" in out, out)
+
+        server.text("oneblock stop") if "running" in server.text("oneblock status") else None
+        out = server.text("oneblock start")
+        check("start teleports the online players", "Teleported 2" in out and "started" in out, out)
+        t0 = time.time()
+        wait_until(lambda: total_items(alice) >= 3 and total_items(bob) >= 3, 30, what="items")
+        elapsed = time.time() - t0
+        check("every player gets items on the interval (>=3 each within 30 s)", True, f"{elapsed:.1f}s")
+        a_items, b_items = names(alice), names(bob)
+        check("items are independent per player", a_items != b_items or total_items(alice) != total_items(bob),
+              f"alice={a_items} bob={b_items}")
+        out = server.text("oneblock status")
+        check("status while running", "running" in out and "Next distribution: in" in out, out)
+
+        # overwrite
+        server.command("clear Alice")
+        server.command("clear Bob")
+        server.text("oneblock overwrite bedrock_does_not_exist")
+        out = server.text("oneblock overwrite netherite_ingot Alice")
+        check("overwrite accepted", "Alice will receive minecraft:netherite_ingot" in out, out)
+        wait_until(lambda: alice.count("minecraft:netherite_ingot") == 1, 10, what="override")
+        check("override delivered exactly once, to the target", alice.count("minecraft:netherite_ingot") == 1 and
+              bob.count("minecraft:netherite_ingot") == 0)
+        time.sleep(5)
+        check("override is not repeated", alice.count("minecraft:netherite_ingot") == 1)
+
+        # portal boost
+        server.command("clear Alice")
+        out = server.text("oneblock portalboost 3")
+        check("portalboost accepted", "3" in out, out)
+        wait_until(lambda: alice.count("minecraft:end_portal_frame") >= 3, 20, what="frames")
+        time.sleep(5)
+        check("portal boost gives exactly 3 frames", alice.count("minecraft:end_portal_frame") == 3 and
+              bob.count("minecraft:end_portal_frame") == 3, (alice.count("minecraft:end_portal_frame"), bob.count("minecraft:end_portal_frame")))
+        check("boost finished: status no longer lists it", "Portal boost" not in server.text("oneblock status"))
+
+        # leave / rejoin: no catch-up
+        owned = total_items(bob)
+        bob.quit()
+        time.sleep(12)
+        bob = Bot("Bob", server)
+        time.sleep(1)
+        got = total_items(bob) - owned
+        check("rejoin: no catch-up for the time spent offline (12 s = 6 cycles)", got <= 1, f"{got} new items on rejoin")
+        carol = Bot("Carol", server)
+        wait_until(lambda: total_items(carol) >= 2, 20, what="Carol items")
+        check("player joining mid-run is included in later cycles", total_items(carol) >= 2, total_items(carol))
+        carol.quit()
+
+        # full inventory
+        for slot in range(36):
+            server.command(f"item replace entity Alice container.{slot} with cobblestone 64")
+        time.sleep(1)
+        stacks = len(alice.state()["stacks"])
+        check("inventory filled with 36 stacks", stacks >= 36, stacks)
+        server.command("gamemode spectator Bob")
+        server.command("kill @e[type=item]")
+        drops_before = entity_count(server, "@e[type=item]")
+        time.sleep(8)
+        drops_after = entity_count(server, "@e[type=item]")
+        check("full inventory: items drop at the player's feet", drops_after >= 3, (drops_before, drops_after))
+        check("full inventory: the inventory itself is unchanged", len(alice.state()["stacks"]) == stacks)
+        server.command("gamemode survival Bob")
+
+        # dimensions
+        server.command("clear Alice")
+        server.command("execute in minecraft:the_nether run setblock 0 99 0 stone")
+        server.command("execute in minecraft:the_nether run tp Alice 0.5 100 0.5")
+        time.sleep(2)
+        check("player is in the nether", bot_dim(alice).endswith("the_nether"), bot_dim(alice))
+        wait_until(lambda: total_items(alice) >= 2, 20, what="nether items")
+        check("items are delivered in the nether", total_items(alice) >= 2, total_items(alice))
+
+        # reload
+        cfg = server.dir / "config" / "oneblock.json"
+        cfg.write_text('{"intervalSeconds": 5}')
+        out = server.text("oneblock reload")
+        check("reload applies a changed interval", "reloaded" in out, out)
+        check("status shows the new interval", "Interval: 5 s" in server.text("oneblock status"))
+        cfg.write_text("{ this is not json")
+        out = server.text("oneblock reload")
+        check("reload with a broken file keeps the old settings", "not changed" in out and "Interval: 5 s" in server.text("oneblock status"), out)
+        cfg.write_text('{"intervalSeconds": 5, "blacklist": ["minecraft:dirt"], "whitelist": ["minecraft:dirt", "minecraft:stone"]}')
+        out = server.text("oneblock reload")
+        out2 = server.text("oneblock status")
+        check("reload with black/whitelist changes the pool", "Item pool: 1 items" in out2 or "Item pool: 1 item" in out2, out2)
+        cfg.write_text(FAST)
+        server.text("oneblock reload")
+
+        # persistence
+        server.text("oneblock portalboost 7")
+        server.text("oneblock overwrite diamond_block Bob")
+        alice.quit(); bob.quit()
+        time.sleep(1)
+        server.stop()
+        saved = state(server)
+        check("state saved: active, boost and overrides", saved["active"] and saved["portalBoostRemaining"] >= 1 and len(saved["overrides"]) == 1, saved)
+        server.start()
+        out = server.text("oneblock status")
+        check("restart: distribution still running", "running" in out, out)
+        check("restart: portal boost survived", "Portal boost" in out, out)
+        problems = log_problems(server)
+        check("no errors or exceptions in the server log", not problems, problems[:3])
+        server.stop()
+    finally:
+        server.kill()
+
+
+SCENARIOS = {"generation": sc_generation, "overworld": sc_overworld, "distribution": sc_distribution}
 
 
 def main():
