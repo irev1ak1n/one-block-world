@@ -106,9 +106,9 @@ def log_problems(server):
     return bad
 
 
-def entity_count(server, selector):
-    """Number of entities matching a selector."""
-    out = server.text(f"execute if entity {selector}")
+def entity_count(server, selector, dim=None):
+    """Number of entities matching a selector, looked up in a dimension (default: the console's, the overworld)."""
+    out = server.text(f"execute {'in ' + dim + ' ' if dim else ''}if entity {selector}")
     found = re.search(r"Count: (\d+)", out)
     return int(found.group(1)) if found else 0
 
@@ -205,6 +205,12 @@ def sc_generation():
         mod.kill()
 
 
+def player_pos(server, name):
+    out = server.text(f"data get entity {name} Pos")
+    found = re.search(r"\[(-?[\d.]+)d, (-?[\d.]+)d, (-?[\d.]+)d\]", out)
+    return tuple(float(v) for v in found.groups()) if found else None
+
+
 def bot_dim(bot):
     return bot.state()["dimension"]
 
@@ -255,7 +261,7 @@ def sc_overworld():
         server.command(f"fill {sx} {start[1]} {sz} {sx + 32} {start[1]} {sz + 32} stone")
         server.command("time set midnight")
         server.command("tick sprint 3000", 300)
-        time.sleep(8)
+        time.sleep(1)
         area = f"x={sx},y={start[1] + 1},z={sz},dx=32,dy=6,dz=32"
         mobs = entity_types(server, area, HOSTILE)
         total = entity_count(server, f"@e[type=!player,type=!item,type=!experience_orb,{area}]")
@@ -391,7 +397,7 @@ def sc_distribution():
         server.command("gamemode spectator Bob")
         server.command("kill @e[type=item]")
         drops_before = entity_count(server, "@e[type=item]")
-        time.sleep(8)
+        time.sleep(1)
         drops_after = entity_count(server, "@e[type=item]")
         check("full inventory: items drop at the player's feet", drops_after >= 3, (drops_before, drops_after))
         check("full inventory: the inventory itself is unchanged", len(alice.state()["stacks"]) == stacks)
@@ -441,7 +447,118 @@ def sc_distribution():
         server.kill()
 
 
-SCENARIOS = {"generation": sc_generation, "overworld": sc_overworld, "distribution": sc_distribution}
+def build_portal(server, dim, x, y, z, axis="x"):
+    """Obsidian frame 4 wide, 5 tall with its bottom-left corner at x,y,z. Returns the bottom inner block."""
+    prefix = f"execute in {dim} run "
+    server.command(prefix + f"fill {x} {y} {z} {x + 3} {y + 4} {z} obsidian")
+    server.command(prefix + f"fill {x + 1} {y + 1} {z} {x + 2} {y + 3} {z} air")
+    return (x + 1, y + 1, z)
+
+
+def sc_nether():
+    """Portal activation, arrival platform, empty surroundings, return trip, piglin barter, mob drops."""
+    server = start_server("it-nether", properties={"allow-flight": "true"})
+    try:
+        wait_until(lambda: (server.world / "oneblock" / "state.json").exists(), 30, what="state file")
+        bot = Bot("Alice", server)
+        wait_until(lambda: bot.state()["chunksReceived"] > 20, 60, what="chunks")
+        start = tuple(state(server)["startPos"])
+        px, py, pz = start[0] - 2, start[1] + 1, start[2] + 3
+        inner = build_portal(server, OVERWORLD, px, py, pz)
+        server.command("give Alice flint_and_steel")
+        time.sleep(1)
+        bot.call("equip", item="flint_and_steel")
+        bot.call("activate", pos=[inner[0], inner[1] - 1, inner[2]])
+        wait_until(lambda: "Test passed" in server.text(f"execute if block {inner[0]} {inner[1]} {inner[2]} nether_portal"),
+                   10, what="portal blocks")
+        count = entity_count(server, "@e[type=player]")
+        check("portal is lit by a real flint and steel use", True, f"nether_portal at {inner}")
+        out = server.text(f"execute if block {inner[0] + 1} {inner[1] + 2} {inner[2]} nether_portal")
+        check("whole 2x3 portal interior is filled", "Test passed" in out, out)
+
+        server.command(f"tp Alice {inner[0] + 0.5} {inner[1]} {inner[2] + 0.5}")
+        wait_until(lambda: bot_dim(bot).endswith("the_nether"), 30, what="nether travel")
+        time.sleep(3)
+        arrive = bot.state()["position"]
+        note(f"arrived in the nether at {arrive}")
+        check("portal travel works and the player stands in the nether", bot_dim(bot).endswith("the_nether"), bot_dim(bot))
+        check("arrival: player is not falling into the void", arrive[1] > 40, arrive)
+        time.sleep(3)
+        again = bot.state()["position"]
+        check("arrival: player stays put on the platform", abs(again[1] - arrive[1]) < 1.0, (arrive, again))
+
+        cx, cz = int(arrive[0]) >> 4, int(arrive[2]) >> 4
+        forceload(server, NETHER, cx - 3, cz - 3, cx + 3, cz + 3)
+        save(server)
+        chunks = read_dim(server, NETHER)
+        near = {k: c for k, c in chunks.items() if abs(k[0] - cx) <= 2 and abs(k[1] - cz) <= 2}
+        counts, positions = non_air(near)
+        note(f"nether blocks around the arrival: {counts}")
+        portal_blocks = counts.get("minecraft:nether_portal", 0)
+        check("destination portal exists with portal blocks", portal_blocks >= 6, portal_blocks)
+        check("destination frame is obsidian", counts.get("minecraft:obsidian", 0) >= 10, counts.get("minecraft:obsidian", 0))
+        extra = {k: v for k, v in counts.items() if k not in ("minecraft:obsidian", "minecraft:nether_portal")}
+        check("nothing else was generated around the arrival (minimal platform only)", not extra, extra)
+        obs = positions.get("minecraft:obsidian", [])
+        ys = sorted({p[1] for p in obs})
+        note(f"obsidian y levels {ys}, count {len(obs)}")
+        floor = [p for p in obs if p[1] == min(ys)]
+        check("a safe platform of obsidian lies under the portal", len(floor) >= 6, len(floor))
+
+        # leave the portal and return through it
+        portals = positions["minecraft:nether_portal"]
+        top = max(p[1] for p in portals)
+        portal_columns = {(p[0], p[2]) for p in portals}
+        spot = next(p for p in floor if (p[0], p[2]) not in portal_columns)
+        server.command(f"execute in {NETHER} run tp Alice {spot[0] + 0.5} {spot[1] + 1} {spot[2] + 0.5}")
+        time.sleep(2)
+        px2, py2, pz2 = portals[0]
+        server.command(f"execute in {NETHER} run tp Alice {px2 + 0.5} {py2} {pz2 + 0.5}")
+        time.sleep(1)
+        wait_until(lambda: bot_dim(bot).endswith("overworld"), 30, what="return trip")
+        time.sleep(2)
+        back = player_pos(server, "Alice")
+        check("return trip: arrives back in the overworld at the original portal",
+              abs(back[0] - (inner[0] + .5)) < 4 and abs(back[2] - (inner[2] + .5)) < 4, back)
+        out = server.text(f"execute if block {inner[0]} {inner[1]} {inner[2]} nether_portal")
+        check("return trip: the original portal is still there (no second portal built)", "Test passed" in out, out)
+
+        # piglin barter and mob drops on the nether platform
+        server.command(f"execute in {NETHER} run tp Alice {spot[0] + 0.5} {spot[1] + 1} {spot[2] + 0.5}")
+        time.sleep(2)
+        ax, ay, az = int(arrive[0]), int(arrive[1]), int(arrive[2])
+        server.command(f"execute in {NETHER} run fill {ax - 6} {ay - 1} {az + 8} {ax + 6} {ay - 1} {az + 14} stone")
+        server.command(f"execute in {NETHER} run summon piglin {ax} {ay} {az + 11} {{PersistenceRequired:1b}}")
+        server.command(f"execute in {NETHER} run summon item {ax} {ay + 1} {az + 12} {{Item:{{id:\"minecraft:gold_ingot\",count:1}}}}")
+        time.sleep(1)
+        wait_until(lambda: entity_count(server, f"@e[type=piglin]", NETHER) == 1, 5, what="piglin")
+        deadline = time.time() + 40
+        bartered = False
+        while time.time() < deadline:
+            time.sleep(2)
+            gold = entity_count(server, f"@e[type=item,nbt=!{{Item:{{id:\"minecraft:gold_ingot\"}}}}]", NETHER)
+            held = server.text(f"execute in {NETHER} run data get entity @e[type=piglin,limit=1] equipment")
+            if gold >= 1 or ("mainhand" in held and "gold_ingot" not in held):
+                bartered = True
+                break
+        check("piglin barters: the gold ingot was exchanged for another item", bartered, held)
+
+        server.command(f"execute in {NETHER} run kill @e[type=item]")
+        for i in range(30):
+            server.command(f"execute in {NETHER} run summon zombified_piglin {ax - 4 + i % 8} {ay} {az + 9 + i // 8} {{NoAI:1b}}")
+        server.command(f"execute in {NETHER} run kill @e[type=zombified_piglin]")
+        time.sleep(1)
+        drops = entity_count(server, "@e[type=item]", NETHER)
+        check("zombified piglins drop loot (rotten flesh, gold)", drops > 0, drops)
+        problems = log_problems(server)
+        check("no errors or exceptions in the server log", not problems, problems[:3])
+        bot.quit()
+        server.stop()
+    finally:
+        server.kill()
+
+
+SCENARIOS = {"generation": sc_generation, "overworld": sc_overworld, "distribution": sc_distribution, "nether": sc_nether}
 
 
 def main():

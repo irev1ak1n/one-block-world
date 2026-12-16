@@ -424,5 +424,107 @@
   "check": "no errors or exceptions in the server log",
   "passed": true,
   "detail": "[]"
+ },
+ {
+  "scenario": "nether",
+  "check": "portal is lit by a real flint and steel use",
+  "passed": true,
+  "detail": "nether_portal at (23, 65, 91)"
+ },
+ {
+  "scenario": "nether",
+  "check": "whole 2x3 portal interior is filled",
+  "passed": true,
+  "detail": "System chat: Test passed"
+ },
+ {
+  "scenario": "nether",
+  "check": "info",
+  "passed": true,
+  "detail": "arrived in the nether at [1.5, 70.0, 11.5]"
+ },
+ {
+  "scenario": "nether",
+  "check": "portal travel works and the player stands in the nether",
+  "passed": true,
+  "detail": "minecraft:the_nether"
+ },
+ {
+  "scenario": "nether",
+  "check": "arrival: player is not falling into the void",
+  "passed": true,
+  "detail": "[1.5, 70.0, 11.5]"
+ },
+ {
+  "scenario": "nether",
+  "check": "arrival: player stays put on the platform",
+  "passed": true,
+  "detail": "([1.5, 70.0, 11.5], [1.5, 70.0, 11.5])"
+ },
+ {
+  "scenario": "nether",
+  "check": "info",
+  "passed": true,
+  "detail": "nether blocks around the arrival: {'minecraft:obsidian': 18, 'minecraft:nether_portal': 6}"
+ },
+ {
+  "scenario": "nether",
+  "check": "destination portal exists with portal blocks",
+  "passed": true,
+  "detail": "6"
+ },
+ {
+  "scenario": "nether",
+  "check": "destination frame is obsidian",
+  "passed": true,
+  "detail": "18"
+ },
+ {
+  "scenario": "nether",
+  "check": "nothing else was generated around the arrival (minimal platform only)",
+  "passed": true,
+  "detail": "{}"
+ },
+ {
+  "scenario": "nether",
+  "check": "info",
+  "passed": true,
+  "detail": "obsidian y levels [69, 70, 71, 72, 73], count 18"
+ },
+ {
+  "scenario": "nether",
+  "check": "a safe platform of obsidian lies under the portal",
+  "passed": true,
+  "detail": "8"
+ },
+ {
+  "scenario": "nether",
+  "check": "return trip: arrives back in the overworld at the original portal",
+  "passed": true,
+  "detail": "(23.5, 65.0, 91.5)"
+ },
+ {
+  "scenario": "nether",
+  "check": "return trip: the original portal is still there (no second portal built)",
+  "passed": true,
+  "detail": "System chat: Test passed"
+ },
+ {
+  "scenario": "nether",
+  "check": "piglin barters: the gold ingot was exchanged for another item",
+  "passed": true,
+  "detail": "System chat: Piglin has the following entity data: {mainhand: {count: 1, id: \"minecraft:fire_charge\"}}"
+ },
+ {
+  "scenario": "nether",
+  "check": "zombified piglins drop loot (rotten flesh, gold)",
+  "passed": true,
+  "detail": "22"
+ },
+ {
+  "scenario": "nether",
+  "check": "no errors or exceptions in the server log",
+  "passed": true,
+  "detail": "[]"
  }
 ]
