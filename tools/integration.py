@@ -749,7 +749,98 @@ def sc_nether_biomes():
         server.kill()
 
 
-SCENARIOS = {"generation": sc_generation, "overworld": sc_overworld, "distribution": sc_distribution, "nether": sc_nether, "fortress": sc_fortress, "nether_biomes": sc_nether_biomes}
+def sc_end():
+    """Collect frames and eyes through distribution, build the portal, fight set-up, dragon, kill, exit portal."""
+    server = start_server("it-end", config='{"intervalSeconds": 1}', properties={"allow-flight": "true"})
+    try:
+        wait_until(lambda: (server.world / "oneblock" / "state.json").exists(), 30, what="state file")
+        bot = Bot("Alice", server)
+        wait_until(lambda: bot.state()["chunksReceived"] > 20, 60, what="chunks")
+        server.command("difficulty normal")
+        start = tuple(state(server)["startPos"])
+        cx, cz = start[0] + 10, start[2]
+
+        # frames and eyes come from the distribution commands only
+        for _ in range(12):
+            server.text("oneblock overwrite ender_eye Alice")
+        server.text("oneblock portalboost 12")
+        server.text("oneblock start")
+        try:
+            wait_until(lambda: bot.count("end_portal_frame") >= 12 and bot.count("ender_eye") >= 12, 60, what="12 frames and 12 eyes")
+        except TimeoutError:
+            note(f"inventory: {[x for x in bot.state()['stacks'] if x[1] in ('ender_eye', 'end_portal_frame')]}")
+            raise
+        server.text("oneblock stop")
+        check("distribution delivered 12 End portal frames and 12 Eyes of Ender",
+              bot.count("end_portal_frame") >= 12 and bot.count("ender_eye") >= 12,
+              (bot.count("end_portal_frame"), bot.count("ender_eye")))
+
+        # build the ring: frames face inward because the player looks outward from the centre
+        server.command(f"fill {cx - 4} 64 {cz - 4} {cx + 4} 64 {cz + 4} stone")
+        server.command(f"tp Alice {cx + 0.5} 65 {cz + 0.5}")
+        time.sleep(1)
+        bot.call("equip", item="end_portal_frame")
+        sides = [("north", 180, [(dx, -2) for dx in (-1, 0, 1)]), ("south", 0, [(dx, 2) for dx in (-1, 0, 1)]),
+                 ("west", 90, [(-2, dz) for dz in (-1, 0, 1)]), ("east", -90, [(2, dz) for dz in (-1, 0, 1)])]
+        frames = []
+        for name, yaw, spots in sides:
+            bot.call("look", yaw=yaw, pitch=30)
+            time.sleep(0.3)
+            for dx, dz in spots:
+                bot.call("place", pos=[cx + dx, 64, cz + dz])
+                frames.append((cx + dx, 65, cz + dz))
+                time.sleep(0.3)
+        time.sleep(1)
+        placed = [f for f in frames if "Test passed" in server.text(f"execute if block {f[0]} {f[1]} {f[2]} end_portal_frame")]
+        check("all 12 frames placed by the player", len(placed) == 12, len(placed))
+        bot.call("equip", item="ender_eye")
+        for f in frames:
+            bot.call("activate", pos=list(f))
+            time.sleep(0.3)
+        time.sleep(1)
+        filled = [f for f in frames if "Test passed" in server.text(f"execute if block {f[0]} {f[1]} {f[2]} end_portal_frame[eye=true]")]
+        check("all 12 frames filled with Eyes of Ender", len(filled) == 12, len(filled))
+        check("portal interior is active (9 end_portal blocks)",
+              all("Test passed" in server.text(f"execute if block {cx + dx} 65 {cz + dz} end_portal") for dx in (-1, 0, 1) for dz in (-1, 0, 1)))
+
+        # the player stands in the middle of the portal and falls into the End
+        wait_until(lambda: bot_dim(bot).endswith("the_end"), 20, what="End travel")
+        time.sleep(4)
+        check("player entered the End through the portal", bot_dim(bot).endswith("the_end"), bot_dim(bot))
+        pos = player_pos(server, "Alice")
+        check("arrival: on the obsidian platform at the vanilla spawn point", pos is not None and abs(pos[0] - 100.5) < 1.5 and abs(pos[2] - 0.5) < 1.5, pos)
+        check("arrival: not falling", pos is not None and pos[1] > 40, pos)
+
+        forceload(server, END, -6, -6, 12, 6)
+        save(server)
+        chunks = read_dim(server, END)
+        counts, positions = non_air(chunks)
+        note(f"End blocks after arrival (chunks -6..12 x -6..6): {counts}")
+        obs = positions.get("minecraft:obsidian", [])
+        platform = [p for p in obs if 98 <= p[0] <= 102 and -2 <= p[2] <= 2]
+        check("5x5 obsidian arrival platform, one block thick", len(platform) == 25 and len({p[1] for p in platform}) == 1, (len(platform), sorted({p[1] for p in platform})))
+        note(f"platform y level {sorted({p[1] for p in platform})}")
+        others = [p for p in obs if p not in platform]
+        check("no other obsidian (no towers, no cages)", not others, others[:5])
+        end_stone = counts.get("minecraft:end_stone", 0)
+        check("no End island, no end stone anywhere", end_stone == 0, end_stone)
+        check("no crystals or cage blocks", entity_count(server, "@e[type=end_crystal]", END) == 0 and counts.get("minecraft:iron_bars", 0) == 0)
+        bed = positions.get("minecraft:bedrock", [])
+        note(f"bedrock at {sorted(bed)[:30]}")
+        check("central exit portal fountain exists (bedrock)", len(bed) >= 10, len(bed))
+        check("fountain is centred on x=0, z=0", all(abs(b[0]) <= 3 and abs(b[2]) <= 3 for b in bed), bed[:5])
+        check("exactly one Ender Dragon", wait_until(lambda: entity_count(server, "@e[type=ender_dragon]", END) >= 1, 60, what="dragon") and
+              entity_count(server, "@e[type=ender_dragon]", END) == 1, entity_count(server, "@e[type=ender_dragon]", END))
+
+        problems = log_problems(server)
+        check("no errors or exceptions in the server log", not problems, problems[:3])
+        bot.quit()
+        server.stop()
+    finally:
+        server.kill()
+
+
+SCENARIOS = {"generation": sc_generation, "overworld": sc_overworld, "distribution": sc_distribution, "nether": sc_nether, "fortress": sc_fortress, "nether_biomes": sc_nether_biomes, "end": sc_end}
 
 
 def main():

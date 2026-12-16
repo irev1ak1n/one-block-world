@@ -250,6 +250,16 @@ class DistributionEngineTest {
     }
 
     @Test
+    void portalBoostIsNotUsedUpByACycleWhereEveryoneGotAnOverride() {
+        DistributionEngine engine = engine(new RuntimeState());
+        engine.start();
+        engine.setPortalBoost(2);
+        engine.queueOverride(ALICE, "minecraft:ender_eye");
+        run(engine, INTERVAL, List.of(ALICE));
+        assertEquals(2, engine.status().portalBoostRemaining());
+    }
+
+    @Test
     void emptyPoolDeliversNothingRandomButStillHonoursOverrides() {
         ItemPool empty = ItemPool.build(List.of(), OneBlockConfig.defaults());
         DistributionEngine engine = new DistributionEngine(new RuntimeState(), empty, INTERVAL, new Random(1));

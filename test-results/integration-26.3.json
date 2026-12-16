@@ -790,5 +790,17 @@
   "check": "no errors or exceptions in the server log",
   "passed": true,
   "detail": "[]"
+ },
+ {
+  "scenario": "end",
+  "check": "info",
+  "passed": true,
+  "detail": "inventory: [[36, 'ender_eye', 12]]"
+ },
+ {
+  "scenario": "end",
+  "check": "scenario completed without an unexpected error",
+  "passed": false,
+  "detail": "TimeoutError('timed out waiting for 12 frames and 12 eyes')"
  }
 ]

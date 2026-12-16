@@ -107,7 +107,7 @@ public final class DistributionEngine {
                 deliveries.add(delivery);
             }
         }
-        if (!deliveries.isEmpty() && state.portalBoostRemaining > 0) {
+        if (state.portalBoostRemaining > 0 && deliveries.stream().anyMatch(d -> d.source() == Source.PORTAL_BOOST)) {
             state.portalBoostRemaining--;
         }
         return deliveries;
