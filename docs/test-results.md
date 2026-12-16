@@ -1,0 +1,42 @@
+# Test results
+
+Minecraft 26.3, Fabric Loader 0.20.1, Fabric API 0.169.0+26.3, Java 25. Three kinds of testing are kept apart here.
+
+## 1. Unit tests (automated, `.\gw.ps1 build`)
+
+78 tests in `core/`, 0 failures: config parsing and fallback (13), item pool, exclusions, black/whitelist, frames and
+eyes in the pool (14), state storage and damaged-file recovery (5), distribution engine (27: timing, independent
+players, overrides, portal boost, start/stop, persistence, no duplicate timers, join/leave, empty pool), command
+tree (19: argument validation, operator-only requirement, feedback texts).
+
+## 2. Integration tests on real 26.3 servers (automated, `python tools/integration.py all`)
+
+Real Fabric dedicated servers with the release jar, and a headless protocol client joining like a vanilla client.
+126 checks in 7 scenarios, all passing in the final run (the full `all` run had one flaky check in `distribution`,
+a test timing problem that was fixed; the scenario then passed twice in a row).
+
+| Scenario | Checks | What it covers |
+|---|---|---|
+| `generation` | 16 | Overworld has exactly one grass block at the recorded start; Nether and End have no blocks before anyone arrives; biomes identical to an unmodded server (361 chunks per dimension, 0 differences); structure starts and bounding boxes identical; clean log. |
+| `overworld` | 12 | First join: survival, on the block. Reconnect: not moved. Death: respawn on the block. Natural hostile mobs spawn on a built platform. Removed start block stays removed after a restart. |
+| `distribution` | 41 | All commands, valid and invalid arguments, non-operator denied from a real client, items on the interval, independent players, overwrite, portal boost, join/leave without catch-up, full inventory drops, items in the Nether, reload (valid, broken file, black/whitelist), restart persistence of running state, boost and overrides. |
+| `nether` | 14 | Portal lit with flint and steel by the client, travel, arrival platform and portal, nothing else generated, return trip to the same portal, piglin barter, mob drops. |
+| `fortress` | 9 | See [fortress.md](fortress.md). |
+| `nether_biomes` | 9 | Each of the five Nether biomes spawns only mobs from its vanilla list on a platform. |
+| `end` | 25 | Frames and eyes from the distribution, portal built and filled by the client, travel, 5x5 obsidian platform, no island or towers or crystals, fountain, exactly one dragon, phases, damage, death with XP, exit portal, dragon egg, credits and return. |
+
+Raw results: `test-results/integration-26.3.json`.
+
+## 3. Not covered automatically (needs a human with a real client)
+
+- Real movement, flying and combat. The client is headless; players were moved with `/tp`, and damage and the dragon
+  death were applied with commands (`/damage`, setting the health to 0). Dragon phases and an attack on the
+  player were observed on the server, but fighting the dragon by hand was not tried.
+- A personal respawn point (bed or `/spawnpoint`) was not tested.
+- Rendering, sounds and the credits screen itself. The server sent the win-game packet and the client was
+  returned to the Overworld.
+- Piglin barter was tested with one piglin and one gold ingot; the exact bartered item varies.
+- Strider, ghast and wither-skeleton-specific combat, and long play sessions. Performance with many players.
+- Singleplayer (integrated server) loading was not tested.
+
+See the manual checklist in the README of the final report.

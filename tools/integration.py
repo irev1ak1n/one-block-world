@@ -395,9 +395,11 @@ def sc_distribution():
         stacks = len(alice.state()["stacks"])
         check("inventory filled with 36 stacks", stacks >= 36, stacks)
         server.command("gamemode spectator Bob")
+        sp = state(server)["startPos"]
+        server.command(f"fill {sp[0] - 3} {sp[1]} {sp[2] - 3} {sp[0] + 3} {sp[1]} {sp[2] + 3} stone keep")
         server.command("kill @e[type=item]")
         drops_before = entity_count(server, "@e[type=item]")
-        time.sleep(1)
+        time.sleep(9)
         drops_after = entity_count(server, "@e[type=item]")
         check("full inventory: items drop at the player's feet", drops_after >= 3, (drops_before, drops_after))
         check("full inventory: the inventory itself is unchanged", len(alice.state()["stacks"]) == stacks)
