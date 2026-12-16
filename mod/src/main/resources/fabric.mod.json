@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "oneblock",
+  "version": "${version}",
+  "name": "OneBlock",
+  "description": "Minecraft, but you start on one block and receive random items every 15 seconds.",
+  "authors": ["Illia Reviakin"],
+  "license": "MIT",
+  "environment": "server",
+  "entrypoints": {
+    "main": ["dev.oneblock.mod.OneBlock"]
+  },
+  "depends": {
+    "fabricloader": ">=0.17.0",
+    "minecraft": "${minecraft}",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}

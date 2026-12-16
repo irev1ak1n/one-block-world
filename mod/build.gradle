@@ -1,0 +1,35 @@
+plugins {
+    id 'net.fabricmc.fabric-loom'
+}
+
+base {
+    archivesName = 'oneblock'
+}
+
+repositories {
+    maven { url = 'https://maven.fabricmc.net/' }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${rootProject.minecraft_version}"
+    implementation "net.fabricmc:fabric-loader:${rootProject.loader_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${rootProject.fabric_api_version}"
+    implementation project(':core')
+    include project(':core')
+}
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(25)
+}
+
+processResources {
+    def props = [version: project.version, minecraft: rootProject.minecraft_version]
+    inputs.properties props
+    filesMatching(['fabric.mod.json', '*.mixins.json']) {
+        expand props
+    }
+}
+
+jar {
+    from(rootProject.file('LICENSE'))
+}

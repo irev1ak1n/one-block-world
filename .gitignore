@@ -1,0 +1,15 @@
+.gradle/
+.gradle-home/
+build/
+out/
+run/
+*.class
+.idea/
+*.iml
+test-servers/
+tools/bot/node_modules/
+__pycache__/
+.jdks/
+dist/
+tmp/
+hs_err_pid*.log
