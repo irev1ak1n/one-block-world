@@ -526,5 +526,125 @@
   "check": "no errors or exceptions in the server log",
   "passed": true,
   "detail": "[]"
+ },
+ {
+  "scenario": "fortress",
+  "check": "/locate finds a Nether fortress in the void Nether",
+  "passed": true,
+  "detail": "(272, None, 192)"
+ },
+ {
+  "scenario": "fortress",
+  "check": "info",
+  "passed": true,
+  "detail": "fortress located at (272, None, 192); 95 pieces with bounding boxes in the saved chunks"
+ },
+ {
+  "scenario": "fortress",
+  "check": "fortress start with piece bounding boxes is stored in chunk data",
+  "passed": true,
+  "detail": "95"
+ },
+ {
+  "scenario": "fortress",
+  "check": "no fortress blocks exist (no physical structure)",
+  "passed": true,
+  "detail": "{}"
+ },
+ {
+  "scenario": "fortress",
+  "check": "info",
+  "passed": true,
+  "detail": "largest piece bounding box (236, 52, 156, 254, 61, 174)"
+ },
+ {
+  "scenario": "fortress",
+  "check": "found a Crimson forest spot outside the fortress for the control",
+  "passed": true,
+  "detail": "(-67, 64, -59, -49, -41)"
+ },
+ {
+  "scenario": "fortress",
+  "check": "info",
+  "passed": true,
+  "detail": "biome at the nether_bricks platform: nether_wastes"
+ },
+ {
+  "scenario": "fortress",
+  "check": "info",
+  "passed": true,
+  "detail": "trial nether_bricks at (236, 53, 156, 254, 174): player at (294.5, 54.0, 156.5), entities in dimension 400"
+ },
+ {
+  "scenario": "fortress",
+  "check": "info",
+  "passed": true,
+  "detail": "nether bricks inside the fortress piece: {'blaze': 21, 'wither_skeleton': 21, 'zombified_piglin': 23, 'magma_cube': 7, 'skeleton': 6, '(any entity)': 68}"
+ },
+ {
+  "scenario": "fortress",
+  "check": "nether-brick platform inside a fortress piece: blazes or wither skeletons spawn",
+  "passed": true,
+  "detail": "{'blaze': 21, 'wither_skeleton': 21, 'zombified_piglin': 23, 'magma_cube': 7, 'skeleton': 6, '(any entity)': 68}"
+ },
+ {
+  "scenario": "fortress",
+  "check": "info",
+  "passed": true,
+  "detail": "biome at the netherrack platform: nether_wastes"
+ },
+ {
+  "scenario": "fortress",
+  "check": "info",
+  "passed": true,
+  "detail": "trial netherrack at (236, 53, 156, 254, 174): player at (294.5, 54.0, 156.5), entities in dimension 759"
+ },
+ {
+  "scenario": "fortress",
+  "check": "info",
+  "passed": true,
+  "detail": "netherrack inside the same piece: {'blaze': 19, 'wither_skeleton': 33, 'zombified_piglin': 21, 'magma_cube': 17, 'skeleton': 5, '(any entity)': 68}"
+ },
+ {
+  "scenario": "fortress",
+  "check": "netherrack in the same piece also gives fortress mobs (the piece spawn override does not need nether bricks)",
+  "passed": true,
+  "detail": "{'blaze': 19, 'wither_skeleton': 33, 'zombified_piglin': 21, 'magma_cube': 17, 'skeleton': 5, '(any entity)': 68}"
+ },
+ {
+  "scenario": "fortress",
+  "check": "info",
+  "passed": true,
+  "detail": "biome at the nether_bricks platform: crimson_forest"
+ },
+ {
+  "scenario": "fortress",
+  "check": "info",
+  "passed": true,
+  "detail": "trial nether_bricks at (-67, 64, -59, -49, -41): player at (-8.5, 65.0, -58.5), entities in dimension 71"
+ },
+ {
+  "scenario": "fortress",
+  "check": "info",
+  "passed": true,
+  "detail": "nether bricks far from any fortress: {'zombified_piglin': 7, 'piglin': 42, 'hoglin': 29, '(any entity)': 71}"
+ },
+ {
+  "scenario": "fortress",
+  "check": "control: nether bricks outside the fortress give no fortress mobs",
+  "passed": true,
+  "detail": "{'zombified_piglin': 7, 'piglin': 42, 'hoglin': 29, '(any entity)': 71}"
+ },
+ {
+  "scenario": "fortress",
+  "check": "control: ordinary Crimson forest mobs do spawn on the same kind of platform",
+  "passed": true,
+  "detail": "{'zombified_piglin': 7, 'piglin': 42, 'hoglin': 29, '(any entity)': 71}"
+ },
+ {
+  "scenario": "fortress",
+  "check": "no errors or exceptions in the server log",
+  "passed": true,
+  "detail": "[]"
  }
 ]

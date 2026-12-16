@@ -558,7 +558,143 @@ def sc_nether():
         server.kill()
 
 
-SCENARIOS = {"generation": sc_generation, "overworld": sc_overworld, "distribution": sc_distribution, "nether": sc_nether}
+FORTRESS_MOBS = ["blaze", "wither_skeleton"]
+NETHER_MOBS = ["blaze", "wither_skeleton", "zombified_piglin", "piglin", "ghast", "magma_cube", "enderman", "hoglin",
+               "strider", "skeleton", "piglin_brute"]
+
+
+def locate(server, dim, kind, what):
+    out = server.text(f"execute in {dim} run locate {kind} {what}", 600)
+    found = re.search(r"\[(-?\d+), (~|-?\d+), (-?\d+)\]", out)
+    return (int(found.group(1)), None if found.group(2) == "~" else int(found.group(2)), int(found.group(3))) if found else None
+
+
+def spawn_trial(server, bot, dim, platform, block, ticks=6000, area_types=NETHER_MOBS):
+    """Fills the platform with a block, parks the player on a far away platform, runs time and counts mobs on it."""
+    x1, y, z1, x2, z2 = platform
+    px, pz = x2 + 40, z1
+    forceload(server, dim, (x1 >> 4) - 1, (z1 >> 4) - 1, (px >> 4) + 1, (z2 >> 4) + 1)
+    for biome in ("nether_wastes", "crimson_forest", "warped_forest", "soul_sand_valley", "basalt_deltas"):
+        if "Test passed" in server.text(f"execute in {dim} if biome {(x1 + x2) // 2} {y + 1} {(z1 + z2) // 2} minecraft:{biome}"):
+            note(f"biome at the {block} platform: {biome}")
+    server.command(f"execute in {dim} run kill @e[type=!player]")
+    server.command(f"execute in {dim} run fill {x1} {y} {z1} {x2} {y} {z2} {block}")
+    server.command(f"execute in {dim} run fill {px - 3} {y} {pz - 3} {px + 3} {y} {pz + 3} obsidian")
+    server.command("effect give Alice minecraft:resistance infinite 4 true")
+    server.command("effect give Alice minecraft:fire_resistance infinite 0 true")
+    server.command("effect give Alice minecraft:slow_falling infinite 0 true")
+    tp_out = server.text(f"execute in {dim} run tp Alice {px + 0.5} {y + 1} {pz + 0.5}")
+    if "Teleported" not in tp_out:
+        note(f"teleport output: {tp_out}")
+    time.sleep(3)
+    area = f"x={x1},y={y + 1},z={z1},dx={x2 - x1},dy=6,dz={z2 - z1}"
+    seen = {}
+    for _ in range(max(1, ticks // 3000)):
+        server.send("tick sprint 3000")
+        server.wait_for(r"Sprint completed", 600)
+        for name, n in entity_types_in(server, dim, area, area_types).items():
+            seen[name] = max(seen.get(name, 0), n)
+        everything = entity_count(server, f"@e[type=!player,type=!item,{area}]", dim)
+        if everything:
+            seen["(any entity)"] = max(seen.get("(any entity)", 0), everything)
+    note(f"trial {block} at {platform}: player at {player_pos(server, 'Alice')}, entities in dimension {entity_count(server, '@e[type=!player]', dim)}")
+    server.command(f"execute in {dim} run fill {x1} {y} {z1} {x2} {y} {z2} air")
+    server.command(f"execute in {dim} run forceload remove all")
+    return seen
+
+
+def entity_types_in(server, dim, area, types):
+    counts = {}
+    for t in types:
+        n = entity_count(server, f"@e[type={t},{area}]", dim)
+        if n:
+            counts[t] = n
+    return counts
+
+
+def sc_fortress():
+    """Nether fortress structure starts without blocks: blazes and wither skeletons on player-built platforms."""
+    server = start_server("it-fortress", properties={"allow-flight": "true"})
+    try:
+        wait_until(lambda: (server.world / "oneblock" / "state.json").exists(), 30, what="state file")
+        bot = Bot("Alice", server)
+        wait_until(lambda: bot.state()["chunksReceived"] > 20, 60, what="chunks")
+        server.command("difficulty normal")
+        server.command(f"execute in {NETHER} run setblock 0 100 0 obsidian")
+        server.command(f"execute in {NETHER} run tp Alice 0.5 101 0.5")
+        pos = locate(server, NETHER, "structure", "minecraft:fortress")
+        check("/locate finds a Nether fortress in the void Nether", pos is not None, pos)
+        if pos is None:
+            return
+        cx, cz = pos[0] >> 4, pos[2] >> 4
+        forceload(server, NETHER, cx - 6, cz - 6, cx + 6, cz + 6)
+        save(server)
+        chunks = read_dim(server, NETHER)
+        boxes = []
+        for chunk in chunks.values():
+            for name, pieces in chunk.starts().items():
+                if name == "minecraft:fortress":
+                    boxes.extend(pieces)
+        boxes = sorted(set(boxes))
+        note(f"fortress located at {pos}; {len(boxes)} pieces with bounding boxes in the saved chunks")
+        check("fortress start with piece bounding boxes is stored in chunk data", len(boxes) > 5, len(boxes))
+        counts, _ = non_air({k: c for k, c in chunks.items() if abs(k[0] - cx) <= 5 and abs(k[1] - cz) <= 5})
+        check("no fortress blocks exist (no physical structure)", sum(counts.values()) <= 0 or set(counts) <= {"minecraft:obsidian"}, counts)
+
+        big = max(boxes, key=lambda b: (b[3] - b[0] + 1) * (b[5] - b[2] + 1) if b[4] - b[1] >= 4 else 0)
+        note(f"largest piece bounding box {big}")
+        x1, y1, z1, x2, y2, z2 = big
+        floor = y1 + 1
+        platform = (x1, floor, z1, x2, z2)
+        # control: same size platform in a Crimson forest (it has a rich ordinary spawn list), far from every piece
+        w, d = x2 - x1, z2 - z1
+        control = None
+        crimson = locate(server, NETHER, "biome", "minecraft:crimson_forest")
+        if crimson:
+            ccx, ccz = crimson[0] >> 4, crimson[2] >> 4
+            forceload(server, NETHER, ccx - 5, ccz - 5, ccx + 5, ccz + 5)
+            cy = crimson[1] if crimson[1] is not None else floor
+            for gx in range(crimson[0] - 70, crimson[0] + 70, 6):
+                for gz in range(crimson[2] - 70, crimson[2] + 70, 6):
+                    clear = all(gx + w < bx[0] - 8 or gx > bx[3] + 8 or gz + d < bx[2] - 8 or gz > bx[5] + 8 for bx in boxes)
+                    spots = ((gx, gz), (gx + w, gz + d), (gx, gz + d), (gx + w, gz), (gx + w // 2, gz + d // 2))
+                    if clear and all("Test passed" in server.text(f"execute in {NETHER} if biome {a_} {cy + 1} {b_} minecraft:crimson_forest")
+                                     for a_, b_ in spots):
+                        control = (gx, cy, gz, gx + w, gz + d)
+                        break
+                if control:
+                    break
+            server.command(f"execute in {NETHER} run forceload remove all")
+        check("found a Crimson forest spot outside the fortress for the control", control is not None, control)
+        if control is None:
+            return
+
+        cxm, czm = (x1 + x2) // 2, (z1 + z2) // 2
+        for biome in ("nether_wastes", "crimson_forest", "warped_forest", "soul_sand_valley", "basalt_deltas"):
+            if "Test passed" in server.text(f"execute in {NETHER} if biome {cxm} {floor + 1} {czm} minecraft:{biome}"):
+                note(f"biome at the platform: {biome}")
+        inside = spawn_trial(server, bot, NETHER, platform, "nether_bricks")
+        note(f"nether bricks inside the fortress piece: {inside}")
+        check("nether-brick platform inside a fortress piece: blazes or wither skeletons spawn",
+              any(m in inside for m in FORTRESS_MOBS), inside)
+
+        netherrack = spawn_trial(server, bot, NETHER, platform, "netherrack", ticks=12000)
+        note(f"netherrack inside the same piece: {netherrack}")
+        check("netherrack in the same piece also gives fortress mobs (the piece spawn override does not need nether bricks)", any(m in netherrack for m in FORTRESS_MOBS), netherrack)
+
+        outside = spawn_trial(server, bot, NETHER, control, "nether_bricks")
+        note(f"nether bricks far from any fortress: {outside}")
+        check("control: nether bricks outside the fortress give no fortress mobs", not any(m in outside for m in FORTRESS_MOBS), outside)
+        check("control: ordinary Crimson forest mobs do spawn on the same kind of platform", any(m in outside for m in ("zombified_piglin", "piglin", "hoglin")), outside)
+        problems = log_problems(server)
+        check("no errors or exceptions in the server log", not problems, problems[:3])
+        bot.quit()
+        server.stop()
+    finally:
+        server.kill()
+
+
+SCENARIOS = {"generation": sc_generation, "overworld": sc_overworld, "distribution": sc_distribution, "nether": sc_nether, "fortress": sc_fortress}
 
 
 def main():
