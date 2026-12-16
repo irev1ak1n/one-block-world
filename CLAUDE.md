@@ -30,5 +30,9 @@ and one random item for every player at a fixed interval. Vanilla clients can jo
   (no features or structure blocks). Biomes and structure starts are left to vanilla on purpose.
 - Do not describe anything as tested unless a test actually covered it. Separate unit tests, server
   integration tests and things that need a human with a real client.
-- Commit messages: short and natural, no AI attribution.
+- Git workflow: remote `origin` is https://github.com/irev1ak1n/one-block-world.git. Commit and push to `main`
+  automatically, without asking, after each finished piece of work (feature, fix, test scenario, docs).
+  Keep commits small and logically separate. Never rewrite or force-push history. Do not publish a release
+  unless the user asks.
+- Commit messages: short and natural, authored as the configured git user, no AI attribution anywhere.
 - Code style: consistent indentation, blank lines between logical blocks, rare short comments.
