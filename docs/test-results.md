@@ -39,4 +39,13 @@ Raw results: `test-results/integration-26.3.json`.
 - Strider, ghast and wither-skeleton-specific combat, and long play sessions. Performance with many players.
 - Singleplayer (integrated server) loading was not tested.
 
-See the manual checklist in the README of the final report.
+## Manual gameplay checklist
+
+1. Join a fresh world with a vanilla client: you stand on one grass block, in survival.
+2. `/oneblock start`: an item arrives every interval; fill the inventory and check the drop.
+3. Build a platform at night: hostile mobs spawn. Sleep in a bed: the respawn point works after dying.
+4. Build a portal, go through, and check the arrival platform; come back; try piglin bartering.
+5. `/locate structure minecraft:fortress`, build a nether-brick platform inside it, wait for blazes.
+6. `/oneblock portalboost 12` and overwrite eyes, build the End portal, jump in.
+7. Fight the dragon: it flies, perches and takes damage; kill it, collect XP and the egg, use the exit portal.
+8. Restart the server mid-game: distribution state is kept and nothing is regenerated.
