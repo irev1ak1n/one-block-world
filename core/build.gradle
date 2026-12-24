@@ -22,6 +22,11 @@ dependencies {
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
 
+// Java 17 is the lowest version any supported Minecraft needs.
+tasks.withType(JavaCompile).configureEach {
+    options.release = 17
+}
+
 tasks.test {
     useJUnitPlatform()
     testLogging {

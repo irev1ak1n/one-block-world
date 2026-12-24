@@ -6,6 +6,8 @@ base {
     archivesName = 'oneblock'
 }
 
+version = "${rootProject.mod_version}+mc${rootProject.minecraft_version}"
+
 repositories {
     maven { url = 'https://maven.fabricmc.net/' }
 }
@@ -22,8 +24,15 @@ java {
     toolchain.languageVersion = JavaLanguageVersion.of(25)
 }
 
+sourceSets {
+    main {
+        java.srcDir rootProject.file('mod-common/src/main/java')
+        resources.srcDir rootProject.file('mod-common/src/main/resources')
+    }
+}
+
 processResources {
-    def props = [version: project.version, minecraft: rootProject.minecraft_version]
+    def props = [version: project.version, minecraft: rootProject.minecraft_version, java: 25, loader: '0.17.0']
     inputs.properties props
     filesMatching(['fabric.mod.json', '*.mixins.json']) {
         expand props

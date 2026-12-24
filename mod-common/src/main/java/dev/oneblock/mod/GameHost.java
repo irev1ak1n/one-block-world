@@ -19,7 +19,7 @@ final class GameHost implements Host {
     public Collection<Player> onlinePlayers() {
         List<Player> players = new ArrayList<>();
         for (ServerPlayer player : runtime.server.getPlayerList().getPlayers()) {
-            players.add(new Player(player.getUUID(), player.getGameProfile().name()));
+            players.add(new Player(player.getUUID(), Compat.playerName(player)));
         }
         return players;
     }

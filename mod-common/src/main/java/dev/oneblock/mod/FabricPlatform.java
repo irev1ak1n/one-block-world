@@ -8,16 +8,14 @@ import dev.oneblock.core.command.Host;
 import dev.oneblock.core.command.Result;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.arguments.EntityArgument;
-import net.minecraft.commands.arguments.IdentifierArgument;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.server.permissions.Permissions;
 
 /** Connects the command tree to vanilla command sources. Only vanilla argument types are used, so vanilla clients understand the tree. */
 final class FabricPlatform implements CommandTree.Platform<CommandSourceStack> {
     @Override
     public boolean isOperator(CommandSourceStack source) {
-        return source.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER);
+        return Compat.isOperator(source);
     }
 
     @Override
@@ -33,12 +31,12 @@ final class FabricPlatform implements CommandTree.Platform<CommandSourceStack> {
 
     @Override
     public ArgumentType<?> itemArgumentType() {
-        return IdentifierArgument.id();
+        return Compat.idArgument();
     }
 
     @Override
     public String readItem(CommandContext<CommandSourceStack> context, String name) {
-        return IdentifierArgument.getId(context, name).toString();
+        return Compat.readId(context, name);
     }
 
     @Override
@@ -49,6 +47,6 @@ final class FabricPlatform implements CommandTree.Platform<CommandSourceStack> {
     @Override
     public Host.Player readPlayer(CommandContext<CommandSourceStack> context, String name) throws CommandSyntaxException {
         ServerPlayer player = EntityArgument.getPlayer(context, name);
-        return new Host.Player(player.getUUID(), player.getGameProfile().name());
+        return new Host.Player(player.getUUID(), Compat.playerName(player));
     }
 }

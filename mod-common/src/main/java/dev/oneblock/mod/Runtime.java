@@ -127,13 +127,13 @@ final class Runtime {
                 if (item.isEmpty()) {
                     return;
                 }
-                ServerLevel level = player.level();
+                ServerLevel level = Compat.level(player);
                 ItemEntity entity = new ItemEntity(level, player.getX(), player.getY() + 0.1, player.getZ(), item);
                 entity.setDeltaMovement(0, 0.1, 0);
                 level.addFreshEntity(entity);
             }
         }, stack);
-        player.level().playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.ITEM_PICKUP,
+        Compat.level(player).playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.ITEM_PICKUP,
                 SoundSource.PLAYERS, 0.3F, 1.0F);
     }
 
