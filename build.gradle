@@ -20,3 +20,14 @@ subprojects {
         reproducibleFileOrder = true
     }
 }
+
+// Release jars for every supported Minecraft version, side by side in dist/ (ignored by git).
+tasks.register('dist', Copy) {
+    dependsOn ':mod:jar', ':mod-1.21.1:remapJar', ':mod-1.20.1:remapJar'
+    from {
+        [project(':mod').tasks.named('jar').get().archiveFile,
+         project(':mod-1.21.1').tasks.named('remapJar').get().archiveFile,
+         project(':mod-1.20.1').tasks.named('remapJar').get().archiveFile]
+    }
+    into layout.projectDirectory.dir('dist')
+}
