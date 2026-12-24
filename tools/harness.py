@@ -1,4 +1,6 @@
-"""Test harness: real Fabric dedicated servers for Minecraft 26.3 and a protocol-level client.
+"""Test harness: real Fabric dedicated servers for Minecraft 26.3, 1.21.1 and 1.20.1 and protocol-level clients.
+
+The version comes from the OB_MC environment variable (default 26.3).
 
 Running servers means you accept the Minecraft EULA (https://aka.ms/MinecraftEULA).
 Set ACCEPT_MINECRAFT_EULA=true to confirm.
@@ -16,9 +18,17 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SERVERS = ROOT / "test-servers"
 CACHE = SERVERS / "cache"
-VERSION = "26.3"
 LOADER = "0.20.1"
-FABRIC_API = "0.169.0+26.3"
+TARGETS = {
+    "26.3": {"java": 25, "api": "0.169.0+26.3", "client": "java"},
+    "1.21.1": {"java": 21, "api": "0.116.19+1.21.1", "client": "node"},
+    "1.20.1": {"java": 17, "api": "0.92.13+1.20.1", "client": "node"},
+}
+VERSION = os.environ.get("OB_MC", "26.3")
+if VERSION not in TARGETS:
+    raise SystemExit(f"unsupported OB_MC={VERSION}; use one of {', '.join(TARGETS)}")
+TARGET = TARGETS[VERSION]
+FABRIC_API = TARGET["api"]
 CLASSES = CACHE / "protocol-client-classes"
 
 
@@ -35,6 +45,19 @@ def jdk25():
             if 'JAVA_VERSION="25' in release:
                 return Path(home)
     raise SystemExit("Java 25 not found; set OB_JDK25")
+
+
+def java_home(major):
+    """Home of a JDK with the given major version: OB_JDK<major>, JAVA_HOME, or a path from gradle.properties."""
+    candidates = [os.environ.get(f"OB_JDK{major}"), os.environ.get("JAVA_HOME")]
+    match = re.search(r"installations\.paths=(\S+)", (ROOT / "gradle.properties").read_text())
+    if match:
+        candidates += match[1].split(",")
+    for home in candidates:
+        release = Path(home) / "release" if home else None
+        if release and release.exists() and f'JAVA_VERSION="{major}' in release.read_text(errors="replace"):
+            return Path(home)
+    raise SystemExit(f"Java {major} not found; set OB_JDK{major}")
 
 
 def link_tree(source, target):
@@ -108,7 +131,7 @@ class Server:
             shutil.copy(self.mod_jar, mods)
 
     def start(self, timeout=420):
-        command = [str(jdk25() / "bin" / "java.exe"), f"-Xms{self.memory}", f"-Xmx{self.memory}",
+        command = [str(java_home(TARGET["java"]) / "bin" / "java.exe"), f"-Xms{self.memory}", f"-Xmx{self.memory}",
                    "-jar", "server.jar", "nogui"]
         self.lines = []
         self._queue = queue.Queue()
@@ -185,7 +208,9 @@ class Server:
 
 
 def bot_command(name, port):
-    """Command line of the protocol client, compiled on first use."""
+    """Command line of the protocol client; the Java one is compiled on first use."""
+    if TARGET["client"] == "node":
+        return ["node", str(ROOT / "tools" / "bot" / "client.js"), name, VERSION, str(port)]
     source = ROOT / "tools" / "protocol-client" / "ObClient.java"
     compiled = CLASSES / "ObClient.class"
     classpath = (CACHE / "mcpl-classpath.txt").read_text().strip()

@@ -1,10 +1,12 @@
-"""Integration tests that run real Minecraft 26.3 Fabric servers with the built mod.
+"""Integration tests that run real Fabric servers (26.3, 1.21.1 or 1.20.1) with the packaged mod.
 
     python tools/integration.py <scenario> [<scenario> ...]
     python tools/integration.py all
 
+OB_MC picks the Minecraft version (default 26.3). Build the jars first with gw.ps1 build dist.
+
 Running servers means you accept the Minecraft EULA: set ACCEPT_MINECRAFT_EULA=true.
-Results are appended to test-results/integration-26.3.json.
+Results are written to test-results/integration-<version>.json.
 """
 import json
 import re
@@ -14,10 +16,10 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 import anvil
-from harness import Bot, Server, ROOT, wait_until
+from harness import Bot, Server, ROOT, VERSION, wait_until
 
-JAR = Path(sys.argv[0]).resolve().parent.parent / "mod" / "build" / "libs" / "oneblock-1.0.0.jar"
-RESULTS_FILE = ROOT / "test-results" / "integration-26.3.json"
+JAR = ROOT / "dist" / f"oneblock-1.0.0+mc{VERSION}.jar"
+RESULTS_FILE = ROOT / "test-results" / f"integration-{VERSION}.json"
 OVERWORLD, NETHER, END = "minecraft:overworld", "minecraft:the_nether", "minecraft:the_end"
 
 RESULTS = []
@@ -41,11 +43,38 @@ def jar_path():
 
 # ---------------------------------------------------------------- server helpers
 
+# every version gets its own folders and ports, so versions can be tested side by side
+PORT_OFFSET = {"26.3": 0, "1.21.1": 10, "1.20.1": 20}[VERSION]
+
+
 def start_server(name, mod=True, config=None, port=25599, clean=True, properties=None, seed="8675309"):
-    server = Server(name, JAR, port=port, mod=mod, properties=properties, seed=seed)
+    server = Server(f"{name}-{VERSION}", JAR, port=port + PORT_OFFSET, mod=mod, properties=properties, seed=seed)
     server.setup(clean=clean, config=config)
     server.start()
     return server
+
+
+# 1.20.1 has neither `tick` nor `execute if loaded`, and its item NBT says Count instead of count.
+# Before 26.x, held items are in HandItems instead of equipment.
+LEGACY_NBT = VERSION == "1.20.1"
+HAS_TICK = VERSION != "1.20.1"
+HAND_ITEMS = VERSION != "26.3"
+
+
+def advance(server, ticks, timeout=600):
+    """Runs the server for a number of ticks: fast with `tick sprint` where it exists, in real time otherwise."""
+    if HAS_TICK:
+        server.send(f"tick sprint {ticks}")
+        server.wait_for(r"Sprint completed", timeout)
+    else:
+        time.sleep(ticks / 20)
+
+
+def chunk_loaded(server, dim, x, z):
+    if HAS_TICK:
+        return "Test passed" in server.text(f"execute in {dim} if loaded {x} 0 {z}")
+    # setblock refuses to touch an unloaded position, and 'keep' leaves air alone
+    return "not loaded" not in server.text(f"execute in {dim} run setblock {x} 0 {z} minecraft:air keep")
 
 
 def forceload(server, dim, x1, z1, x2, z2, timeout=900):
@@ -57,7 +86,7 @@ def forceload(server, dim, x1, z1, x2, z2, timeout=900):
     deadline = time.time() + timeout
     for cx in range(x1, x2 + 1):
         for cz in range(z1, z2 + 1):
-            while "Test passed" not in server.text(f"execute in {dim} if loaded {cx * 16} 0 {cz * 16}"):
+            while not chunk_loaded(server, dim, cx * 16, cz * 16):
                 if time.time() > deadline:
                     raise TimeoutError(f"chunk {cx},{cz} in {dim} did not load")
                 time.sleep(0.5)
@@ -109,7 +138,7 @@ def log_problems(server):
 def entity_count(server, selector, dim=None):
     """Number of entities matching a selector, looked up in a dimension (default: the console's, the overworld)."""
     out = server.text(f"execute {'in ' + dim + ' ' if dim else ''}if entity {selector}")
-    found = re.search(r"Count: (\d+)", out)
+    found = re.search(r"(?i)count: (\d+)", out)
     return int(found.group(1)) if found else 0
 
 
@@ -193,8 +222,9 @@ def sc_generation():
             check(f"{dim.split(':')[1]}: biomes identical to vanilla", compared > 0 and mismatched == 0,
                   f"{compared} sections in {shared} chunks compared, {mismatched} differ")
 
-            mod_starts = {k: c.starts() for k, c in modded[dim].items() if c.starts()}
-            ref_starts = {k: snapshots[dim][k].starts() for k in modded[dim] if k in snapshots[dim] and snapshots[dim][k].starts()}
+            mod_starts = {k: normalized_starts(c) for k, c in modded[dim].items() if c.starts()}
+            ref_starts = {k: normalized_starts(snapshots[dim][k]) for k in modded[dim]
+                          if k in snapshots[dim] and snapshots[dim][k].starts()}
             names = sorted({n for s in mod_starts.values() for n in s})
             check(f"{dim.split(':')[1]}: structure starts and bounding boxes identical to vanilla",
                   mod_starts == ref_starts, f"{sum(len(s) for s in mod_starts.values())} starts: {names}")
@@ -203,6 +233,15 @@ def sc_generation():
         mod.stop()
     finally:
         mod.kill()
+
+
+def normalized_starts(chunk):
+    """Structure starts, except that a buried treasure's height is ignored: vanilla moves that piece down to the
+    sea floor when it places it, and placing is exactly what this mod skips."""
+    starts = chunk.starts()
+    if "minecraft:buried_treasure" in starts:
+        starts["minecraft:buried_treasure"] = [(b[0], 0, b[2], b[3], 0, b[5]) for b in starts["minecraft:buried_treasure"]]
+    return starts
 
 
 def player_pos(server, name):
@@ -260,7 +299,7 @@ def sc_overworld():
         sx, sz = start[0] + 40, start[2] - 16
         server.command(f"fill {sx} {start[1]} {sz} {sx + 32} {start[1]} {sz + 32} stone")
         server.command("time set midnight")
-        server.command("tick sprint 3000", 300)
+        advance(server, 3000, 300)
         time.sleep(1)
         area = f"x={sx},y={start[1] + 1},z={sz},dx=32,dy=6,dz=32"
         mobs = entity_types(server, area, HOSTILE)
@@ -531,7 +570,7 @@ def sc_nether():
         ax, ay, az = int(arrive[0]), int(arrive[1]), int(arrive[2])
         server.command(f"execute in {NETHER} run fill {ax - 6} {ay - 1} {az + 8} {ax + 6} {ay - 1} {az + 14} stone")
         server.command(f"execute in {NETHER} run summon piglin {ax} {ay} {az + 11} {{PersistenceRequired:1b}}")
-        server.command(f"execute in {NETHER} run summon item {ax} {ay + 1} {az + 12} {{Item:{{id:\"minecraft:gold_ingot\",count:1}}}}")
+        server.command(f"execute in {NETHER} run summon item {ax} {ay + 1} {az + 12} {{Item:{{id:\"minecraft:gold_ingot\",{'Count:1b' if LEGACY_NBT else 'count:1'}}}}}")
         time.sleep(1)
         wait_until(lambda: entity_count(server, f"@e[type=piglin]", NETHER) == 1, 5, what="piglin")
         deadline = time.time() + 40
@@ -539,8 +578,9 @@ def sc_nether():
         while time.time() < deadline:
             time.sleep(2)
             gold = entity_count(server, f"@e[type=item,nbt=!{{Item:{{id:\"minecraft:gold_ingot\"}}}}]", NETHER)
-            held = server.text(f"execute in {NETHER} run data get entity @e[type=piglin,limit=1] equipment")
-            if gold >= 1 or ("mainhand" in held and "gold_ingot" not in held):
+            held = server.text(f"execute in {NETHER} run data get entity @e[type=piglin,limit=1] {'HandItems' if HAND_ITEMS else 'equipment'}")
+            in_hand = "id:" in held if HAND_ITEMS else "mainhand" in held
+            if gold >= 1 or (in_hand and "gold_ingot" not in held):
                 bartered = True
                 break
         check("piglin barters: the gold ingot was exchanged for another item", bartered, held)
@@ -592,8 +632,7 @@ def spawn_trial(server, bot, dim, platform, block, ticks=6000, area_types=NETHER
     area = f"x={x1},y={y + 1},z={z1},dx={x2 - x1},dy=6,dz={z2 - z1}"
     seen = {}
     for _ in range(max(1, ticks // 3000)):
-        server.send("tick sprint 3000")
-        server.wait_for(r"Sprint completed", 600)
+        advance(server, 3000, 600)
         for name, n in entity_types_in(server, dim, area, area_types).items():
             seen[name] = max(seen.get(name, 0), n)
         everything = entity_count(server, f"@e[type=!player,type=!item,{area}]", dim)
@@ -848,8 +887,7 @@ def sc_end():
         hp_before = number(dragon_data("Health"))
         check("dragon has full health at the start", hp_before is not None and hp_before >= 199, hp_before)
         for _ in range(8):
-            server.send("tick sprint 400")
-            server.wait_for(r"Sprint completed", 300)
+            advance(server, 400, 300)
             phase = number(dragon_data("DragonPhase"))
             if phase is not None:
                 phases.add(int(phase))
@@ -869,7 +907,8 @@ def sc_end():
         check("dragon takes damage", hp_after is not None and hp_after < hp_before, (hp_before, hp_after, out))
 
         # freeze time, put a platform under the dragon so the XP orbs reach the player, then kill it
-        server.command("tick freeze")
+        if HAS_TICK:
+            server.command("tick freeze")
         dpos = re.findall(r"-?\d+\.\d+", dragon_data("Pos"))
         dx, dy, dz = (float(v) for v in dpos[:3])
         plat = (int(dx) - 2, max(int(dy) - 4, 5), int(dz) - 2)
@@ -880,9 +919,12 @@ def sc_end():
         time.sleep(1)
         server.command(f"execute in {END} run effect give Alice minecraft:resistance 1000 4 true")
         server.command(f"execute in {END} run data modify entity @e[type=ender_dragon,limit=1] Health set value 0f")
-        server.command("tick unfreeze")
-        server.send("tick sprint 700")
-        server.wait_for(r"Sprint completed", 300)
+        if HAS_TICK:
+            server.command("tick unfreeze")
+        else:
+            # no tick freeze here: bring the dragon over the platform instead
+            server.command(f"execute in {END} run tp @e[type=ender_dragon,limit=1] {plat[0] + 2.5} {plat[1] + 3} {plat[2] + 2.5}")
+        advance(server, 700, 300)
         time.sleep(2)
         check("the dragon dies (death animation finishes and it is removed)", entity_count(server, "@e[type=ender_dragon]", END) == 0)
         xp_server = server.text("data get entity Alice XpLevel")
@@ -924,6 +966,8 @@ SCENARIOS = {"generation": sc_generation, "overworld": sc_overworld, "distributi
 
 
 def main():
+    if not JAR.exists():
+        raise SystemExit(f"{JAR} is missing; run `.\\gw.ps1 build dist` first")
     wanted = sys.argv[1:] or ["all"]
     names = list(SCENARIOS) if wanted == ["all"] else wanted
     for name in names:
