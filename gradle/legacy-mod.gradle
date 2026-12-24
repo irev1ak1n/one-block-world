@@ -1,0 +1,42 @@
+// Shared build for the older, obfuscated Minecraft versions. Each module sets mcVersion, javaVersion and fabricApi first.
+repositories {
+    maven { url = 'https://maven.fabricmc.net/' }
+}
+
+base {
+    archivesName = 'oneblock'
+}
+
+version = "${rootProject.mod_version}+mc${mcVersion}"
+
+dependencies {
+    minecraft "com.mojang:minecraft:${mcVersion}"
+    mappings loom.officialMojangMappings()
+    modImplementation "net.fabricmc:fabric-loader:${rootProject.loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${fabricApi}"
+    implementation project(':core')
+    include project(':core')
+}
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(javaVersion)
+}
+
+sourceSets {
+    main {
+        java.srcDir rootProject.file('mod-common/src/main/java')
+        resources.srcDir rootProject.file('mod-common/src/main/resources')
+    }
+}
+
+processResources {
+    def props = [version: project.version, minecraft: mcVersion, java: javaVersion, loader: '0.15.0']
+    inputs.properties props
+    filesMatching(['fabric.mod.json', '*.mixins.json']) {
+        expand props
+    }
+}
+
+jar {
+    from(rootProject.file('LICENSE'))
+}

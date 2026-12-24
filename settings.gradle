@@ -6,6 +6,7 @@ pluginManagement {
     }
     plugins {
         id 'net.fabricmc.fabric-loom' version "${loom_version}"
+        id 'net.fabricmc.fabric-loom-remap' version "${loom_version}"
     }
 }
 
@@ -13,3 +14,5 @@ rootProject.name = 'oneblock'
 
 include 'core'
 include 'mod'
+include 'mod-1.21.1'
+include 'mod-1.20.1'
