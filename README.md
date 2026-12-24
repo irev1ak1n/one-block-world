@@ -2,7 +2,8 @@
 
 Minecraft, but you start on one block and receive random items every 15 seconds.
 
-OneBlock is a server-side Fabric mod for Minecraft Java **26.3**. All three dimensions are void. You spawn on a single
+OneBlock is a server-side Fabric mod for Minecraft Java **26.3, 1.21.1 and 1.20.1**, with the same features on all
+three. All three dimensions are void. You spawn on a single
 grass block and every player gets one random item at a fixed interval. Vanilla clients can join without installing
 anything.
 
@@ -21,8 +22,8 @@ anything.
 
 ## Install
 
-1. Install Java 25 and a Fabric server for Minecraft 26.3 (Fabric Loader 0.17 or newer).
-2. Put the [Fabric API](https://modrinth.com/mod/fabric-api) and `oneblock-1.0.0.jar` in the server `mods/` folder.
+1. Pick the jar that matches your Minecraft version and install the Java and Fabric Loader it needs (table below).
+2. Put the [Fabric API](https://modrinth.com/mod/fabric-api) and that jar in the server `mods/` folder.
 3. Start the server with a **new world**. The generator changes apply to every noise-based dimension, so do not use
    the mod on a world you want to keep.
 
@@ -62,18 +63,26 @@ given out.
 
 ## Compatibility
 
-- Minecraft Java 26.3, Fabric Loader 0.17+, Fabric API, Java 25.
+| Minecraft | Jar | Java | Fabric Loader | Fabric API tested with |
+|---|---|---|---|---|
+| 26.3 | `oneblock-1.0.0+mc26.3.jar` | 25 | 0.17+ | 0.169.0+26.3 |
+| 1.21.1 | `oneblock-1.0.0+mc1.21.1.jar` | 21 | 0.15+ | 0.116.19+1.21.1 |
+| 1.20.1 | `oneblock-1.0.0+mc1.20.1.jar` | 17 | 0.15+ | 0.92.13+1.20.1 |
+
 - Server side only. Vanilla clients can join.
 - Two small mixins: no terrain in noise-based chunk generators, and no features or structure blocks. Biomes and
   structure starts are left to vanilla.
+- Commands, config, item pool, world setup and progression behave the same on every version. Details and the few
+  differences are in [docs/compatibility.md](docs/compatibility.md).
 
 ## Building
 
 ```powershell
-.\gw.ps1 build
+.\gw.ps1 build dist
 ```
 
-The jar is written to `mod/build/libs/oneblock-1.0.0.jar`. Tests and the test harness are described in
+`build` compiles all three versions and runs the unit tests. `dist` copies one release jar per version into `dist/`
+(ignored by git). Gradle toolchains need JDK 17, 21 and 25; their paths are listed in `gradle.properties`. Tests and the test harness are described in
 [tools/README.md](tools/README.md); results are in [docs/test-results.md](docs/test-results.md).
 
 ## License
