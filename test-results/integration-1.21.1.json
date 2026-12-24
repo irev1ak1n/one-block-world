@@ -1,0 +1,986 @@
+[
+ {
+  "scenario": "generation",
+  "check": "info",
+  "passed": true,
+  "detail": "reference chunks: overworld=361, the_nether=361, the_end=361"
+ },
+ {
+  "scenario": "generation",
+  "check": "state file written after first start",
+  "passed": true,
+  "detail": ""
+ },
+ {
+  "scenario": "generation",
+  "check": "start position recorded",
+  "passed": true,
+  "detail": "(24, 63, 88)"
+ },
+ {
+  "scenario": "generation",
+  "check": "overworld: exactly one non-air block in the loaded area",
+  "passed": true,
+  "detail": "{'minecraft:grass_block': 1}"
+ },
+ {
+  "scenario": "generation",
+  "check": "overworld: that block is a grass block at the recorded start position",
+  "passed": true,
+  "detail": "{'minecraft:grass_block': [(24, 63, 88)]}"
+ },
+ {
+  "scenario": "generation",
+  "check": "reference overworld really has terrain",
+  "passed": true,
+  "detail": "11592310"
+ },
+ {
+  "scenario": "generation",
+  "check": "nether: no blocks at all (no terrain, lava, bedrock or structures)",
+  "passed": true,
+  "detail": "{}"
+ },
+ {
+  "scenario": "generation",
+  "check": "reference nether really has terrain",
+  "passed": true,
+  "detail": "7891098"
+ },
+ {
+  "scenario": "generation",
+  "check": "end: no blocks before anyone arrives (no island, towers or crystals' bedrock)",
+  "passed": true,
+  "detail": "{}"
+ },
+ {
+  "scenario": "generation",
+  "check": "reference end really has an island",
+  "passed": true,
+  "detail": "983595"
+ },
+ {
+  "scenario": "generation",
+  "check": "overworld: biomes identical to vanilla",
+  "passed": true,
+  "detail": "8664 sections in 361 chunks compared, 0 differ"
+ },
+ {
+  "scenario": "generation",
+  "check": "overworld: structure starts and bounding boxes identical to vanilla",
+  "passed": true,
+  "detail": "1 starts: ['minecraft:mineshaft']"
+ },
+ {
+  "scenario": "generation",
+  "check": "the_nether: biomes identical to vanilla",
+  "passed": true,
+  "detail": "5776 sections in 361 chunks compared, 0 differ"
+ },
+ {
+  "scenario": "generation",
+  "check": "the_nether: structure starts and bounding boxes identical to vanilla",
+  "passed": true,
+  "detail": "0 starts: []"
+ },
+ {
+  "scenario": "generation",
+  "check": "the_end: biomes identical to vanilla",
+  "passed": true,
+  "detail": "5776 sections in 361 chunks compared, 0 differ"
+ },
+ {
+  "scenario": "generation",
+  "check": "the_end: structure starts and bounding boxes identical to vanilla",
+  "passed": true,
+  "detail": "0 starts: []"
+ },
+ {
+  "scenario": "generation",
+  "check": "no errors or exceptions in the server log",
+  "passed": true,
+  "detail": "[]"
+ },
+ {
+  "scenario": "overworld",
+  "check": "first join: survival mode",
+  "passed": true,
+  "detail": "SURVIVAL"
+ },
+ {
+  "scenario": "overworld",
+  "check": "first join: standing on the start block",
+  "passed": true,
+  "detail": "[24.5, 64, 88.5] start=(24, 63, 88)"
+ },
+ {
+  "scenario": "overworld",
+  "check": "first join: start block is grass",
+  "passed": true,
+  "detail": "{'name': 'grass_block', 'properties': {'snowy': False}}"
+ },
+ {
+  "scenario": "overworld",
+  "check": "player recorded as known",
+  "passed": true,
+  "detail": "['10920508-d5d8-3eed-93d2-92f193afe7d7']"
+ },
+ {
+  "scenario": "overworld",
+  "check": "reconnect: not teleported back to the start block",
+  "passed": true,
+  "detail": "[40.5, 200, 120.5]"
+ },
+ {
+  "scenario": "overworld",
+  "check": "reconnect: start block not placed again or moved",
+  "passed": true,
+  "detail": ""
+ },
+ {
+  "scenario": "overworld",
+  "check": "death: respawns on the start block (vanilla respawn)",
+  "passed": true,
+  "detail": "[24.5, 64, 88.5]"
+ },
+ {
+  "scenario": "overworld",
+  "check": "info",
+  "passed": true,
+  "detail": "hostile mobs on the platform: {'zombie': 11, 'skeleton': 9, 'creeper': 20, 'spider': 19}; all non-item entities: 58"
+ },
+ {
+  "scenario": "overworld",
+  "check": "natural hostile mobs spawn on a player-built platform in the void",
+  "passed": true,
+  "detail": "{'zombie': 11, 'skeleton': 9, 'creeper': 20, 'spider': 19}"
+ },
+ {
+  "scenario": "overworld",
+  "check": "start block removed by an operator",
+  "passed": true,
+  "detail": "Changed the block at 24, 63, 88"
+ },
+ {
+  "scenario": "overworld",
+  "check": "restart: removed start block is not regenerated",
+  "passed": true,
+  "detail": "Test passed"
+ },
+ {
+  "scenario": "overworld",
+  "check": "restart: start position unchanged",
+  "passed": true,
+  "detail": ""
+ },
+ {
+  "scenario": "overworld",
+  "check": "no errors or exceptions in the server log",
+  "passed": true,
+  "detail": "[]"
+ },
+ {
+  "scenario": "distribution",
+  "check": "status when stopped",
+  "passed": true,
+  "detail": "Distribution: stopped\nItem pool: 1317 items\nInterval: 2 s\nNext distribution: -"
+ },
+ {
+  "scenario": "distribution",
+  "check": "stop when not running is refused",
+  "passed": true,
+  "detail": "Item distribution is not running."
+ },
+ {
+  "scenario": "distribution",
+  "check": "overwrite with nobody online gives clear feedback",
+  "passed": true,
+  "detail": "No players are online."
+ },
+ {
+  "scenario": "distribution",
+  "check": "start with nobody online works and says so",
+  "passed": true,
+  "detail": "No players were online to teleport.\nItem distribution started: one item per player every 2 s."
+ },
+ {
+  "scenario": "distribution",
+  "check": "second start is refused (no duplicate timers)",
+  "passed": true,
+  "detail": "Item distribution is already running."
+ },
+ {
+  "scenario": "distribution",
+  "check": "stop pauses",
+  "passed": true,
+  "detail": "Item distribution paused. The world and player progress are untouched."
+ },
+ {
+  "scenario": "distribution",
+  "check": "no items while stopped",
+  "passed": true,
+  "detail": ""
+ },
+ {
+  "scenario": "distribution",
+  "check": "non-operator does not see /oneblock",
+  "passed": true,
+  "detail": "['me', 'help', 'list', 'msg', 'tell', 'w', 'random', 'teammsg']"
+ },
+ {
+  "scenario": "distribution",
+  "check": "non-operator cannot run /oneblock start",
+  "passed": true,
+  "detail": "['Unknown or incomplete command, see below for error', 'oneblock start<--[HERE]']"
+ },
+ {
+  "scenario": "distribution",
+  "check": "denied command gave Alice no items",
+  "passed": true,
+  "detail": ""
+ },
+ {
+  "scenario": "distribution",
+  "check": "operator can run /oneblock from a client",
+  "passed": true,
+  "detail": "['Item pool: 1317 items', 'Interval: 2 s', 'Next distribution: -']"
+ },
+ {
+  "scenario": "distribution",
+  "check": "invalid input rejected: oneblock overwrite not_an_item",
+  "passed": true,
+  "detail": "Unknown item: minecraft:not_an_item"
+ },
+ {
+  "scenario": "distribution",
+  "check": "invalid input rejected: oneblock overwrite diamond Nobody",
+  "passed": true,
+  "detail": "No player was found"
+ },
+ {
+  "scenario": "distribution",
+  "check": "invalid input rejected: oneblock portalboost 0",
+  "passed": true,
+  "detail": "Integer must not be less than 1, found 0\n...rtalboost 0<--[HERE]"
+ },
+ {
+  "scenario": "distribution",
+  "check": "invalid input rejected: oneblock portalboost abc",
+  "passed": true,
+  "detail": "Expected integer\n...rtalboost abc<--[HERE]"
+ },
+ {
+  "scenario": "distribution",
+  "check": "invalid input rejected: oneblock bogus",
+  "passed": true,
+  "detail": "Incorrect argument for command\noneblock bogus<--[HERE]"
+ },
+ {
+  "scenario": "distribution",
+  "check": "start teleports the online players",
+  "passed": true,
+  "detail": "Teleported 2 player(s) to the starting block.\nItem distribution started: one item per player every 2 s."
+ },
+ {
+  "scenario": "distribution",
+  "check": "every player gets items on the interval (>=3 each within 30 s)",
+  "passed": true,
+  "detail": "6.1s"
+ },
+ {
+  "scenario": "distribution",
+  "check": "items are independent per player",
+  "passed": true,
+  "detail": "alice=['panda_spawn_egg', 'polished_tuff_stairs', 'warped_slab'] bob=['smooth_sandstone', 'warped_hanging_sign', 'yellow_shulker_box']"
+ },
+ {
+  "scenario": "distribution",
+  "check": "status while running",
+  "passed": true,
+  "detail": "Distribution: running\nItem pool: 1317 items\nInterval: 2 s\nNext distribution: in 1.85 s"
+ },
+ {
+  "scenario": "distribution",
+  "check": "overwrite accepted",
+  "passed": true,
+  "detail": "Alice will receive minecraft:netherite_ingot instead of their next random item."
+ },
+ {
+  "scenario": "distribution",
+  "check": "override delivered exactly once, to the target",
+  "passed": true,
+  "detail": ""
+ },
+ {
+  "scenario": "distribution",
+  "check": "override is not repeated",
+  "passed": true,
+  "detail": ""
+ },
+ {
+  "scenario": "distribution",
+  "check": "portalboost accepted",
+  "passed": true,
+  "detail": "The next 3 distribution(s) will give End portal frames instead of random items."
+ },
+ {
+  "scenario": "distribution",
+  "check": "portal boost gives exactly 3 frames",
+  "passed": true,
+  "detail": "(3, 3)"
+ },
+ {
+  "scenario": "distribution",
+  "check": "boost finished: status no longer lists it",
+  "passed": true,
+  "detail": ""
+ },
+ {
+  "scenario": "distribution",
+  "check": "rejoin: no catch-up for the time spent offline (12 s = 6 cycles)",
+  "passed": true,
+  "detail": "0 new items on rejoin"
+ },
+ {
+  "scenario": "distribution",
+  "check": "player joining mid-run is included in later cycles",
+  "passed": true,
+  "detail": "2"
+ },
+ {
+  "scenario": "distribution",
+  "check": "inventory filled with 36 stacks",
+  "passed": true,
+  "detail": "36"
+ },
+ {
+  "scenario": "distribution",
+  "check": "full inventory: items drop at the player's feet",
+  "passed": true,
+  "detail": "(0, 5)"
+ },
+ {
+  "scenario": "distribution",
+  "check": "full inventory: the inventory itself is unchanged",
+  "passed": true,
+  "detail": ""
+ },
+ {
+  "scenario": "distribution",
+  "check": "player is in the nether",
+  "passed": true,
+  "detail": "minecraft:the_nether"
+ },
+ {
+  "scenario": "distribution",
+  "check": "items are delivered in the nether",
+  "passed": true,
+  "detail": "2"
+ },
+ {
+  "scenario": "distribution",
+  "check": "reload applies a changed interval",
+  "passed": true,
+  "detail": "The item pool now has 1317 items.\nConfiguration reloaded."
+ },
+ {
+  "scenario": "distribution",
+  "check": "status shows the new interval",
+  "passed": true,
+  "detail": ""
+ },
+ {
+  "scenario": "distribution",
+  "check": "reload with a broken file keeps the old settings",
+  "passed": true,
+  "detail": "Alice lost connection: Flying is not enabled on this server\nAlice left the game\noneblock.json is not valid JSON: com.google.gson.stream.MalformedJsonException: Expected ':' at line 1 column 9 path $.this; keeping the current settings\nConfiguration not changed."
+ },
+ {
+  "scenario": "distribution",
+  "check": "reload with black/whitelist changes the pool",
+  "passed": true,
+  "detail": "Distribution: running\nItem pool: 1 items\nInterval: 5 s\nNext distribution: in 1.40 s"
+ },
+ {
+  "scenario": "distribution",
+  "check": "state saved: active, boost and overrides",
+  "passed": true,
+  "detail": "{'version': 1, 'active': True, 'ticksRemaining': 2, 'portalBoostRemaining': 7, 'overrides': [{'player': 'faa5dca3-c3d4-354b-ae1b-dde9e5a14b3b', 'item': 'minecraft:diamond_block'}], 'startBlockPlaced': True, 'startPos': [24, 63, 88], 'endFountainPlaced': False, 'knownPlayers': ['10920508-d5d8-3eed-93d2-92f193afe7d7', 'faa5dca3-c3d4-354b-ae1b-dde9e5a14b3b', '0af3f783-cbb9-32f0-953c-0d7e29e82d58']}"
+ },
+ {
+  "scenario": "distribution",
+  "check": "restart: distribution still running",
+  "passed": true,
+  "detail": "Distribution: running\nItem pool: 1317 items\nInterval: 2 s\nNext distribution: in 0.10 s\nPending overrides: 1\nPortal boost: 7 more cycle(s)"
+ },
+ {
+  "scenario": "distribution",
+  "check": "restart: portal boost survived",
+  "passed": true,
+  "detail": "Distribution: running\nItem pool: 1317 items\nInterval: 2 s\nNext distribution: in 0.10 s\nPending overrides: 1\nPortal boost: 7 more cycle(s)"
+ },
+ {
+  "scenario": "distribution",
+  "check": "no errors or exceptions in the server log",
+  "passed": true,
+  "detail": "[]"
+ },
+ {
+  "scenario": "fortress",
+  "check": "/locate finds a Nether fortress in the void Nether",
+  "passed": true,
+  "detail": "(272, None, 192)"
+ },
+ {
+  "scenario": "fortress",
+  "check": "info",
+  "passed": true,
+  "detail": "fortress located at (272, None, 192); 95 pieces with bounding boxes in the saved chunks"
+ },
+ {
+  "scenario": "fortress",
+  "check": "fortress start with piece bounding boxes is stored in chunk data",
+  "passed": true,
+  "detail": "95"
+ },
+ {
+  "scenario": "fortress",
+  "check": "no fortress blocks exist (no physical structure)",
+  "passed": true,
+  "detail": "{}"
+ },
+ {
+  "scenario": "fortress",
+  "check": "info",
+  "passed": true,
+  "detail": "largest piece bounding box (236, 52, 156, 254, 61, 174)"
+ },
+ {
+  "scenario": "fortress",
+  "check": "found a Crimson forest spot outside the fortress for the control",
+  "passed": true,
+  "detail": "(-67, 64, -59, -49, -41)"
+ },
+ {
+  "scenario": "fortress",
+  "check": "info",
+  "passed": true,
+  "detail": "biome at the nether_bricks platform: nether_wastes"
+ },
+ {
+  "scenario": "fortress",
+  "check": "info",
+  "passed": true,
+  "detail": "trial nether_bricks at (236, 53, 156, 254, 174): player at (294.5, 54.0, 156.5), entities in dimension 314"
+ },
+ {
+  "scenario": "fortress",
+  "check": "info",
+  "passed": true,
+  "detail": "nether bricks inside the fortress piece: {'blaze': 12, 'wither_skeleton': 31, 'zombified_piglin': 12, 'magma_cube': 2, 'skeleton': 17, '(any entity)': 65}"
+ },
+ {
+  "scenario": "fortress",
+  "check": "nether-brick platform inside a fortress piece: blazes or wither skeletons spawn",
+  "passed": true,
+  "detail": "{'blaze': 12, 'wither_skeleton': 31, 'zombified_piglin': 12, 'magma_cube': 2, 'skeleton': 17, '(any entity)': 65}"
+ },
+ {
+  "scenario": "fortress",
+  "check": "info",
+  "passed": true,
+  "detail": "biome at the netherrack platform: nether_wastes"
+ },
+ {
+  "scenario": "fortress",
+  "check": "info",
+  "passed": true,
+  "detail": "trial netherrack at (236, 53, 156, 254, 174): player at (294.5, 54.0, 156.5), entities in dimension 836"
+ },
+ {
+  "scenario": "fortress",
+  "check": "info",
+  "passed": true,
+  "detail": "netherrack inside the same piece: {'blaze': 23, 'wither_skeleton': 33, 'zombified_piglin': 21, 'magma_cube': 8, 'skeleton': 10, '(any entity)': 72}"
+ },
+ {
+  "scenario": "fortress",
+  "check": "netherrack in the same piece also gives fortress mobs (the piece spawn override does not need nether bricks)",
+  "passed": true,
+  "detail": "{'blaze': 23, 'wither_skeleton': 33, 'zombified_piglin': 21, 'magma_cube': 8, 'skeleton': 10, '(any entity)': 72}"
+ },
+ {
+  "scenario": "fortress",
+  "check": "info",
+  "passed": true,
+  "detail": "biome at the nether_bricks platform: crimson_forest"
+ },
+ {
+  "scenario": "fortress",
+  "check": "info",
+  "passed": true,
+  "detail": "trial nether_bricks at (-67, 64, -59, -49, -41): player at (-8.5, 65.0, -58.5), entities in dimension 71"
+ },
+ {
+  "scenario": "fortress",
+  "check": "info",
+  "passed": true,
+  "detail": "nether bricks far from any fortress: {'zombified_piglin': 4, 'piglin': 39, 'hoglin': 29, '(any entity)': 69}"
+ },
+ {
+  "scenario": "fortress",
+  "check": "control: nether bricks outside the fortress give no fortress mobs",
+  "passed": true,
+  "detail": "{'zombified_piglin': 4, 'piglin': 39, 'hoglin': 29, '(any entity)': 69}"
+ },
+ {
+  "scenario": "fortress",
+  "check": "control: ordinary Crimson forest mobs do spawn on the same kind of platform",
+  "passed": true,
+  "detail": "{'zombified_piglin': 4, 'piglin': 39, 'hoglin': 29, '(any entity)': 69}"
+ },
+ {
+  "scenario": "fortress",
+  "check": "no errors or exceptions in the server log",
+  "passed": true,
+  "detail": "[]"
+ },
+ {
+  "scenario": "nether_biomes",
+  "check": "info",
+  "passed": true,
+  "detail": "biome at the netherrack platform: nether_wastes"
+ },
+ {
+  "scenario": "nether_biomes",
+  "check": "info",
+  "passed": true,
+  "detail": "trial netherrack at (-5, 64, 25, 13, 43): player at (53.5, 65.0, 25.5), entities in dimension 68"
+ },
+ {
+  "scenario": "nether_biomes",
+  "check": "info",
+  "passed": true,
+  "detail": "nether_wastes: spawned {'piglin': 9, 'zombified_piglin': 63, 'enderman': 1, 'magma_cube': 1}"
+ },
+ {
+  "scenario": "nether_biomes",
+  "check": "nether_wastes: only mobs from the vanilla list spawn",
+  "passed": true,
+  "detail": "['enderman', 'magma_cube', 'piglin', 'zombified_piglin'] vs ['enderman', 'ghast', 'magma_cube', 'piglin', 'strider', 'zombified_piglin']"
+ },
+ {
+  "scenario": "nether_biomes",
+  "check": "nether_wastes: natural mobs do spawn",
+  "passed": true,
+  "detail": "{'piglin': 9, 'zombified_piglin': 63, 'enderman': 1, 'magma_cube': 1}"
+ },
+ {
+  "scenario": "nether_biomes",
+  "check": "info",
+  "passed": true,
+  "detail": "biome at the netherrack platform: crimson_forest"
+ },
+ {
+  "scenario": "nether_biomes",
+  "check": "info",
+  "passed": true,
+  "detail": "trial netherrack at (-37, 64, -29, -19, -11): player at (21.5, 65.0, -28.5), entities in dimension 61"
+ },
+ {
+  "scenario": "nether_biomes",
+  "check": "info",
+  "passed": true,
+  "detail": "crimson_forest: spawned {'hoglin': 29, 'piglin': 31, 'zombified_piglin': 6}"
+ },
+ {
+  "scenario": "nether_biomes",
+  "check": "crimson_forest: only mobs from the vanilla list spawn",
+  "passed": true,
+  "detail": "['hoglin', 'piglin', 'zombified_piglin'] vs ['hoglin', 'piglin', 'strider', 'zombified_piglin']"
+ },
+ {
+  "scenario": "nether_biomes",
+  "check": "crimson_forest: natural mobs do spawn",
+  "passed": true,
+  "detail": "{'hoglin': 29, 'piglin': 31, 'zombified_piglin': 6}"
+ },
+ {
+  "scenario": "nether_biomes",
+  "check": "info",
+  "passed": true,
+  "detail": "biome at the netherrack platform: warped_forest"
+ },
+ {
+  "scenario": "nether_biomes",
+  "check": "info",
+  "passed": true,
+  "detail": "trial netherrack at (467, 64, 261, 485, 279): player at (525.5, 65.0, 261.5), entities in dimension 2"
+ },
+ {
+  "scenario": "nether_biomes",
+  "check": "info",
+  "passed": true,
+  "detail": "warped_forest: spawned {'enderman': 3}"
+ },
+ {
+  "scenario": "nether_biomes",
+  "check": "warped_forest: only mobs from the vanilla list spawn",
+  "passed": true,
+  "detail": "['enderman'] vs ['enderman', 'strider']"
+ },
+ {
+  "scenario": "nether_biomes",
+  "check": "info",
+  "passed": true,
+  "detail": "biome at the netherrack platform: soul_sand_valley"
+ },
+ {
+  "scenario": "nether_biomes",
+  "check": "info",
+  "passed": true,
+  "detail": "trial netherrack at (231, 64, 293, 249, 311): player at (289.5, 65.0, 293.5), entities in dimension 7"
+ },
+ {
+  "scenario": "nether_biomes",
+  "check": "info",
+  "passed": true,
+  "detail": "soul_sand_valley: spawned {'enderman': 1, 'skeleton': 9}"
+ },
+ {
+  "scenario": "nether_biomes",
+  "check": "soul_sand_valley: only mobs from the vanilla list spawn",
+  "passed": true,
+  "detail": "['enderman', 'skeleton'] vs ['enderman', 'ghast', 'skeleton', 'strider']"
+ },
+ {
+  "scenario": "nether_biomes",
+  "check": "soul_sand_valley: natural mobs do spawn",
+  "passed": true,
+  "detail": "{'enderman': 1, 'skeleton': 9}"
+ },
+ {
+  "scenario": "nether_biomes",
+  "check": "info",
+  "passed": true,
+  "detail": "biome at the netherrack platform: basalt_deltas"
+ },
+ {
+  "scenario": "nether_biomes",
+  "check": "info",
+  "passed": true,
+  "detail": "trial netherrack at (-69, 64, 257, -51, 275): player at (-10.5, 65.0, 257.5), entities in dimension 54"
+ },
+ {
+  "scenario": "nether_biomes",
+  "check": "info",
+  "passed": true,
+  "detail": "basalt_deltas: spawned {'magma_cube': 61}"
+ },
+ {
+  "scenario": "nether_biomes",
+  "check": "basalt_deltas: only mobs from the vanilla list spawn",
+  "passed": true,
+  "detail": "['magma_cube'] vs ['ghast', 'magma_cube', 'strider']"
+ },
+ {
+  "scenario": "nether_biomes",
+  "check": "no errors or exceptions in the server log",
+  "passed": true,
+  "detail": "[]"
+ },
+ {
+  "scenario": "end",
+  "check": "distribution delivered 12 End portal frames and 12 Eyes of Ender",
+  "passed": true,
+  "detail": "(12, 12)"
+ },
+ {
+  "scenario": "end",
+  "check": "all 12 frames placed by the player",
+  "passed": true,
+  "detail": "12"
+ },
+ {
+  "scenario": "end",
+  "check": "all 12 frames filled with Eyes of Ender",
+  "passed": true,
+  "detail": "12"
+ },
+ {
+  "scenario": "end",
+  "check": "portal interior is active (9 end_portal blocks)",
+  "passed": true,
+  "detail": ""
+ },
+ {
+  "scenario": "end",
+  "check": "player entered the End through the portal",
+  "passed": true,
+  "detail": "minecraft:the_end"
+ },
+ {
+  "scenario": "end",
+  "check": "arrival: on the obsidian platform at the vanilla spawn point",
+  "passed": true,
+  "detail": "(100.5, 49.0, 0.5)"
+ },
+ {
+  "scenario": "end",
+  "check": "arrival: not falling",
+  "passed": true,
+  "detail": "(100.5, 49.0, 0.5)"
+ },
+ {
+  "scenario": "end",
+  "check": "info",
+  "passed": true,
+  "detail": "End blocks after arrival (chunks -6..12 x -6..6): {'minecraft:end_stone': 16, 'minecraft:bedrock': 41, 'minecraft:wall_torch': 4, 'minecraft:obsidian': 25}"
+ },
+ {
+  "scenario": "end",
+  "check": "5x5 obsidian arrival platform, one block thick",
+  "passed": true,
+  "detail": "(25, [48])"
+ },
+ {
+  "scenario": "end",
+  "check": "info",
+  "passed": true,
+  "detail": "platform y level [48]"
+ },
+ {
+  "scenario": "end",
+  "check": "no other obsidian (no towers, no cages)",
+  "passed": true,
+  "detail": "[]"
+ },
+ {
+  "scenario": "end",
+  "check": "no End island: the only end stone is the fountain's own base",
+  "passed": true,
+  "detail": "16"
+ },
+ {
+  "scenario": "end",
+  "check": "no crystals or cage blocks",
+  "passed": true,
+  "detail": ""
+ },
+ {
+  "scenario": "end",
+  "check": "info",
+  "passed": true,
+  "detail": "bedrock at [(-3, 64, -1), (-3, 64, 0), (-3, 64, 1), (-2, 63, -1), (-2, 63, 0), (-2, 63, 1), (-2, 64, -2), (-2, 64, 2), (-1, 63, -2), (-1, 63, -1), (-1, 63, 0), (-1, 63, 1), (-1, 63, 2), (-1, 64, -3), (-1, 64, 3), (0, 63, -2), (0, 63, -1), (0, 63, 0), (0, 63, 1), (0, 63, 2), (0, 64, -3), (0, 64, 0), (0, 64, 3), (0, 65, 0), (0, 66, 0), (0, 67, 0), (1, 63, -2), (1, 63, -1), (1, 63, 0), (1, 63, 1)]"
+ },
+ {
+  "scenario": "end",
+  "check": "central exit portal fountain exists (bedrock)",
+  "passed": true,
+  "detail": "41"
+ },
+ {
+  "scenario": "end",
+  "check": "fountain is centred on x=0, z=0",
+  "passed": true,
+  "detail": "[(-1, 63, -2), (-2, 63, -1), (-1, 63, -1), (-1, 64, -3), (-2, 64, -2)]"
+ },
+ {
+  "scenario": "end",
+  "check": "exactly one Ender Dragon",
+  "passed": true,
+  "detail": "1"
+ },
+ {
+  "scenario": "end",
+  "check": "dragon has full health at the start",
+  "passed": true,
+  "detail": "200.0"
+ },
+ {
+  "scenario": "end",
+  "check": "info",
+  "passed": true,
+  "detail": "dragon phases seen: [0, 1, 3, 6]; the player's lowest health: 9.799996376037598"
+ },
+ {
+  "scenario": "end",
+  "check": "dragon moves through several phases",
+  "passed": true,
+  "detail": "[0, 1, 3, 6]"
+ },
+ {
+  "scenario": "end",
+  "check": "dragon takes damage",
+  "passed": true,
+  "detail": "(200.0, 196.5, 'Applied 10.0 damage to Ender Dragon')"
+ },
+ {
+  "scenario": "end",
+  "check": "the dragon dies (death animation finishes and it is removed)",
+  "passed": true,
+  "detail": ""
+ },
+ {
+  "scenario": "end",
+  "check": "player received experience from the dragon",
+  "passed": true,
+  "detail": "Alice has the following entity data: 42"
+ },
+ {
+  "scenario": "end",
+  "check": "info",
+  "passed": true,
+  "detail": "XP orbs still around: 2; server says: Alice has the following entity data: 42; bot level 42"
+ },
+ {
+  "scenario": "end",
+  "check": "info",
+  "passed": true,
+  "detail": "End blocks after the kill: {'minecraft:end_stone': 16, 'minecraft:end_portal': 20, 'minecraft:wall_torch': 4, 'minecraft:end_gateway': 1, 'minecraft:obsidian': 25, 'minecraft:dragon_egg': 1}"
+ },
+ {
+  "scenario": "end",
+  "check": "exit portal is active after the kill",
+  "passed": true,
+  "detail": "20"
+ },
+ {
+  "scenario": "end",
+  "check": "dragon egg appeared",
+  "passed": true,
+  "detail": "1"
+ },
+ {
+  "scenario": "end",
+  "check": "the win-game (credits) screen is triggered by the exit portal",
+  "passed": true,
+  "detail": ""
+ },
+ {
+  "scenario": "end",
+  "check": "info",
+  "passed": true,
+  "detail": "the client had to be told to leave the credits screen a second time"
+ },
+ {
+  "scenario": "end",
+  "check": "after the credits the player is back in the Overworld",
+  "passed": true,
+  "detail": "minecraft:overworld"
+ },
+ {
+  "scenario": "end",
+  "check": "returns to the world spawn area (vanilla respawn picks a solid column near the start)",
+  "passed": true,
+  "detail": "(30.5, 65.0, 88.5)"
+ },
+ {
+  "scenario": "end",
+  "check": "no errors or exceptions in the server log",
+  "passed": true,
+  "detail": "[]"
+ },
+ {
+  "scenario": "nether",
+  "check": "portal is lit by a real flint and steel use",
+  "passed": true,
+  "detail": "nether_portal at (23, 65, 91)"
+ },
+ {
+  "scenario": "nether",
+  "check": "whole 2x3 portal interior is filled",
+  "passed": true,
+  "detail": "Test passed"
+ },
+ {
+  "scenario": "nether",
+  "check": "info",
+  "passed": true,
+  "detail": "arrived in the nether at [1.5, 70, 11.5]"
+ },
+ {
+  "scenario": "nether",
+  "check": "portal travel works and the player stands in the nether",
+  "passed": true,
+  "detail": "minecraft:the_nether"
+ },
+ {
+  "scenario": "nether",
+  "check": "arrival: player is not falling into the void",
+  "passed": true,
+  "detail": "[1.5, 70, 11.5]"
+ },
+ {
+  "scenario": "nether",
+  "check": "arrival: player stays put on the platform",
+  "passed": true,
+  "detail": "([1.5, 70, 11.5], [1.5, 70, 11.5])"
+ },
+ {
+  "scenario": "nether",
+  "check": "info",
+  "passed": true,
+  "detail": "nether blocks around the arrival: {'minecraft:obsidian': 18, 'minecraft:nether_portal': 6}"
+ },
+ {
+  "scenario": "nether",
+  "check": "destination portal exists with portal blocks",
+  "passed": true,
+  "detail": "6"
+ },
+ {
+  "scenario": "nether",
+  "check": "destination frame is obsidian",
+  "passed": true,
+  "detail": "18"
+ },
+ {
+  "scenario": "nether",
+  "check": "nothing else was generated around the arrival (minimal platform only)",
+  "passed": true,
+  "detail": "{}"
+ },
+ {
+  "scenario": "nether",
+  "check": "info",
+  "passed": true,
+  "detail": "obsidian y levels [69, 70, 71, 72, 73], count 18"
+ },
+ {
+  "scenario": "nether",
+  "check": "a safe platform of obsidian lies under the portal",
+  "passed": true,
+  "detail": "8"
+ },
+ {
+  "scenario": "nether",
+  "check": "return trip: arrives back in the overworld at the original portal",
+  "passed": true,
+  "detail": "(23.5, 65.0, 91.5)"
+ },
+ {
+  "scenario": "nether",
+  "check": "return trip: the original portal is still there (no second portal built)",
+  "passed": true,
+  "detail": "Test passed"
+ },
+ {
+  "scenario": "nether",
+  "check": "piglin barters: the gold ingot was exchanged for another item",
+  "passed": true,
+  "detail": "Piglin has the following entity data: [{count: 1, id: \"minecraft:fire_charge\"}, {}]"
+ },
+ {
+  "scenario": "nether",
+  "check": "zombified piglins drop loot (rotten flesh, gold)",
+  "passed": true,
+  "detail": "23"
+ },
+ {
+  "scenario": "nether",
+  "check": "no errors or exceptions in the server log",
+  "passed": true,
+  "detail": "[]"
+ }
+]
