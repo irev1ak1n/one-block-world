@@ -918,13 +918,20 @@ def sc_end():
         server.command(f"execute in {END} run tp Alice {plat[0] + 2.5} {plat[1] + 1} {plat[2] + 2.5}")
         time.sleep(1)
         server.command(f"execute in {END} run effect give Alice minecraft:resistance 1000 4 true")
+        if not HAS_TICK:
+            # the dragon cannot be frozen here, so stand where it is at the moment it dies
+            server.command(f"execute in {END} run effect give Alice minecraft:slow_falling 1000 0 true")
+            server.command(f"execute in {END} as @e[type=ender_dragon,limit=1] at @s run tp Alice ~ ~3 ~")
         server.command(f"execute in {END} run data modify entity @e[type=ender_dragon,limit=1] Health set value 0f")
         if HAS_TICK:
             server.command("tick unfreeze")
+            advance(server, 700, 300)
         else:
-            # no tick freeze here: bring the dragon over the platform instead
-            server.command(f"execute in {END} run tp @e[type=ender_dragon,limit=1] {plat[0] + 2.5} {plat[1] + 3} {plat[2] + 2.5}")
-        advance(server, 700, 300)
+            # no tick freeze here. A dying dragon stays where it is and rises 0.1 blocks per tick while its XP
+            # orbs appear, so keep the player right next to it for the length of the death animation.
+            for _ in range(16):
+                time.sleep(1)
+                server.command(f"execute in {END} as Alice at @s run tp @s ~ ~2 ~")
         time.sleep(2)
         check("the dragon dies (death animation finishes and it is removed)", entity_count(server, "@e[type=ender_dragon]", END) == 0)
         xp_server = server.text("data get entity Alice XpLevel")
@@ -965,6 +972,14 @@ def sc_end():
 SCENARIOS = {"generation": sc_generation, "overworld": sc_overworld, "distribution": sc_distribution, "nether": sc_nether, "fortress": sc_fortress, "nether_biomes": sc_nether_biomes, "end": sc_end}
 
 
+def save_results(scenario):
+    """Replaces the stored results of one scenario, so a crash later in a long run loses nothing."""
+    RESULTS_FILE.parent.mkdir(exist_ok=True)
+    existing = json.loads(RESULTS_FILE.read_text()) if RESULTS_FILE.exists() else []
+    existing = [r for r in existing if r["scenario"] != scenario] + [r for r in RESULTS if r["scenario"] == scenario]
+    RESULTS_FILE.write_text(json.dumps(existing, indent=1))
+
+
 def main():
     if not JAR.exists():
         raise SystemExit(f"{JAR} is missing; run `.\\gw.ps1 build dist` first")
@@ -981,10 +996,7 @@ def main():
             traceback.print_exc()
             check("scenario completed without an unexpected error", False, repr(error))
         print(f"== {name} finished in {time.time() - started:.0f}s", flush=True)
-    RESULTS_FILE.parent.mkdir(exist_ok=True)
-    existing = json.loads(RESULTS_FILE.read_text()) if RESULTS_FILE.exists() else []
-    existing = [r for r in existing if r["scenario"] not in names] + RESULTS
-    RESULTS_FILE.write_text(json.dumps(existing, indent=1))
+        save_results(name)
     failed = [r for r in RESULTS if not r["passed"]]
     print(f"{len(RESULTS) - len(failed)} passed, {len(failed)} failed")
     sys.exit(1 if failed else 0)

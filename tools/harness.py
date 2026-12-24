@@ -5,6 +5,7 @@ The version comes from the OB_MC environment variable (default 26.3).
 Running servers means you accept the Minecraft EULA (https://aka.ms/MinecraftEULA).
 Set ACCEPT_MINECRAFT_EULA=true to confirm.
 """
+import functools
 import json
 import os
 import queue
@@ -33,20 +34,10 @@ CLASSES = CACHE / "protocol-client-classes"
 
 
 def jdk25():
-    """Java 25 home from OB_JDK25, JAVA_HOME or the path configured in gradle.properties."""
-    candidates = [os.environ.get("OB_JDK25"), os.environ.get("JAVA_HOME")]
-    props = (ROOT / "gradle.properties").read_text()
-    match = re.search(r"installations\.paths=(\S+)", props)
-    if match:
-        candidates.append(match[1])
-    for home in candidates:
-        if home and (Path(home) / "bin" / "java.exe").exists():
-            release = (Path(home) / "release").read_text(errors="replace")
-            if 'JAVA_VERSION="25' in release:
-                return Path(home)
-    raise SystemExit("Java 25 not found; set OB_JDK25")
+    return java_home(25)
 
 
+@functools.lru_cache(maxsize=None)
 def java_home(major):
     """Home of a JDK with the given major version: OB_JDK<major>, JAVA_HOME, or a path from gradle.properties."""
     candidates = [os.environ.get(f"OB_JDK{major}"), os.environ.get("JAVA_HOME")]
