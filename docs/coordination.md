@@ -1,6 +1,6 @@
 # Overnight schedule and coordination (28 December 2026)
 
-Everything, for OneBlock and for Random Chunk World, must be finished by **16:00 Eastern**. The deadline wins over any
+Everything, for OneBlock and for Random Chunk World, must be finished by **15:00 Eastern (moved from 16:00 by the user at 13:40)**. The deadline wins over any
 phase budget. Versions that are not verified are reported as unverified; they are never marked ready.
 
 ## Phases
