@@ -1,13 +1,16 @@
-"""Waits for Random Chunk World to finish its compatibility development, then exits.
+"""Waits until the OneBlock compatibility expansion may start, then exits.
 
-It watches the marker files in D:\\random-chunk-world\\tmp\\coord (written by that project's tools/coord.py):
-phase1.done, or status.json with phase "phase1-done" or later. The exit code says why it stopped:
+Random Chunk World writes its markers into D:\\random-chunk-world\\tmp\\coord (its tools/coord.py): phase1.started,
+phase1.done and status.json. This waits for the first of:
 
-  0  the marker appeared (it also writes tmp/coord/oneblock-compat.go)
-  2  the hard deadline in phase1.started passed (plus a grace period) without the marker
+  0  GO: phase1.done exists, or status.json says phase1-done or a later phase
+  2  GO (late): that project's phase 1 started more than 4.5 h + 10 min ago and never reported done
+  3  GO (idle): it did not start within 60 minutes after OneBlock's own heavy testing finished
+  4  GO (clock): it is 10:45 or later
 
-Run it in the background; whoever started it is told when it exits.
+Every exit writes tmp/coord/oneblock-compat.go with the reason. Whoever started it is told when it exits.
 """
+import datetime as dt
 import json
 import sys
 import time
@@ -15,8 +18,8 @@ from pathlib import Path
 
 RCW = Path(r"D:\random-chunk-world\tmp\coord")
 MINE = Path(__file__).resolve().parent.parent / "tmp" / "coord"
-POLL = 30
-GRACE_MINUTES = 15
+POLL = 20
+LATEST_START = dt.datetime(2026, 12, 28, 10, 45)
 
 
 def read(path):
@@ -26,22 +29,23 @@ def read(path):
         return None
 
 
-def finished():
-    if (RCW / "phase1.done").exists():
-        return "phase1.done"
-    status = read(RCW / "status.json")
-    phase = (status or {}).get("phase", "")
-    if phase.startswith(("phase1-done", "phase2")):
-        return f"status.json phase={phase}"
-    return None
-
-
-def past_deadline():
+def decide():
+    status = read(RCW / "status.json") or {}
+    phase = str(status.get("phase", ""))
+    if (RCW / "phase1.done").exists() or phase.startswith(("phase1-done", "phase2", "validation")):
+        return 0, f"random-chunk-world compatibility expansion finished ({'phase1.done' if (RCW / 'phase1.done').exists() else 'status ' + phase})"
     started = read(RCW / "phase1.started")
-    if not started or "hardDeadline" not in started:
-        return False
-    deadline = time.mktime(time.strptime(started["hardDeadline"], "%Y-%m-%d %H:%M"))
-    return time.time() > deadline + GRACE_MINUTES * 60
+    if started and "started" in started:
+        begin = dt.datetime.strptime(started["started"], "%Y-%m-%d %H:%M:%S")
+        if dt.datetime.now() > begin + dt.timedelta(hours=4.5, minutes=10):
+            return 2, f"random-chunk-world phase 1 started {started['started']} and did not finish in 4.5 h"
+    elif (MINE / "oneblock-testing.done").exists():
+        finished = (MINE / "oneblock-testing.done").stat().st_mtime
+        if time.time() > finished + 60 * 60:
+            return 3, "random-chunk-world did not start within 60 minutes of OneBlock's testing finishing"
+    if dt.datetime.now() >= LATEST_START:
+        return 4, "it is 10:45 or later"
+    return None
 
 
 def main():
@@ -50,18 +54,13 @@ def main():
         json.dumps({"since": time.strftime("%Y-%m-%d %H:%M:%S"), "waitingFor": str(RCW / "phase1.done")}, indent=2),
         encoding="utf-8")
     while True:
-        reason = finished()
-        if reason:
-            outcome = {"reason": reason, "time": time.strftime("%Y-%m-%d %H:%M:%S")}
+        verdict = decide()
+        if verdict:
+            code, reason = verdict
+            outcome = {"code": code, "reason": reason, "time": time.strftime("%Y-%m-%d %H:%M:%S")}
             (MINE / "oneblock-compat.go").write_text(json.dumps(outcome, indent=2), encoding="utf-8")
             print("GO", json.dumps(outcome), flush=True)
-            return 0
-        if past_deadline():
-            outcome = {"reason": "random-chunk-world hard deadline passed without a done marker",
-                       "time": time.strftime("%Y-%m-%d %H:%M:%S")}
-            (MINE / "oneblock-compat.deadline").write_text(json.dumps(outcome, indent=2), encoding="utf-8")
-            print("DEADLINE", json.dumps(outcome), flush=True)
-            return 2
+            return code
         time.sleep(POLL)
 
 

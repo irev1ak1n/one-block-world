@@ -13,3 +13,5 @@ __pycache__/
 dist/
 tmp/
 hs_err_pid*.log
+
+test-results/soak/*/latest.log
