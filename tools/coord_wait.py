@@ -29,6 +29,15 @@ def read(path):
         return None
 
 
+def parse_time(text):
+    for form in ("%Y-%m-%d %H:%M:%S", "%Y-%m-%d %H:%M"):
+        try:
+            return dt.datetime.strptime(text, form)
+        except ValueError:
+            pass
+    return dt.datetime.now()
+
+
 def decide():
     status = read(RCW / "status.json") or {}
     phase = str(status.get("phase", ""))
@@ -36,7 +45,7 @@ def decide():
         return 0, f"random-chunk-world compatibility expansion finished ({'phase1.done' if (RCW / 'phase1.done').exists() else 'status ' + phase})"
     started = read(RCW / "phase1.started")
     if started and "started" in started:
-        begin = dt.datetime.strptime(started["started"], "%Y-%m-%d %H:%M:%S")
+        begin = parse_time(started["started"])
         if dt.datetime.now() > begin + dt.timedelta(hours=4.5, minutes=10):
             return 2, f"random-chunk-world phase 1 started {started['started']} and did not finish in 4.5 h"
     elif (MINE / "oneblock-testing.done").exists():
@@ -54,7 +63,11 @@ def main():
         json.dumps({"since": time.strftime("%Y-%m-%d %H:%M:%S"), "waitingFor": str(RCW / "phase1.done")}, indent=2),
         encoding="utf-8")
     while True:
-        verdict = decide()
+        try:
+            verdict = decide()
+        except Exception as error:
+            print("check failed, retrying:", error, flush=True)
+            verdict = None
         if verdict:
             code, reason = verdict
             outcome = {"code": code, "reason": reason, "time": time.strftime("%Y-%m-%d %H:%M:%S")}
