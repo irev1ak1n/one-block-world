@@ -8,6 +8,7 @@ OB_MC picks the Minecraft version (default 26.3). Build the jars first with gw.p
 Running servers means you accept the Minecraft EULA: set ACCEPT_MINECRAFT_EULA=true.
 Results are written to test-results/integration-<version>.json.
 """
+import hashlib
 import json
 import re
 import sys
@@ -993,7 +994,9 @@ def save_results(scenario):
     """Replaces the stored results of one scenario, so a crash later in a long run loses nothing."""
     RESULTS_FILE.parent.mkdir(exist_ok=True)
     existing = json.loads(RESULTS_FILE.read_text()) if RESULTS_FILE.exists() else []
-    existing = [r for r in existing if r["scenario"] != scenario] + [r for r in RESULTS if r["scenario"] == scenario]
+    sha = hashlib.sha256(JAR.read_bytes()).hexdigest()
+    fresh = [dict(r, jar=JAR.name, sha256=sha) for r in RESULTS if r["scenario"] == scenario]
+    existing = [r for r in existing if r["scenario"] != scenario] + fresh
     RESULTS_FILE.write_text(json.dumps(existing, indent=1))
 
 

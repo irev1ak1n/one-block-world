@@ -843,7 +843,7 @@
   "scenario": "distribution",
   "check": "items are independent per player",
   "passed": true,
-  "detail": "alice=['birch_planks', 'deepslate_tile_stairs', 'ice'] bob=['cyan_stained_glass', 'glass', 'honey_block']"
+  "detail": "alice=['blue_concrete', 'snowball', 'turtle_spawn_egg'] bob=['hoglin_spawn_egg', 'wooden_pickaxe', 'yellow_bed']"
  },
  {
   "scenario": "distribution",
@@ -957,7 +957,7 @@
   "scenario": "distribution",
   "check": "full inventory: items drop at the player's feet",
   "passed": true,
-  "detail": "(0, 4)"
+  "detail": "(0, 5)"
  },
  {
   "scenario": "distribution",
@@ -993,31 +993,31 @@
   "scenario": "distribution",
   "check": "reload with a broken file keeps the old settings",
   "passed": true,
-  "detail": "oneblock.json is not valid JSON: com.google.gson.stream.MalformedJsonException: Expected ':' at line 1 column 9 path $.this; keeping the current settings\nConfiguration not changed."
+  "detail": "handleDisconnection() called twice\noneblock.json is not valid JSON: com.google.gson.stream.MalformedJsonException: Expected ':' at line 1 column 9 path $.this; keeping the current settings\nConfiguration not changed."
  },
  {
   "scenario": "distribution",
   "check": "reload with black/whitelist changes the pool",
   "passed": true,
-  "detail": "Distribution: running\nItem pool: 1 items\nInterval: 5 s\nNext distribution: in 1.70 s"
+  "detail": "Distribution: running\nItem pool: 1 items\nInterval: 5 s\nNext distribution: in 1.45 s"
  },
  {
   "scenario": "distribution",
   "check": "state saved: active, boost and overrides",
   "passed": true,
-  "detail": "{'version': 1, 'active': True, 'ticksRemaining': 7, 'portalBoostRemaining': 7, 'overrides': [{'player': 'faa5dca3-c3d4-354b-ae1b-dde9e5a14b3b', 'item': 'minecraft:diamond_block'}], 'startBlockPlaced': True, 'startPos': [24, 63, 88], 'endFountainPlaced': False, 'knownPlayers': ['10920508-d5d8-3eed-93d2-92f193afe7d7', 'faa5dca3-c3d4-354b-ae1b-dde9e5a14b3b', '0af3f783-cbb9-32f0-953c-0d7e29e82d58']}"
+  "detail": "{'version': 1, 'active': True, 'ticksRemaining': 2, 'portalBoostRemaining': 7, 'overrides': [{'player': 'faa5dca3-c3d4-354b-ae1b-dde9e5a14b3b', 'item': 'minecraft:diamond_block'}], 'startBlockPlaced': True, 'startPos': [24, 63, 88], 'endFountainPlaced': False, 'knownPlayers': ['10920508-d5d8-3eed-93d2-92f193afe7d7', 'faa5dca3-c3d4-354b-ae1b-dde9e5a14b3b', '0af3f783-cbb9-32f0-953c-0d7e29e82d58']}"
  },
  {
   "scenario": "distribution",
   "check": "restart: distribution still running",
   "passed": true,
-  "detail": "Distribution: running\nItem pool: 1239 items\nInterval: 2 s\nNext distribution: in 0.35 s\nPending overrides: 1\nPortal boost: 7 more cycle(s)"
+  "detail": "Distribution: running\nItem pool: 1239 items\nInterval: 2 s\nNext distribution: in 0.10 s\nPending overrides: 1\nPortal boost: 7 more cycle(s)"
  },
  {
   "scenario": "distribution",
   "check": "restart: portal boost survived",
   "passed": true,
-  "detail": "Distribution: running\nItem pool: 1239 items\nInterval: 2 s\nNext distribution: in 0.35 s\nPending overrides: 1\nPortal boost: 7 more cycle(s)"
+  "detail": "Distribution: running\nItem pool: 1239 items\nInterval: 2 s\nNext distribution: in 0.10 s\nPending overrides: 1\nPortal boost: 7 more cycle(s)"
  },
  {
   "scenario": "distribution",
