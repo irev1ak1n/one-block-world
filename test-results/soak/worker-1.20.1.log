@@ -1,0 +1,26 @@
+READY 1.20.1
+STARTED 1.20.1
+PROGRESS 1.20.1 30s draws=161 rss=1496MB free=6179MB
+PROGRESS 1.20.1 330s draws=823 rss=1508MB free=6395MB
+PROGRESS 1.20.1 630s draws=1486 rss=1526MB free=6470MB
+PROGRESS 1.20.1 930s draws=2149 rss=1583MB free=6426MB
+PROGRESS 1.20.1 1260s draws=2881 rss=1625MB free=6474MB
+PROGRESS 1.20.1 1560s draws=3542 rss=1656MB free=6392MB
+PROGRESS 1.20.1 1860s draws=4202 rss=1680MB free=6335MB
+PROGRESS 1.20.1 2190s draws=4929 rss=1699MB free=6208MB
+PROGRESS 1.20.1 2520s draws=5655 rss=1708MB free=6094MB
+PROGRESS 1.20.1 2850s draws=6381 rss=1709MB free=6036MB
+PROGRESS 1.20.1 3180s draws=7107 rss=1710MB free=6064MB
+PROGRESS 1.20.1 3510s draws=7833 rss=1711MB free=6031MB
+PROGRESS 1.20.1 3810s draws=8494 rss=1619MB free=6115MB
+PROGRESS 1.20.1 4110s draws=9154 rss=1626MB free=5193MB
+PROGRESS 1.20.1 4410s draws=9814 rss=1645MB free=5228MB
+PROGRESS 1.20.1 4710s draws=10474 rss=1647MB free=5218MB
+PROGRESS 1.20.1 5040s draws=11200 rss=1652MB free=5195MB
+PROGRESS 1.20.1 5340s draws=11860 rss=1654MB free=5198MB
+PROGRESS 1.20.1 5640s draws=12520 rss=1662MB free=5123MB
+PROGRESS 1.20.1 5970s draws=13246 rss=1663MB free=5092MB
+PROGRESS 1.20.1 6270s draws=13906 rss=1667MB free=5068MB
+PROGRESS 1.20.1 6600s draws=14632 rss=1668MB free=4974MB
+PROGRESS 1.20.1 6900s draws=15292 rss=1668MB free=4974MB
+DONE 1.20.1 {"version": "1.20.1", "jar": "oneblock-1.0.0+mc1.20.1.jar", "requested_seconds": 7200.0, "start_epoch_ms": [1798445463797, 1798445464109], "stop_epoch_ms": [1798452664128, 1798452664150], "measured_seconds": 7200.019, "monotonic_seconds": 7201.19, "start_reply": "Teleported 1 player(s) to the starting block.\nItem distribution started: one item per player every 0.50 s.", "stop_reply": "Item distribution paused. The world and player progress are untouched.", "status_after": "Distribution: stopped\nItem pool: 1239 items\nInterval: 0.50 s\nNext distribution: -", "removed_by_clear": 14400, "clear_commands": 719, "problems": [], "server_alive_at_end": true, "bot_connected_at_end": true}

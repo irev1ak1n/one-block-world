@@ -1,0 +1,26 @@
+READY 26.3
+STARTED 26.3
+PROGRESS 26.3 30s draws=237 rss=1469MB free=6183MB
+PROGRESS 26.3 330s draws=904 rss=1508MB free=6417MB
+PROGRESS 26.3 660s draws=1636 rss=1528MB free=6416MB
+PROGRESS 26.3 960s draws=2297 rss=1529MB free=6431MB
+PROGRESS 26.3 1260s draws=2958 rss=1487MB free=6492MB
+PROGRESS 26.3 1590s draws=3684 rss=1490MB free=6411MB
+PROGRESS 26.3 1890s draws=4345 rss=1492MB free=6351MB
+PROGRESS 26.3 2190s draws=5004 rss=1502MB free=6216MB
+PROGRESS 26.3 2520s draws=5731 rss=1509MB free=6104MB
+PROGRESS 26.3 2850s draws=6457 rss=1512MB free=6044MB
+PROGRESS 26.3 3150s draws=7118 rss=1512MB free=6021MB
+PROGRESS 26.3 3480s draws=7844 rss=1515MB free=6025MB
+PROGRESS 26.3 3810s draws=8570 rss=1515MB free=6120MB
+PROGRESS 26.3 4110s draws=9230 rss=1516MB free=5212MB
+PROGRESS 26.3 4440s draws=9956 rss=1516MB free=5236MB
+PROGRESS 26.3 4740s draws=10616 rss=1516MB free=5237MB
+PROGRESS 26.3 5070s draws=11342 rss=1516MB free=5197MB
+PROGRESS 26.3 5400s draws=12069 rss=1517MB free=5221MB
+PROGRESS 26.3 5700s draws=12728 rss=1517MB free=5113MB
+PROGRESS 26.3 6030s draws=13455 rss=1517MB free=5089MB
+PROGRESS 26.3 6360s draws=14180 rss=1517MB free=5063MB
+PROGRESS 26.3 6690s draws=14907 rss=1517MB free=4958MB
+PROGRESS 26.3 7020s draws=15633 rss=1518MB free=4891MB
+DONE 26.3 {"version": "26.3", "jar": "oneblock-1.0.0+mc26.3.jar", "requested_seconds": 7200.0, "start_epoch_ms": [1798445463755, 1798445463842], "stop_epoch_ms": [1798452663861, 1798452663873], "measured_seconds": 7200.019, "monotonic_seconds": 7201.12, "start_reply": "System chat: Teleported 1 player(s) to the starting block.\nSystem chat: Item distribution started: one item per player every 0.50 s.", "stop_reply": "System chat: Item distribution paused. The world and player progress are untouched.", "status_after": "System chat: Distribution: stopped\nSystem chat: Item pool: 1640 items\nSystem chat: Interval: 0.50 s\nSystem chat: Next distribution: -", "removed_by_clear": 14400, "clear_commands": 719, "problems": [], "server_alive_at_end": true, "bot_connected_at_end": true}

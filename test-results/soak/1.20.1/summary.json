@@ -1,0 +1,23 @@
+{
+  "version": "1.20.1",
+  "jar": "oneblock-1.0.0+mc1.20.1.jar",
+  "requested_seconds": 7200.0,
+  "start_epoch_ms": [
+    1798445463797,
+    1798445464109
+  ],
+  "stop_epoch_ms": [
+    1798452664128,
+    1798452664150
+  ],
+  "measured_seconds": 7200.019,
+  "monotonic_seconds": 7201.19,
+  "start_reply": "Teleported 1 player(s) to the starting block.\nItem distribution started: one item per player every 0.50 s.",
+  "stop_reply": "Item distribution paused. The world and player progress are untouched.",
+  "status_after": "Distribution: stopped\nItem pool: 1239 items\nInterval: 0.50 s\nNext distribution: -",
+  "removed_by_clear": 14400,
+  "clear_commands": 719,
+  "problems": [],
+  "server_alive_at_end": true,
+  "bot_connected_at_end": true
+}

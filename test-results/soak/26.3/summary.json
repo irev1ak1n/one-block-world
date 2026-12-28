@@ -1,0 +1,23 @@
+{
+  "version": "26.3",
+  "jar": "oneblock-1.0.0+mc26.3.jar",
+  "requested_seconds": 7200.0,
+  "start_epoch_ms": [
+    1798445463755,
+    1798445463842
+  ],
+  "stop_epoch_ms": [
+    1798452663861,
+    1798452663873
+  ],
+  "measured_seconds": 7200.019,
+  "monotonic_seconds": 7201.12,
+  "start_reply": "System chat: Teleported 1 player(s) to the starting block.\nSystem chat: Item distribution started: one item per player every 0.50 s.",
+  "stop_reply": "System chat: Item distribution paused. The world and player progress are untouched.",
+  "status_after": "System chat: Distribution: stopped\nSystem chat: Item pool: 1640 items\nSystem chat: Interval: 0.50 s\nSystem chat: Next distribution: -",
+  "removed_by_clear": 14400,
+  "clear_commands": 719,
+  "problems": [],
+  "server_alive_at_end": true,
+  "bot_connected_at_end": true
+}

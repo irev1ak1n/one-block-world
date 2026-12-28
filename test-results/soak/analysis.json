@@ -1,0 +1,977 @@
+[
+  {
+    "version": "26.3",
+    "measured_seconds": 7200.019,
+    "draws_logged": 14400,
+    "draws_in_window": 14400,
+    "pool_size": 1640,
+    "registered": 1657,
+    "sources": {
+      "RANDOM": 14400
+    },
+    "outcomes": {
+      "INSERTED": 14400
+    },
+    "players": {
+      "SoakBot": 14400
+    },
+    "pool_duplicates": [],
+    "registered_duplicates": [],
+    "not_in_pool": [
+      "barrier",
+      "bedrock",
+      "chain_command_block",
+      "command_block",
+      "command_block_minecart",
+      "debug_stick",
+      "filled_map",
+      "jigsaw",
+      "knowledge_book",
+      "light",
+      "reinforced_deepslate",
+      "repeating_command_block",
+      "structure_block",
+      "structure_void",
+      "test_block",
+      "test_instance_block",
+      "written_book"
+    ],
+    "excluded_found_in_pool": [],
+    "excluded_not_registered": [
+      "air"
+    ],
+    "unexpected_exclusions": [],
+    "drawn_but_not_in_pool": [],
+    "unique_received": 1640,
+    "missing_items": [],
+    "expected_missing": 0.251,
+    "lambda": 8.78,
+    "chi2": 1723.5,
+    "chi2_df": 1639,
+    "chi2_p_upper": 0.0718,
+    "count_min": 1,
+    "count_max": 20,
+    "variance_to_mean": 1.051,
+    "most_drawn": [
+      [
+        20,
+        "gold_nugget"
+      ],
+      [
+        19,
+        "waxed_copper_chest"
+      ],
+      [
+        19,
+        "mossy_cobblestone_wall"
+      ],
+      [
+        19,
+        "light_gray_dye"
+      ],
+      [
+        18,
+        "white_wool"
+      ]
+    ],
+    "least_drawn": [
+      [
+        1,
+        "spider_spawn_egg"
+      ],
+      [
+        1,
+        "ravager_spawn_egg"
+      ],
+      [
+        1,
+        "pale_oak_door"
+      ],
+      [
+        1,
+        "magma_block"
+      ],
+      [
+        1,
+        "lapis_block"
+      ]
+    ],
+    "max_abs_z": 3.79,
+    "expected_max_abs_z": 3.85,
+    "position_bins_chi2": 17.5,
+    "position_bins_p_upper": 0.5581,
+    "consecutive_repeats": 20,
+    "expected_consecutive_repeats": 8.8,
+    "tracked": {
+      "ender_pearl": {
+        "in_registry": true,
+        "in_pool": true,
+        "observed": 10,
+        "expected": 8.78,
+        "p_at_least": 0.3837,
+        "p_at_most": 0.7317,
+        "minutes": [
+          16.6,
+          17.0,
+          17.2,
+          28.1,
+          56.6,
+          58.8,
+          69.5,
+          79.8,
+          99.9,
+          105.0
+        ]
+      },
+      "end_portal_frame": {
+        "in_registry": true,
+        "in_pool": true,
+        "observed": 3,
+        "expected": 8.78,
+        "p_at_least": 0.9926,
+        "p_at_most": 0.0248,
+        "minutes": [
+          70.0,
+          79.0,
+          96.7
+        ]
+      },
+      "ender_eye": {
+        "in_registry": true,
+        "in_pool": true,
+        "observed": 12,
+        "expected": 8.78,
+        "p_at_least": 0.1762,
+        "p_at_most": 0.8912,
+        "minutes": [
+          10.1,
+          21.8,
+          26.8,
+          33.9,
+          34.9,
+          52.5,
+          58.4,
+          61.5,
+          72.4,
+          77.2,
+          80.8,
+          119.7
+        ]
+      },
+      "blaze_rod": {
+        "in_registry": true,
+        "in_pool": true,
+        "observed": 5,
+        "expected": 8.78,
+        "p_at_least": 0.9372,
+        "p_at_most": 0.1297,
+        "minutes": [
+          5.1,
+          30.9,
+          44.4,
+          62.6,
+          113.9
+        ]
+      },
+      "blaze_powder": {
+        "in_registry": true,
+        "in_pool": true,
+        "observed": 7,
+        "expected": 8.78,
+        "p_at_least": 0.7725,
+        "p_at_most": 0.3502,
+        "minutes": [
+          5.3,
+          12.6,
+          47.9,
+          53.0,
+          93.8,
+          95.4,
+          104.7
+        ]
+      },
+      "obsidian": {
+        "in_registry": true,
+        "in_pool": true,
+        "observed": 12,
+        "expected": 8.78,
+        "p_at_least": 0.1762,
+        "p_at_most": 0.8912,
+        "minutes": [
+          9.0,
+          10.8,
+          22.7,
+          28.9,
+          52.7,
+          74.9,
+          83.8,
+          84.6,
+          92.1,
+          99.1,
+          106.2,
+          117.8
+        ]
+      },
+      "flint_and_steel": {
+        "in_registry": true,
+        "in_pool": true,
+        "observed": 6,
+        "expected": 8.78,
+        "p_at_least": 0.8703,
+        "p_at_most": 0.2275,
+        "minutes": [
+          5.9,
+          25.0,
+          25.8,
+          51.4,
+          75.8,
+          86.7
+        ]
+      },
+      "mace": {
+        "in_registry": true,
+        "in_pool": true,
+        "observed": 11,
+        "expected": 8.78,
+        "p_at_least": 0.2683,
+        "p_at_most": 0.8238,
+        "minutes": [
+          3.4,
+          9.7,
+          27.9,
+          32.1,
+          41.5,
+          53.8,
+          69.5,
+          70.1,
+          81.3,
+          98.0,
+          109.4
+        ]
+      }
+    },
+    "tick_gap_histogram": {
+      "10": 14399
+    },
+    "tick_span": 143990,
+    "tick_expected_draws": 14400,
+    "tps_per_minute": {
+      "min": 20.0,
+      "mean": 20.0,
+      "max": 20.0,
+      "below_19": 0
+    },
+    "draw_interval_ms": {
+      "mean": 500.0,
+      "max": 514,
+      "over_1000ms": 0
+    },
+    "rate_per_second": 2.0,
+    "clear_total": 14400,
+    "inserted_minus_cleared": 0,
+    "server_rss_mb": {
+      "first": 1469,
+      "last": 1523,
+      "min": 1469,
+      "max": 1531,
+      "slope_mb_per_hour": 7.741921873351851
+    },
+    "heap_used_mb": {
+      "min": 197,
+      "max": 1060,
+      "slope_mb_per_hour": -3.3280475370064346
+    },
+    "min_free_system_mb": 4859,
+    "cant_keep_up_total": 0,
+    "bot_inventory_max": 2,
+    "problems": [],
+    "server_alive_at_end": true,
+    "bot_connected_at_end": true,
+    "log_warnings": [
+      [
+        "ERROR: Unable to locate English counter names in registry Perflib N. Counters may need to be rebuilt: ",
+        1
+      ],
+      [
+        "WARN: Unable to locate English counter names in registry Perflib N. Assuming English counters. Error NxN. S",
+        1
+      ],
+      [
+        "WARN: Failed to get system info for Process Loads",
+        1
+      ],
+      [
+        "WARN: Failed to get system info for Process Virtual Size (MiB)",
+        1
+      ],
+      [
+        "WARN: Failed to get system info for Process Resident Size (MiB)",
+        1
+      ],
+      [
+        "WARN: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!",
+        1
+      ],
+      [
+        "WARN: The server will make no attempt to authenticate usernames. Beware.",
+        1
+      ],
+      [
+        "WARN: While this makes the game possible to play without internet access, it also opens up the ability for hackers t",
+        1
+      ]
+    ]
+  },
+  {
+    "version": "1.21.1",
+    "measured_seconds": 7200.019,
+    "draws_logged": 14400,
+    "draws_in_window": 14400,
+    "pool_size": 1317,
+    "registered": 1332,
+    "sources": {
+      "RANDOM": 14400
+    },
+    "outcomes": {
+      "INSERTED": 14400
+    },
+    "players": {
+      "SoakBot": 14400
+    },
+    "pool_duplicates": [],
+    "registered_duplicates": [],
+    "not_in_pool": [
+      "barrier",
+      "bedrock",
+      "chain_command_block",
+      "command_block",
+      "command_block_minecart",
+      "debug_stick",
+      "filled_map",
+      "jigsaw",
+      "knowledge_book",
+      "light",
+      "reinforced_deepslate",
+      "repeating_command_block",
+      "structure_block",
+      "structure_void",
+      "written_book"
+    ],
+    "excluded_found_in_pool": [],
+    "excluded_not_registered": [
+      "air",
+      "test_block",
+      "test_instance_block"
+    ],
+    "unexpected_exclusions": [],
+    "drawn_but_not_in_pool": [],
+    "unique_received": 1317,
+    "missing_items": [],
+    "expected_missing": 0.023,
+    "lambda": 10.934,
+    "chi2": 1339.1,
+    "chi2_df": 1316,
+    "chi2_p_upper": 0.3228,
+    "count_min": 2,
+    "count_max": 25,
+    "variance_to_mean": 1.017,
+    "most_drawn": [
+      [
+        25,
+        "wooden_shovel"
+      ],
+      [
+        22,
+        "elder_guardian_spawn_egg"
+      ],
+      [
+        21,
+        "wolf_spawn_egg"
+      ],
+      [
+        21,
+        "enchanted_book"
+      ],
+      [
+        21,
+        "creeper_banner_pattern"
+      ]
+    ],
+    "least_drawn": [
+      [
+        2,
+        "small_dripleaf"
+      ],
+      [
+        2,
+        "parrot_spawn_egg"
+      ],
+      [
+        2,
+        "netherite_ingot"
+      ],
+      [
+        2,
+        "mangrove_chest_boat"
+      ],
+      [
+        2,
+        "infested_cracked_stone_bricks"
+      ]
+    ],
+    "max_abs_z": 4.25,
+    "expected_max_abs_z": 3.79,
+    "position_bins_chi2": 24.2,
+    "position_bins_p_upper": 0.19,
+    "consecutive_repeats": 8,
+    "expected_consecutive_repeats": 10.9,
+    "tracked": {
+      "ender_pearl": {
+        "in_registry": true,
+        "in_pool": true,
+        "observed": 12,
+        "expected": 10.93,
+        "p_at_least": 0.4128,
+        "p_at_most": 0.6959,
+        "minutes": [
+          1.4,
+          3.7,
+          4.7,
+          11.3,
+          31.3,
+          55.1,
+          59.6,
+          79.7,
+          85.1,
+          101.2,
+          107.2,
+          119.1
+        ]
+      },
+      "end_portal_frame": {
+        "in_registry": true,
+        "in_pool": true,
+        "observed": 8,
+        "expected": 10.93,
+        "p_at_least": 0.8525,
+        "p_at_most": 0.2379,
+        "minutes": [
+          6.3,
+          30.9,
+          59.9,
+          64.2,
+          69.7,
+          75.9,
+          93.3,
+          114.6
+        ]
+      },
+      "ender_eye": {
+        "in_registry": true,
+        "in_pool": true,
+        "observed": 13,
+        "expected": 10.93,
+        "p_at_least": 0.3041,
+        "p_at_most": 0.7874,
+        "minutes": [
+          19.3,
+          23.6,
+          33.7,
+          44.6,
+          50.5,
+          52.7,
+          58.9,
+          67.6,
+          72.1,
+          79.0,
+          94.6,
+          113.5,
+          114.4
+        ]
+      },
+      "blaze_rod": {
+        "in_registry": true,
+        "in_pool": true,
+        "observed": 11,
+        "expected": 10.93,
+        "p_at_least": 0.5322,
+        "p_at_most": 0.5872,
+        "minutes": [
+          0.2,
+          20.3,
+          27.1,
+          37.7,
+          39.6,
+          43.2,
+          47.0,
+          61.3,
+          96.6,
+          96.6,
+          109.1
+        ]
+      },
+      "blaze_powder": {
+        "in_registry": true,
+        "in_pool": true,
+        "observed": 7,
+        "expected": 10.93,
+        "p_at_least": 0.9186,
+        "p_at_most": 0.1475,
+        "minutes": [
+          15.0,
+          18.6,
+          61.8,
+          73.2,
+          103.2,
+          106.5,
+          114.6
+        ]
+      },
+      "obsidian": {
+        "in_registry": true,
+        "in_pool": true,
+        "observed": 8,
+        "expected": 10.93,
+        "p_at_least": 0.8525,
+        "p_at_most": 0.2379,
+        "minutes": [
+          3.9,
+          17.2,
+          33.0,
+          37.1,
+          51.7,
+          67.8,
+          70.1,
+          94.2
+        ]
+      },
+      "flint_and_steel": {
+        "in_registry": true,
+        "in_pool": true,
+        "observed": 13,
+        "expected": 10.93,
+        "p_at_least": 0.3041,
+        "p_at_most": 0.7874,
+        "minutes": [
+          8.4,
+          11.8,
+          17.0,
+          23.4,
+          24.9,
+          51.8,
+          51.9,
+          64.9,
+          82.1,
+          96.4,
+          103.2,
+          106.2,
+          114.7
+        ]
+      },
+      "mace": {
+        "in_registry": true,
+        "in_pool": true,
+        "observed": 7,
+        "expected": 10.93,
+        "p_at_least": 0.9186,
+        "p_at_most": 0.1475,
+        "minutes": [
+          10.9,
+          25.3,
+          42.8,
+          52.2,
+          74.3,
+          92.9,
+          94.2
+        ]
+      }
+    },
+    "tick_gap_histogram": {
+      "10": 14399
+    },
+    "tick_span": 143990,
+    "tick_expected_draws": 14400,
+    "tps_per_minute": {
+      "min": 20.0,
+      "mean": 20.0,
+      "max": 20.0,
+      "below_19": 0
+    },
+    "draw_interval_ms": {
+      "mean": 500.0,
+      "max": 515,
+      "over_1000ms": 0
+    },
+    "rate_per_second": 2.0,
+    "clear_total": 14400,
+    "inserted_minus_cleared": 0,
+    "server_rss_mb": {
+      "first": 1605,
+      "last": 1692,
+      "min": 1550,
+      "max": 1692,
+      "slope_mb_per_hour": 29.850638163215077
+    },
+    "heap_used_mb": {
+      "min": 268,
+      "max": 1136,
+      "slope_mb_per_hour": -6.333638057733553
+    },
+    "min_free_system_mb": 4859,
+    "cant_keep_up_total": 0,
+    "bot_inventory_max": 2,
+    "problems": [],
+    "server_alive_at_end": true,
+    "bot_connected_at_end": true,
+    "log_warnings": [
+      [
+        "WARN: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!",
+        1
+      ],
+      [
+        "WARN: The server will make no attempt to authenticate usernames. Beware.",
+        1
+      ],
+      [
+        "WARN: While this makes the game possible to play without internet access, it also opens up the ability for hackers t",
+        1
+      ],
+      [
+        "WARN: To change this, set \"online-mode\" to \"true\" in the server.properties file.",
+        1
+      ]
+    ]
+  },
+  {
+    "version": "1.20.1",
+    "measured_seconds": 7200.019,
+    "draws_logged": 14400,
+    "draws_in_window": 14400,
+    "pool_size": 1239,
+    "registered": 1254,
+    "sources": {
+      "RANDOM": 14400
+    },
+    "outcomes": {
+      "INSERTED": 14400
+    },
+    "players": {
+      "SoakBot": 14400
+    },
+    "pool_duplicates": [],
+    "registered_duplicates": [],
+    "not_in_pool": [
+      "barrier",
+      "bedrock",
+      "chain_command_block",
+      "command_block",
+      "command_block_minecart",
+      "debug_stick",
+      "filled_map",
+      "jigsaw",
+      "knowledge_book",
+      "light",
+      "reinforced_deepslate",
+      "repeating_command_block",
+      "structure_block",
+      "structure_void",
+      "written_book"
+    ],
+    "excluded_found_in_pool": [],
+    "excluded_not_registered": [
+      "air",
+      "test_block",
+      "test_instance_block"
+    ],
+    "unexpected_exclusions": [],
+    "drawn_but_not_in_pool": [],
+    "unique_received": 1239,
+    "missing_items": [],
+    "expected_missing": 0.011,
+    "lambda": 11.622,
+    "chi2": 1336.3,
+    "chi2_df": 1238,
+    "chi2_p_upper": 0.0262,
+    "count_min": 1,
+    "count_max": 26,
+    "variance_to_mean": 1.079,
+    "most_drawn": [
+      [
+        26,
+        "green_bed"
+      ],
+      [
+        23,
+        "sculk_vein"
+      ],
+      [
+        23,
+        "flowering_azalea_leaves"
+      ],
+      [
+        22,
+        "spider_spawn_egg"
+      ],
+      [
+        22,
+        "smooth_quartz_slab"
+      ]
+    ],
+    "least_drawn": [
+      [
+        3,
+        "polished_deepslate"
+      ],
+      [
+        3,
+        "archer_pottery_sherd"
+      ],
+      [
+        2,
+        "iron_pickaxe"
+      ],
+      [
+        2,
+        "brown_wool"
+      ],
+      [
+        1,
+        "lava_bucket"
+      ]
+    ],
+    "max_abs_z": 4.22,
+    "expected_max_abs_z": 3.77,
+    "position_bins_chi2": 11.9,
+    "position_bins_p_upper": 0.8905,
+    "consecutive_repeats": 8,
+    "expected_consecutive_repeats": 11.6,
+    "tracked": {
+      "ender_pearl": {
+        "in_registry": true,
+        "in_pool": true,
+        "observed": 16,
+        "expected": 11.62,
+        "p_at_least": 0.1296,
+        "p_at_most": 0.9179,
+        "minutes": [
+          8.1,
+          14.9,
+          28.6,
+          29.8,
+          35.9,
+          40.6,
+          46.5,
+          57.6,
+          58.4,
+          59.6,
+          59.8,
+          87.3,
+          87.4,
+          89.1,
+          94.7,
+          112.9
+        ]
+      },
+      "end_portal_frame": {
+        "in_registry": true,
+        "in_pool": true,
+        "observed": 13,
+        "expected": 11.62,
+        "p_at_least": 0.3809,
+        "p_at_most": 0.7207,
+        "minutes": [
+          7.9,
+          15.7,
+          24.7,
+          28.8,
+          39.5,
+          68.3,
+          78.1,
+          80.2,
+          88.9,
+          96.8,
+          101.3,
+          118.1,
+          119.6
+        ]
+      },
+      "ender_eye": {
+        "in_registry": true,
+        "in_pool": true,
+        "observed": 14,
+        "expected": 11.62,
+        "p_at_least": 0.2793,
+        "p_at_most": 0.8051,
+        "minutes": [
+          1.8,
+          5.0,
+          5.5,
+          10.4,
+          31.4,
+          32.3,
+          39.6,
+          46.0,
+          54.3,
+          62.4,
+          72.1,
+          73.3,
+          90.2,
+          94.2
+        ]
+      },
+      "blaze_rod": {
+        "in_registry": true,
+        "in_pool": true,
+        "observed": 16,
+        "expected": 11.62,
+        "p_at_least": 0.1296,
+        "p_at_most": 0.9179,
+        "minutes": [
+          16.1,
+          47.8,
+          54.4,
+          68.9,
+          77.6,
+          78.7,
+          86.9,
+          98.0,
+          99.9,
+          103.2,
+          103.8,
+          108.8,
+          109.8,
+          110.8,
+          113.1,
+          118.6
+        ]
+      },
+      "blaze_powder": {
+        "in_registry": true,
+        "in_pool": true,
+        "observed": 11,
+        "expected": 11.62,
+        "p_at_least": 0.612,
+        "p_at_most": 0.5054,
+        "minutes": [
+          5.0,
+          16.7,
+          30.8,
+          63.4,
+          64.3,
+          77.9,
+          80.0,
+          85.0,
+          89.7,
+          98.6,
+          112.3
+        ]
+      },
+      "obsidian": {
+        "in_registry": true,
+        "in_pool": true,
+        "observed": 15,
+        "expected": 11.62,
+        "p_at_least": 0.1949,
+        "p_at_most": 0.8704,
+        "minutes": [
+          17.1,
+          17.6,
+          19.2,
+          26.3,
+          39.9,
+          52.8,
+          53.1,
+          54.1,
+          60.6,
+          78.3,
+          82.9,
+          83.2,
+          104.0,
+          106.0,
+          108.1
+        ]
+      },
+      "flint_and_steel": {
+        "in_registry": true,
+        "in_pool": true,
+        "observed": 13,
+        "expected": 11.62,
+        "p_at_least": 0.3809,
+        "p_at_most": 0.7207,
+        "minutes": [
+          2.3,
+          29.6,
+          40.6,
+          47.3,
+          62.9,
+          74.9,
+          97.5,
+          98.7,
+          99.4,
+          106.2,
+          108.7,
+          114.4,
+          115.2
+        ]
+      },
+      "mace": {
+        "in_registry": false
+      }
+    },
+    "tick_gap_histogram": {
+      "10": 14399
+    },
+    "tick_span": 143990,
+    "tick_expected_draws": 14400,
+    "tps_per_minute": {
+      "min": 20.0,
+      "mean": 20.0,
+      "max": 20.02,
+      "below_19": 0
+    },
+    "draw_interval_ms": {
+      "mean": 500.0,
+      "max": 512,
+      "over_1000ms": 0
+    },
+    "rate_per_second": 2.0,
+    "clear_total": 14400,
+    "inserted_minus_cleared": 0,
+    "server_rss_mb": {
+      "first": 1496,
+      "last": 1668,
+      "min": 1447,
+      "max": 1712,
+      "slope_mb_per_hour": 40.51376533877149
+    },
+    "heap_used_mb": {
+      "min": 408,
+      "max": 1313,
+      "slope_mb_per_hour": 35.154460110403996
+    },
+    "min_free_system_mb": 4843,
+    "cant_keep_up_total": 0,
+    "bot_inventory_max": 2,
+    "problems": [],
+    "server_alive_at_end": true,
+    "bot_connected_at_end": true,
+    "log_warnings": [
+      [
+        "WARN: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!",
+        1
+      ],
+      [
+        "WARN: The server will make no attempt to authenticate usernames. Beware.",
+        1
+      ],
+      [
+        "WARN: While this makes the game possible to play without internet access, it also opens up the ability for hackers t",
+        1
+      ],
+      [
+        "WARN: To change this, set \"online-mode\" to \"true\" in the server.properties file.",
+        1
+      ]
+    ]
+  }
+]

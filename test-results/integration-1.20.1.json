@@ -843,7 +843,7 @@
   "scenario": "distribution",
   "check": "items are independent per player",
   "passed": true,
-  "detail": "alice=['pig_spawn_egg', 'prismarine_brick_slab', 'red_wool'] bob=['lava_bucket', 'piston', 'tuff']"
+  "detail": "alice=['birch_planks', 'deepslate_tile_stairs', 'ice'] bob=['cyan_stained_glass', 'glass', 'honey_block']"
  },
  {
   "scenario": "distribution",
@@ -938,8 +938,8 @@
  {
   "scenario": "distribution",
   "check": "rejoin: no catch-up for the time spent offline (12 s = 6 cycles)",
-  "passed": false,
-  "detail": "2 new items on rejoin"
+  "passed": true,
+  "detail": "1 new items on rejoin"
  },
  {
   "scenario": "distribution",
@@ -957,7 +957,7 @@
   "scenario": "distribution",
   "check": "full inventory: items drop at the player's feet",
   "passed": true,
-  "detail": "(0, 5)"
+  "detail": "(0, 4)"
  },
  {
   "scenario": "distribution",
@@ -981,7 +981,7 @@
   "scenario": "distribution",
   "check": "reload applies a changed interval",
   "passed": true,
-  "detail": "Alice was kicked for floating too long!\nThe item pool now has 1239 items.\nConfiguration reloaded."
+  "detail": "The item pool now has 1239 items.\nConfiguration reloaded."
  },
  {
   "scenario": "distribution",
@@ -999,25 +999,25 @@
   "scenario": "distribution",
   "check": "reload with black/whitelist changes the pool",
   "passed": true,
-  "detail": "Distribution: running\nItem pool: 1 items\nInterval: 5 s\nNext distribution: in 1.20 s"
+  "detail": "Distribution: running\nItem pool: 1 items\nInterval: 5 s\nNext distribution: in 1.70 s"
  },
  {
   "scenario": "distribution",
   "check": "state saved: active, boost and overrides",
   "passed": true,
-  "detail": "{'version': 1, 'active': True, 'ticksRemaining': 32, 'portalBoostRemaining': 7, 'overrides': [{'player': 'faa5dca3-c3d4-354b-ae1b-dde9e5a14b3b', 'item': 'minecraft:diamond_block'}], 'startBlockPlaced': True, 'startPos': [24, 63, 88], 'endFountainPlaced': False, 'knownPlayers': ['10920508-d5d8-3eed-93d2-92f193afe7d7', 'faa5dca3-c3d4-354b-ae1b-dde9e5a14b3b', '0af3f783-cbb9-32f0-953c-0d7e29e82d58']}"
+  "detail": "{'version': 1, 'active': True, 'ticksRemaining': 7, 'portalBoostRemaining': 7, 'overrides': [{'player': 'faa5dca3-c3d4-354b-ae1b-dde9e5a14b3b', 'item': 'minecraft:diamond_block'}], 'startBlockPlaced': True, 'startPos': [24, 63, 88], 'endFountainPlaced': False, 'knownPlayers': ['10920508-d5d8-3eed-93d2-92f193afe7d7', 'faa5dca3-c3d4-354b-ae1b-dde9e5a14b3b', '0af3f783-cbb9-32f0-953c-0d7e29e82d58']}"
  },
  {
   "scenario": "distribution",
   "check": "restart: distribution still running",
   "passed": true,
-  "detail": "Distribution: running\nItem pool: 1239 items\nInterval: 2 s\nNext distribution: in 1.60 s\nPending overrides: 1\nPortal boost: 7 more cycle(s)"
+  "detail": "Distribution: running\nItem pool: 1239 items\nInterval: 2 s\nNext distribution: in 0.35 s\nPending overrides: 1\nPortal boost: 7 more cycle(s)"
  },
  {
   "scenario": "distribution",
   "check": "restart: portal boost survived",
   "passed": true,
-  "detail": "Distribution: running\nItem pool: 1239 items\nInterval: 2 s\nNext distribution: in 1.60 s\nPending overrides: 1\nPortal boost: 7 more cycle(s)"
+  "detail": "Distribution: running\nItem pool: 1239 items\nInterval: 2 s\nNext distribution: in 0.35 s\nPending overrides: 1\nPortal boost: 7 more cycle(s)"
  },
  {
   "scenario": "distribution",
