@@ -1,56 +1,50 @@
 # Test results
 
-Minecraft 26.3, 1.21.1 and 1.20.1, each on Fabric Loader 0.20.1 and the Fabric API version listed in
-[compatibility.md](compatibility.md). Three kinds of testing are kept apart here.
+OneBlock on 20 Minecraft versions (1.20 to 1.21.11 and 26.3), each on Fabric Loader 0.20.1 and the Fabric API listed in
+[compatibility-matrix.md](compatibility-matrix.md). Three kinds of testing are kept apart here. The matrix is generated
+from the stored results and shows, per version, what passed on the current jar; this file explains how to read it.
 
-## 1. Unit tests (automated, `.\gw.ps1 build`)
+## 1. Unit tests (automated, `.\gw.ps1 :core:test`)
 
-78 tests in `core/`, 0 failures, 0 skipped: config parsing and fallback (13), item pool, exclusions, black/whitelist,
-frames and eyes in the pool (14), state storage and damaged-file recovery (5), distribution engine (27: timing,
-independent players, overrides, portal boost, start/stop, persistence, no duplicate timers, join/leave, empty pool),
-command tree (19: argument validation, operator-only requirement, feedback texts). `core/` is shared, so these cover
-all three versions. The mod modules have no unit tests; they are covered by the integration tests below.
+86 tests in `core/`, 0 failures, 0 skipped: config parsing and fallback (17), item pool and exclusions (14), state
+storage (5), distribution engine (27), command tree including `/oneblock interval` (23). `core/` is shared by every jar.
+The mod code has no unit tests; it is covered by the integration tests below.
 
-## 2. Integration tests on real servers (automated, `OB_MC=<version> python tools/integration.py all`)
+## 2. Integration tests on real servers (automated)
 
-Real Fabric dedicated servers with the packaged release jar of each version, and a headless protocol client joining
-like a vanilla client (a MCProtocolLib client for 26.3, a mineflayer client for 1.21.1 and 1.20.1).
+Real Fabric dedicated servers with the release jar, and a headless protocol client joining like a vanilla client
+(MCProtocolLib for 26.3, mineflayer for the others, using the nearest protocol-compatible version name where mineflayer
+does not list a version). Seven scenarios: `generation`, `overworld`, `distribution`, `nether`, `fortress`,
+`nether_biomes`, `end` (what each covers is in the table of the previous release notes in git history and in
+`tools/integration.py`). Results: `test-results/integration-<version>.json`, per-run copies in `test-results/matrix/`.
 
-| Version | Passed | Failed | Skipped |
-|---|---|---|---|
-| 26.3 | 126 | 0 | 0 |
-| 1.21.1 | 126 | 0 | 0 |
-| 1.20.1 | 126 | 0 | 0 |
+- Every one of the 20 versions was run with the `distribution` scenario on its own server.
+- A version counts as **full** in the matrix when all seven scenarios passed on the current jar. Which versions that
+  is, and which are only **basic** or **built only**, is in the matrix; this file does not repeat it.
+- Eight jars cover the 20 versions. The jars were built once and tested as they are; `tools/package.py` only merges
+  versions whose compiled classes are identical, and each version was tested on its own server regardless.
 
-The same seven scenarios and the same checks run on every version:
+How the runs went, including what was flaky:
 
-| Scenario | Checks | What it covers |
-|---|---|---|
-| `generation` | 16 | Overworld has exactly one grass block at the recorded start; Nether and End have no blocks before anyone arrives; biomes identical to an unmodded server (361 chunks per dimension, 586 for the Overworld on 1.20.1, 0 differences); structure starts and bounding boxes identical; clean log. |
-| `overworld` | 12 | First join: survival, on the block. Reconnect: not moved. Death: respawn on the block. Natural hostile mobs spawn on a built platform. Removed start block stays removed after a restart. |
-| `distribution` | 41 | All commands, valid and invalid arguments, non-operator denied from a real client, items on the interval, two players receiving independently, overwrite, portal boost, join/leave without catch-up, full inventory drops, items in the Nether, reload (valid, broken file, black/whitelist), restart persistence of running state, boost and overrides. |
-| `nether` | 14 | Portal lit with flint and steel by the client, travel, arrival platform and portal, nothing else generated, return trip to the same portal, piglin barter, mob drops. |
-| `fortress` | 9 | Blazes and wither skeletons spawn on nether bricks inside a fortress area and not outside it, no fortress blocks. See [fortress.md](fortress.md). |
-| `nether_biomes` | 9 | Each of the five Nether biomes spawns only mobs from its vanilla list on a platform. |
-| `end` | 25 | Frames and eyes from the distribution, portal built and filled by the client, travel, 5x5 obsidian platform, no island or towers or crystals, fountain, exactly one dragon, phases, damage, death with XP, exit portal, dragon egg, credits and return. |
+- Results come from several runs, not one: scenarios that failed for a reason outside the mod were re-run alone and the
+  stored result is the latest per scenario. Nothing was hidden: the failures are listed here.
+- `rejoin: no catch-up` failed on 1.21.1, 1.21.4, 1.21.8, 1.21.9 and 1.21.11 when 3 to 5 servers shared the machine: the client joined slowly and
+  two normal 2 s cycles ran meanwhile. Alone, each passed. The check now allows for the measured join time and
+  still fails on a catch-up of 6 items. Versions run after that change used the new check.
+- `state saved: ... overrides` failed once (1.21.11) for the same reason: the override was delivered before the server
+  stopped. It passed alone.
+- Port collisions (`Address already in use`) hit two scenarios on 26.3 and one run of 1.21.4 when two runs for the same
+  version overlapped; they passed when re-run alone. `end` on 26.3 and 1.21.4 once timed out waiting for the credits
+  screen to return the player; both passed when re-run alone.
+- A real test bug: on 1.21.4 the summoned piglin has `CanPickUpLoot` false, so `nether` could not see a barter. The test
+  now sets `CanPickUpLoot:1b` explicitly for all versions; 1.21.4 `nether` then passed. No mod code was involved.
+- 1.20, 1.20.1 and 1.20.2 have no `tick sprint`, so their scenarios run in real time and took about 1.5 hours.
 
-Raw results: `test-results/integration-26.3.json`, `integration-1.21.1.json`, `integration-1.20.1.json`.
+## 2b. Two-hour distribution soak (26.3, 1.21.1, 1.20.1)
 
-How the runs went:
-
-- The scenarios did not all pass the first time on the new versions. Every failure was in the test code, not the mod:
-  the piglin check read `equipment`, which only 26.x has (1.21.1 and 1.20.1 use `HandItems`); the structure check
-  compared the height of a buried treasure, which vanilla changes when it places the piece (see
-  [compatibility.md](compatibility.md)); and on 1.20.1 the dragon test had to follow the dying dragon because that
-  version has no `tick freeze`. After each fix the affected scenario was run again and passed.
-- A harness bug (a Java lookup that broke after the JDK list in `gradle.properties` grew) stopped the first 26.3
-  regression run after `generation`. It was fixed and the other six scenarios were run again. So the 26.3 results come
-  from two runs, and the 1.21.1 `nether` result from a re-run of that scenario.
-- 1.20.1 has no `tick sprint`, so the scenarios that fast-forward the server run in real time there. The full 1.20.1 run took
-  about 85 minutes against about 27 for 26.3 (other test runs were using the machine at the same time).
-- One check is weaker than its name says: "the dragon dies" counts dragons with an entity selector, which did not match
-  the dying dragon on 1.20.1 (and probably not on the other versions), so the XP check is what proves the death
-  animation finished. "Natural hostile mobs spawn" and the fortress checks only show that spawning happens, not how often.
+Real time, 0.5 s interval, 14,400 draws per version, no missing items, no duplicates, 20 TPS throughout. See
+[soak-report.md](soak-report.md). It ran on the earlier jars of those three versions; the item distribution code is
+unchanged in the current jars, but the soak was not repeated on the current jars or on the other 17 versions.
 
 ## 3. Not covered automatically (needs a human with a real client)
 

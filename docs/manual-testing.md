@@ -5,13 +5,19 @@ it is what a human does after the automated checks.
 
 ## Jars and checksums
 
-The jars in `dist/` are byte-identical to the ones the integration tests loaded (SHA-256 compared).
+The jars in `dist/` are the ones the integration tests loaded; `docs/compatibility-matrix.md` lists the same checksums and
+which versions were tested on which jar. These jars include the `/oneblock interval` command.
 
-| Version | Jar | SHA-256 |
+| Versions | Jar | SHA-256 |
 |---|---|---|
-| 26.3 | `oneblock-1.0.0+mc26.3.jar` | `F33051B87EC5FA65FCC87893B8E275B240F600A18987D12D7E65419E36AA8F3B` |
-| 1.21.1 | `oneblock-1.0.0+mc1.21.1.jar` | `DF1AE391D20EE84A356D9550711C7CB79B001C4E1FDC9A302C817A7D5100CB99` |
-| 1.20.1 | `oneblock-1.0.0+mc1.20.1.jar` | `D4E7187AA8A3817722921E0783A499BA0AD33792C055A80D5E6922B1E2F1B98E` |
+| 1.20, 1.20.1, 1.20.2, 1.20.3, 1.20.4 | `oneblock-1.0.0+mc1.20-1.20.4.jar` | `5D3A05E2B46EC513DB53957D4A638CC60F8D063D14B04302B9FC3B9C0D41D503` |
+| 1.20.5, 1.20.6 | `oneblock-1.0.0+mc1.20.5-1.20.6.jar` | `8C401E66AB34560F22D6B2B4FBB6069A4262C83383403F40C8FC08A8C8BAFF9C` |
+| 1.21, 1.21.1 | `oneblock-1.0.0+mc1.21-1.21.1.jar` | `DE69C091A7D8FB7F05C0F217AF0DA03135488346A4CF03512B03640866EF39AD` |
+| 1.21.11 | `oneblock-1.0.0+mc1.21.11.jar` | `E182E768BCF661757A9218108490C5211C59DEF1D9BB8694B6D889CA65A54A6E` |
+| 1.21.2, 1.21.3, 1.21.4 | `oneblock-1.0.0+mc1.21.2-1.21.4.jar` | `7E01A73018C5B208054EC1365B2CE3306ECEAD506B9529EAEF98259A85B1969E` |
+| 1.21.5, 1.21.6, 1.21.7, 1.21.8 | `oneblock-1.0.0+mc1.21.5-1.21.8.jar` | `348F2F7A7924C55977EEE0E349F12443A18AAE18574907B0C5F4D86DFDF0A5A4` |
+| 1.21.9, 1.21.10 | `oneblock-1.0.0+mc1.21.9-1.21.10.jar` | `BDF1E2D0FAC67C9768627274D73447C4FFB1A52078A4C3D2AECA21BFF902A58C` |
+| 26.3 | `oneblock-1.0.0+mc26.3.jar` | `855D4877A019BE3182D61234914F1EF39B773F6CF71BBC0CE3AC3CA09A947759` |
 
 Check a jar with `Get-FileHash <jar> -Algorithm SHA256`.
 
