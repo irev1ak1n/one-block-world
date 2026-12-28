@@ -2,8 +2,8 @@
 
 Minecraft, but you start on one block and receive random items every 15 seconds.
 
-OneBlock is a server-side Fabric mod for Minecraft Java **26.3, 1.21.1 and 1.20.1**, with the same features on all
-three. All three dimensions are void. You spawn on a single
+OneBlock is a server-side Fabric mod for Minecraft Java **1.20 to 1.21.11 and 26.3** (20 versions), with the same features on all
+of them. All three dimensions are void. You spawn on a single
 grass block and every player gets one random item at a fixed interval. Vanilla clients can join without installing
 anything.
 
@@ -64,11 +64,22 @@ given out.
 
 ## Compatibility
 
-| Minecraft | Jar | Java | Fabric Loader | Fabric API tested with |
-|---|---|---|---|---|
-| 26.3 | `oneblock-1.0.0+mc26.3.jar` | 25 | 0.17+ | 0.169.0+26.3 |
-| 1.21.1 | `oneblock-1.0.0+mc1.21.1.jar` | 21 | 0.15+ | 0.116.19+1.21.1 |
-| 1.20.1 | `oneblock-1.0.0+mc1.20.1.jar` | 17 | 0.15+ | 0.92.13+1.20.1 |
+Eight jars cover 20 versions. Pick the jar whose name includes your Minecraft version, and use the Java it needs:
+
+| Minecraft | Jar | Java |
+|---|---|---|
+| 1.20, 1.20.1, 1.20.2, 1.20.3, 1.20.4 | `oneblock-1.0.0+mc1.20-1.20.4.jar` | 17+ |
+| 1.20.5, 1.20.6 | `oneblock-1.0.0+mc1.20.5-1.20.6.jar` | 21+ |
+| 1.21, 1.21.1 | `oneblock-1.0.0+mc1.21-1.21.1.jar` | 21+ |
+| 1.21.2, 1.21.3, 1.21.4 | `oneblock-1.0.0+mc1.21.2-1.21.4.jar` | 21+ |
+| 1.21.5, 1.21.6, 1.21.7, 1.21.8 | `oneblock-1.0.0+mc1.21.5-1.21.8.jar` | 21+ |
+| 1.21.9, 1.21.10 | `oneblock-1.0.0+mc1.21.9-1.21.10.jar` | 21+ |
+| 1.21.11 | `oneblock-1.0.0+mc1.21.11.jar` | 21+ |
+| 26.3 | `oneblock-1.0.0+mc26.3.jar` | 25+ |
+
+Fabric Loader 0.15 or newer (0.17 for 26.3) and Fabric API are required. Which versions have been tested on a real server, with
+checksums, is in [docs/compatibility-matrix.md](docs/compatibility-matrix.md); a version listed there as "built only" has
+not been run on a server.
 
 - Server side only. Vanilla clients can join.
 - Two small mixins: no terrain in noise-based chunk generators, and no features or structure blocks. Biomes and
@@ -82,8 +93,8 @@ given out.
 .\gw.ps1 build dist
 ```
 
-`build` compiles all three versions and runs the unit tests. `dist` copies one release jar per version into `dist/`
-(ignored by git). Gradle toolchains need JDK 17, 21 and 25; their paths are listed in `gradle.properties`. Tests and the test harness are described in
+`build` compiles all versions and runs the unit tests. `dist` collects one jar per Minecraft version in `build/versions/`, and
+`python tools/package.py` merges identical ones into the release jars in `dist/` (ignored by git). Gradle toolchains need JDK 17, 21 and 25; their paths are listed in `gradle.properties`. Tests and the test harness are described in
 [tools/README.md](tools/README.md); results are in [docs/test-results.md](docs/test-results.md).
 
 ## License
