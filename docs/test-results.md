@@ -18,7 +18,8 @@ does not list a version). Seven scenarios: `generation`, `overworld`, `distribut
 `nether_biomes`, `end` (what each covers is in the table of the previous release notes in git history and in
 `tools/integration.py`). Results: `test-results/integration-<version>.json`, per-run copies in `test-results/matrix/`.
 
-- Every one of the 20 versions was run with the `distribution` scenario on its own server.
+- All 20 versions passed all seven scenarios on the current jar (see the matrix), each on its own server of that exact
+  version.
 - A version counts as **full** in the matrix when all seven scenarios passed on the current jar. Which versions that
   is, and which are only **basic** or **built only**, is in the matrix; this file does not repeat it.
 - Eight jars cover the 20 versions. The jars were built once and tested as they are; `tools/package.py` only merges
@@ -34,7 +35,7 @@ How the runs went, including what was flaky:
 - `state saved: ... overrides` failed once (1.21.11) for the same reason: the override was delivered before the server
   stopped. It passed alone.
 - Port collisions (`Address already in use`) hit two scenarios on 26.3 and one run of 1.21.4 when two runs for the same
-  version overlapped; they passed when re-run alone. `end` on 26.3 and 1.21.4 once timed out waiting for the credits
+  version overlapped; they passed when re-run alone. `end` on 26.3, 1.21.4 and 1.20.2 once timed out waiting for the credits
   screen to return the player; both passed when re-run alone.
 - A real test bug: on 1.21.4 the summoned piglin has `CanPickUpLoot` false, so `nether` could not see a barter. The test
   now sets `CanPickUpLoot:1b` explicitly for all versions; 1.21.4 `nether` then passed. No mod code was involved.
