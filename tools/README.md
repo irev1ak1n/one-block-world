@@ -1,6 +1,6 @@
 # Test tools
 
-Python scripts that start real Minecraft Fabric servers (26.3, 1.21.1 or 1.20.1) with the packaged mod and talk to
+Python scripts that start real Minecraft Fabric servers (any version in `versions.json`) with the packaged mod and talk to
 them with a protocol-level client. They are not part of the mod jar. `OB_MC` picks the version, default 26.3.
 
 Running a server means you accept the [Minecraft EULA](https://aka.ms/MinecraftEULA):
@@ -11,14 +11,19 @@ $env:ACCEPT_MINECRAFT_EULA = "true"
 python tools/integration.py generation
 python tools/integration.py all
 
-$env:OB_MC = "1.21.1"   # or 1.20.1
+$env:OB_MC = "1.21.1"   # any version in versions.json
 python tools/integration.py all
+
+python tools/package.py                                  # merge identical per-version jars into dist/
+python tools/matrix.py distribution                      # one scenario on every version, two servers at a time
+python tools/matrix.py all --jobs 2 1.20.4 1.21.8 26.3   # some versions, every scenario
+python tools/compat_matrix.py                            # docs/compatibility-matrix.md from the stored results
 ```
 
 Scenarios: `generation`, `overworld`, `distribution`, `nether`, `fortress`, `nether_biomes`, `end`.
 Results go to `test-results/integration-<version>.json`. Server folders are created in `test-servers/<name>-<version>`
 (ignored by git) and each version uses its own port range, so versions can run side by side.
-The scenarios load `dist/oneblock-1.0.0+mc<version>.jar`.
+The scenarios load the jar that `dist/jars.json` names for the version (written by `tools/package.py`).
 
 ## What the scripts need
 

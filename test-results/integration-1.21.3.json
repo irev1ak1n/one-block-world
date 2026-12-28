@@ -1,0 +1,394 @@
+[
+ {
+  "scenario": "distribution",
+  "check": "status when stopped",
+  "passed": true,
+  "detail": "Distribution: stopped\nItem pool: 1359 items\nInterval: 2 s\nNext distribution: -",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "distribution",
+  "check": "stop when not running is refused",
+  "passed": true,
+  "detail": "Item distribution is not running.",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "distribution",
+  "check": "overwrite with nobody online gives clear feedback",
+  "passed": true,
+  "detail": "No players are online.",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "distribution",
+  "check": "start with nobody online works and says so",
+  "passed": true,
+  "detail": "No players were online to teleport.\nItem distribution started: one item per player every 2 s.",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "distribution",
+  "check": "second start is refused (no duplicate timers)",
+  "passed": true,
+  "detail": "Item distribution is already running.",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "distribution",
+  "check": "stop pauses",
+  "passed": true,
+  "detail": "Item distribution paused. The world and player progress are untouched.",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "distribution",
+  "check": "no items while stopped",
+  "passed": true,
+  "detail": "",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "distribution",
+  "check": "non-operator does not see /oneblock",
+  "passed": true,
+  "detail": "['me', 'help', 'list', 'msg', 'tell', 'w', 'random', 'teammsg']",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "distribution",
+  "check": "non-operator cannot run /oneblock start",
+  "passed": true,
+  "detail": "['Unknown or incomplete command, see below for error', 'oneblock start<--[HERE]']",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "distribution",
+  "check": "denied command gave Alice no items",
+  "passed": true,
+  "detail": "",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "distribution",
+  "check": "operator can run /oneblock from a client",
+  "passed": true,
+  "detail": "['Item pool: 1359 items', 'Interval: 2 s', 'Next distribution: -']",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "distribution",
+  "check": "invalid input rejected: oneblock overwrite not_an_item",
+  "passed": true,
+  "detail": "Unknown item: minecraft:not_an_item",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "distribution",
+  "check": "invalid input rejected: oneblock overwrite diamond Nobody",
+  "passed": true,
+  "detail": "No player was found",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "distribution",
+  "check": "invalid input rejected: oneblock portalboost 0",
+  "passed": true,
+  "detail": "Integer must not be less than 1, found 0\n...rtalboost 0<--[HERE]",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "distribution",
+  "check": "invalid input rejected: oneblock portalboost abc",
+  "passed": true,
+  "detail": "Expected integer\n...rtalboost abc<--[HERE]",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "distribution",
+  "check": "invalid input rejected: oneblock bogus",
+  "passed": true,
+  "detail": "Incorrect argument for command\noneblock bogus<--[HERE]",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "distribution",
+  "check": "start teleports the online players",
+  "passed": true,
+  "detail": "Teleported 2 player(s) to the starting block.\nItem distribution started: one item per player every 2 s.",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "distribution",
+  "check": "every player gets items on the interval (>=3 each within 30 s)",
+  "passed": true,
+  "detail": "6.0s",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "distribution",
+  "check": "items are independent per player",
+  "passed": true,
+  "detail": "alice=['armadillo_scute', 'birch_leaves', 'music_disc_far'] bob=['bell', 'music_disc_relic', 'sea_lantern']",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "distribution",
+  "check": "status while running",
+  "passed": true,
+  "detail": "Distribution: running\nItem pool: 1359 items\nInterval: 2 s\nNext distribution: in 1.95 s",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "distribution",
+  "check": "overwrite accepted",
+  "passed": true,
+  "detail": "Alice will receive minecraft:netherite_ingot instead of their next random item.",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "distribution",
+  "check": "override delivered exactly once, to the target",
+  "passed": true,
+  "detail": "",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "distribution",
+  "check": "override is not repeated",
+  "passed": true,
+  "detail": "",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "distribution",
+  "check": "portalboost accepted",
+  "passed": true,
+  "detail": "The next 3 distribution(s) will give End portal frames instead of random items.",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "distribution",
+  "check": "portal boost gives exactly 3 frames",
+  "passed": true,
+  "detail": "(3, 3)",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "distribution",
+  "check": "boost finished: status no longer lists it",
+  "passed": true,
+  "detail": "",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "distribution",
+  "check": "invalid interval rejected: oneblock interval 0.1",
+  "passed": true,
+  "detail": "Double must not be less than 0.5, found 0.1\n... interval 0.1<--[HERE]",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "distribution",
+  "check": "invalid interval rejected: oneblock interval 100000",
+  "passed": true,
+  "detail": "Double must not be more than 86400.0, found 100000.0\n... interval 100000<--[HERE]",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "distribution",
+  "check": "invalid interval rejected: oneblock interval abc",
+  "passed": true,
+  "detail": "Expected double\n... interval abc<--[HERE]",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "distribution",
+  "check": "interval command accepted",
+  "passed": true,
+  "detail": "The item pool now has 1359 items.\nInterval set to 1 s and saved to the config.",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "distribution",
+  "check": "status shows the new interval",
+  "passed": true,
+  "detail": "",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "distribution",
+  "check": "interval was saved to the config file",
+  "passed": true,
+  "detail": "{\"intervalSeconds\": 1, \"autoStart\": false}",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "distribution",
+  "check": "items now arrive every second (>=5 in 7 s)",
+  "passed": true,
+  "detail": "7",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "distribution",
+  "check": "interval can be set back",
+  "passed": true,
+  "detail": "The item pool now has 1359 items.\nInterval set to 2 s and saved to the config.",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "distribution",
+  "check": "rejoin: no catch-up for the time spent offline (12 s = 6 cycles)",
+  "passed": true,
+  "detail": "1 new items on rejoin",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "distribution",
+  "check": "player joining mid-run is included in later cycles",
+  "passed": true,
+  "detail": "2",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "distribution",
+  "check": "inventory filled with 36 stacks",
+  "passed": true,
+  "detail": "36",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "distribution",
+  "check": "full inventory: items drop at the player's feet",
+  "passed": true,
+  "detail": "(0, 5)",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "distribution",
+  "check": "full inventory: the inventory itself is unchanged",
+  "passed": true,
+  "detail": "",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "distribution",
+  "check": "player is in the nether",
+  "passed": true,
+  "detail": "minecraft:the_nether",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "distribution",
+  "check": "items are delivered in the nether",
+  "passed": true,
+  "detail": "2",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "distribution",
+  "check": "reload applies a changed interval",
+  "passed": true,
+  "detail": "The item pool now has 1359 items.\nConfiguration reloaded.",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "distribution",
+  "check": "status shows the new interval",
+  "passed": true,
+  "detail": "",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "distribution",
+  "check": "reload with a broken file keeps the old settings",
+  "passed": true,
+  "detail": "Alice lost connection: Flying is not enabled on this server\nAlice left the game\noneblock.json is not valid JSON: com.google.gson.stream.MalformedJsonException: Expected ':' at line 1 column 9 path $.this; keeping the current settings\nConfiguration not changed.",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "distribution",
+  "check": "reload with black/whitelist changes the pool",
+  "passed": true,
+  "detail": "Distribution: running\nItem pool: 1 items\nInterval: 5 s\nNext distribution: in 1.25 s",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "distribution",
+  "check": "state saved: active, boost and overrides",
+  "passed": true,
+  "detail": "{'version': 1, 'active': True, 'ticksRemaining': 38, 'portalBoostRemaining': 7, 'overrides': [{'player': 'faa5dca3-c3d4-354b-ae1b-dde9e5a14b3b', 'item': 'minecraft:diamond_block'}], 'startBlockPlaced': True, 'startPos': [24, 63, 88], 'endFountainPlaced': False, 'knownPlayers': ['10920508-d5d8-3eed-93d2-92f193afe7d7', 'faa5dca3-c3d4-354b-ae1b-dde9e5a14b3b', '0af3f783-cbb9-32f0-953c-0d7e29e82d58']}",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "distribution",
+  "check": "restart: distribution still running",
+  "passed": true,
+  "detail": "Distribution: running\nItem pool: 1359 items\nInterval: 2 s\nNext distribution: in 1.90 s\nPending overrides: 1\nPortal boost: 7 more cycle(s)",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "distribution",
+  "check": "restart: portal boost survived",
+  "passed": true,
+  "detail": "Distribution: running\nItem pool: 1359 items\nInterval: 2 s\nNext distribution: in 1.90 s\nPending overrides: 1\nPortal boost: 7 more cycle(s)",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "distribution",
+  "check": "no errors or exceptions in the server log",
+  "passed": true,
+  "detail": "[]",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ }
+]
