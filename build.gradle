@@ -21,13 +21,12 @@ subprojects {
     }
 }
 
-// Release jars for every supported Minecraft version, side by side in dist/ (ignored by git).
+// Per-version jars go to dist/ (ignored by git); tools/package.py merges identical ones into shared jars.
 tasks.register('dist', Copy) {
-    dependsOn ':mod:jar', ':mod-1.21.1:remapJar', ':mod-1.20.1:remapJar'
-    from {
-        [project(':mod').tasks.named('jar').get().archiveFile,
-         project(':mod-1.21.1').tasks.named('remapJar').get().archiveFile,
-         project(':mod-1.20.1').tasks.named('remapJar').get().archiveFile]
+    def jars = subprojects.findAll { it.name.startsWith('mc') }.collect {
+        it.tasks.findByName('remapJar') ?: it.tasks.getByName('jar')
     }
-    into layout.projectDirectory.dir('dist')
+    dependsOn jars
+    from { jars.collect { it.archiveFile } }
+    into layout.projectDirectory.dir('build/versions')
 }

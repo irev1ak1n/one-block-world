@@ -1,0 +1,53 @@
+// The build for every generated version project (see settings.gradle and versions.json).
+// Minecraft is unobfuscated from 26.1, so those versions use the non-remapping Loom.
+def mc = project.name.substring(2)
+def row = gradle.ext.versionTable[mc]
+def unobfuscated = !mc.startsWith('1.')
+
+apply plugin: unobfuscated ? 'net.fabricmc.fabric-loom' : 'net.fabricmc.fabric-loom-remap'
+
+base {
+    archivesName = 'oneblock'
+}
+
+version = "${rootProject.mod_version}+mc${mc}"
+
+repositories {
+    maven { url = 'https://maven.fabricmc.net/' }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${mc}"
+    def conf = unobfuscated ? 'implementation' : 'modImplementation'
+    if (!unobfuscated) {
+        mappings loom.officialMojangMappings()
+    }
+    add(conf, "net.fabricmc:fabric-loader:${rootProject.loader_version}")
+    add(conf, "net.fabricmc.fabric-api:fabric-api:${row.fabricApi}")
+    implementation project(':core')
+    include project(':core')
+}
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(row.java)
+}
+
+sourceSets {
+    main {
+        java.srcDirs = [rootProject.file('mod-common/src/main/java'), rootProject.file("compat/${row.compat}")]
+        resources.srcDirs = [rootProject.file('mod-common/src/main/resources')]
+    }
+}
+
+processResources {
+    def props = [version: project.version, minecraft: mc, java: row.java,
+                 loader: unobfuscated ? '0.17.0' : '0.15.0', mixinLevel: "JAVA_${row.java}"]
+    inputs.properties props
+    filesMatching(['fabric.mod.json', '*.mixins.json']) {
+        expand props
+    }
+}
+
+jar {
+    from(rootProject.file('LICENSE'))
+}

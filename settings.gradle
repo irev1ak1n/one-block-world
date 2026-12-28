@@ -1,3 +1,5 @@
+import groovy.json.JsonSlurper
+
 pluginManagement {
     repositories {
         maven { url = 'https://maven.fabricmc.net/' }
@@ -13,6 +15,18 @@ pluginManagement {
 rootProject.name = 'oneblock'
 
 include 'core'
-include 'mod'
-include 'mod-1.21.1'
-include 'mod-1.20.1'
+
+// One project per row of versions.json. -Pmc=1.20.1,26.3 configures only those, which avoids setting up every version.
+def table = new JsonSlurper().parse(file('versions.json'))
+def wanted = providers.gradleProperty('mc').map { it.split(',') as List }.getOrElse(table.keySet() as List)
+wanted.each { mc ->
+    if (!table.containsKey(mc)) {
+        throw new GradleException("unknown Minecraft version ${mc}; see versions.json")
+    }
+    def dir = file("versions/build/${mc}")
+    dir.mkdirs()
+    include "mc${mc}"
+    project(":mc${mc}").projectDir = dir
+    project(":mc${mc}").buildFileName = '../../../minecraft.gradle'
+}
+gradle.ext.versionTable = table
