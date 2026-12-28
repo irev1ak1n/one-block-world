@@ -20,6 +20,9 @@ public interface Host {
     /** Re-reads the config file and rebuilds the item pool. Returns messages for the operator. */
     ReloadResult reloadConfig();
 
+    /** Saves the interval to the config file and applies it. {@code applied} is false when nothing changed. */
+    ReloadResult setInterval(double seconds);
+
     List<String> poolSuggestions();
 
     record ReloadResult(boolean applied, List<String> messages) {

@@ -1,11 +1,15 @@
 package dev.oneblock.core.config;
 
 import java.io.IOException;
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 /** Owns the config file and the currently active settings. A failed reload keeps the active settings. */
 public final class ConfigStore {
@@ -43,6 +47,36 @@ public final class ConfigStore {
 
     public Outcome reload() {
         return read(new ArrayList<>());
+    }
+
+    private static final Pattern INTERVAL_LINE = Pattern.compile("(?m)^((?:(?!//).)*?\"intervalSeconds\"\\s*:\\s*)[^,}\\s/]+");
+
+    /**
+     * Writes a new interval into the config file, keeping comments and every other setting.
+     * Returns an error message, or null when the file was updated. Does not reload.
+     */
+    public String writeInterval(double seconds) {
+        String number = new BigDecimal(seconds).setScale(3, RoundingMode.HALF_UP).stripTrailingZeros().toPlainString();
+        try {
+            String text = Files.exists(file) ? Files.readString(file, StandardCharsets.UTF_8) : DefaultConfig.TEXT;
+            Matcher matcher = INTERVAL_LINE.matcher(text);
+            String updated;
+            if (matcher.find()) {
+                updated = matcher.replaceFirst("$1" + number);
+            } else {
+                int brace = text.indexOf('{');
+                if (brace < 0) {
+                    return file.getFileName() + " has no JSON object to put the interval in";
+                }
+                updated = text.substring(0, brace + 1) + "\n  \"intervalSeconds\": " + number + ","
+                        + text.substring(brace + 1);
+            }
+            Files.createDirectories(file.toAbsolutePath().getParent());
+            Files.writeString(file, updated, StandardCharsets.UTF_8);
+            return null;
+        } catch (IOException e) {
+            return "could not write " + file + ": " + e.getMessage();
+        }
     }
 
     private Outcome read(List<String> messages) {

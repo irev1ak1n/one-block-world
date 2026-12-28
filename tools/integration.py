@@ -414,6 +414,23 @@ def sc_distribution():
               bob.count("minecraft:end_portal_frame") == 3, (alice.count("minecraft:end_portal_frame"), bob.count("minecraft:end_portal_frame")))
         check("boost finished: status no longer lists it", "Portal boost" not in server.text("oneblock status"))
 
+        # interval command
+        cfg_file = server.dir / "config" / "oneblock.json"
+        for bad in ("oneblock interval 0.1", "oneblock interval 100000", "oneblock interval abc"):
+            out = server.text(bad)
+            check(f"invalid interval rejected: {bad}", "Interval set" not in out and "Interval: 2 s" in server.text("oneblock status"), out)
+        out = server.text("oneblock interval 1")
+        check("interval command accepted", "Interval set to 1 s" in out, out)
+        check("status shows the new interval", "Interval: 1 s" in server.text("oneblock status"))
+        check("interval was saved to the config file", '"intervalSeconds": 1' in cfg_file.read_text(encoding="utf-8"),
+              cfg_file.read_text(encoding="utf-8"))
+        server.command("clear Alice")
+        time.sleep(7)
+        got = total_items(alice)
+        check("items now arrive every second (>=5 in 7 s)", got >= 5, got)
+        out = server.text("oneblock interval 2")
+        check("interval can be set back", "Interval set to 2 s" in out and "Interval: 2 s" in server.text("oneblock status"), out)
+
         # leave / rejoin: no catch-up
         owned = total_items(bob)
         bob.quit()

@@ -2,7 +2,9 @@ package dev.oneblock.core.command;
 
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.arguments.ArgumentType;
+import com.mojang.brigadier.arguments.DoubleArgumentType;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
+import dev.oneblock.core.config.OneBlockConfig;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.builder.RequiredArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
@@ -79,6 +81,12 @@ public final class CommandTree<S> {
                 .then(RequiredArgumentBuilder.<S, Integer>argument("cycles",
                                 IntegerArgumentType.integer(1, dev.oneblock.core.config.OneBlockConfig.MAX_PORTAL_BOOST_CYCLES))
                         .executes(execute((c, x) -> c.portalBoost(IntegerArgumentType.getInteger(x, "cycles"))))));
+
+        root.then(literal("interval").requires(platform::isOperator)
+                .executes(execute((c, x) -> c.status()))
+                .then(RequiredArgumentBuilder.<S, Double>argument("seconds",
+                                DoubleArgumentType.doubleArg(OneBlockConfig.MIN_INTERVAL_SECONDS, OneBlockConfig.MAX_INTERVAL_SECONDS))
+                        .executes(execute((c, x) -> c.interval(DoubleArgumentType.getDouble(x, "seconds"))))));
 
         // The root itself also requires operator rights, so nothing below it is reachable without them.
         return root.requires(platform::isOperator);

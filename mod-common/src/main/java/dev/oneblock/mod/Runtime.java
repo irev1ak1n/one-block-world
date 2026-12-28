@@ -78,6 +78,16 @@ final class Runtime {
         return messages;
     }
 
+    /** Saves the interval to the config file, then reloads so the engine picks it up. */
+    List<String> setInterval(double seconds, boolean[] applied) {
+        String error = configStore.writeInterval(seconds);
+        if (error != null) {
+            applied[0] = false;
+            return new ArrayList<>(List.of(error));
+        }
+        return reload(applied);
+    }
+
     ItemPool pool() {
         return pool;
     }

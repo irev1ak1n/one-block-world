@@ -60,6 +60,13 @@ class CommandTest {
             return new ReloadResult(reloadApplies, List.of("note"));
         }
 
+        final List<Double> intervals = new ArrayList<>();
+
+        public ReloadResult setInterval(double seconds) {
+            intervals.add(seconds);
+            return new ReloadResult(reloadApplies, List.of("note"));
+        }
+
         public List<String> poolSuggestions() {
             return List.of("minecraft:diamond", "minecraft:stick");
         }
@@ -132,7 +139,8 @@ class CommandTest {
     @Test
     void nonOperatorsCannotUseAnySubcommand() {
         for (String command : List.of("oneblock start", "oneblock stop", "oneblock status", "oneblock reload",
-                "oneblock overwrite diamond", "oneblock portalboost", "oneblock portalboost 3")) {
+                "oneblock overwrite diamond", "oneblock portalboost", "oneblock portalboost 3", "oneblock interval",
+                "oneblock interval 5")) {
             Source nobody = new Source(false);
             assertThrows(CommandSyntaxException.class, () -> dispatcher.execute(command, nobody), command);
             assertTrue(nobody.output.isEmpty(), command);
@@ -150,7 +158,39 @@ class CommandTest {
         var parse = dispatcher.parse("oneblock ", new Source(false));
         assertTrue(dispatcher.getCompletionSuggestions(parse).get().isEmpty());
         var opParse = dispatcher.parse("oneblock ", new Source(true));
-        assertEquals(6, dispatcher.getCompletionSuggestions(opParse).get().getList().size());
+        assertEquals(7, dispatcher.getCompletionSuggestions(opParse).get().getList().size());
+    }
+
+    @Test
+    void intervalPassesTheValueToTheHost() throws Exception {
+        Source out = op("oneblock interval 7.5");
+        assertEquals(List.of(7.5), host.intervals);
+        assertTrue(out.successes.get(0));
+        assertTrue(out.output.stream().anyMatch(line -> line.contains("7.50 s")));
+    }
+
+    @Test
+    void intervalOutsideTheAllowedRangeIsRejected() {
+        for (String command : List.of("oneblock interval 0.1", "oneblock interval 0", "oneblock interval -3",
+                "oneblock interval 90000", "oneblock interval abc")) {
+            assertThrows(CommandSyntaxException.class, () -> op(command), command);
+        }
+        assertTrue(host.intervals.isEmpty());
+    }
+
+    @Test
+    void intervalFailureIsReportedAsFailure() throws Exception {
+        host.reloadApplies = false;
+        Source out = op("oneblock interval 20");
+        assertFalse(out.successes.get(0));
+        assertTrue(out.output.stream().anyMatch(line -> line.contains("Interval not changed")));
+    }
+
+    @Test
+    void intervalWithoutValueShowsTheCurrentOne() throws Exception {
+        Source out = op("oneblock interval");
+        assertTrue(out.output.stream().anyMatch(line -> line.startsWith("Interval: 15 s")));
+        assertTrue(host.intervals.isEmpty());
     }
 
     @Test

@@ -150,6 +150,68 @@ class ConfigTest {
     }
 
     @Test
+    void writeIntervalKeepsCommentsAndOtherSettings(@TempDir Path dir) {
+        Path file = dir.resolve("oneblock.json");
+        ConfigStore store = new ConfigStore(file);
+        store.load();
+
+        assertNull(store.writeInterval(2.5));
+        assertTrue(store.reload().applied());
+        assertEquals(2.5, store.current().intervalSeconds());
+        assertEquals(OneBlockConfig.defaults().portalBoostCycles(), store.current().portalBoostCycles());
+        assertTrue(readFile(file).contains("// Seconds between item distributions"));
+
+        assertNull(store.writeInterval(30));
+        assertTrue(readFile(file).contains("\"intervalSeconds\": 30,"));
+        store.reload();
+        assertEquals(30, store.current().intervalSeconds());
+    }
+
+    @Test
+    void writeIntervalAddsTheSettingWhenMissing(@TempDir Path dir) throws IOException {
+        Path file = dir.resolve("oneblock.json");
+        Files.writeString(file, "{ \"autoStart\": true }");
+        ConfigStore store = new ConfigStore(file);
+
+        assertNull(store.writeInterval(12));
+        store.reload();
+        assertEquals(12, store.current().intervalSeconds());
+        assertTrue(store.current().autoStart());
+    }
+
+    @Test
+    void writeIntervalWorksOnAOneLineFile(@TempDir Path dir) throws IOException {
+        Path file = dir.resolve("oneblock.json");
+        Files.writeString(file, "{\"intervalSeconds\": 2, \"autoStart\": false}");
+        ConfigStore store = new ConfigStore(file);
+
+        assertNull(store.writeInterval(1));
+        assertEquals(1, readFile(file).split("intervalSeconds", -1).length - 1);
+        assertTrue(store.reload().applied());
+        assertEquals(1, store.current().intervalSeconds());
+    }
+
+    @Test
+    void writeIntervalIgnoresCommentedLines(@TempDir Path dir) throws IOException {
+        Path file = dir.resolve("oneblock.json");
+        Files.writeString(file, "{\n  // \"intervalSeconds\": 99\n  \"intervalSeconds\": 5\n}");
+        ConfigStore store = new ConfigStore(file);
+
+        assertNull(store.writeInterval(8));
+        store.reload();
+        assertEquals(8, store.current().intervalSeconds());
+        assertTrue(readFile(file).contains("// \"intervalSeconds\": 99"));
+    }
+
+    private static String readFile(Path file) {
+        try {
+            return Files.readString(file);
+        } catch (IOException e) {
+            throw new IllegalStateException(e);
+        }
+    }
+
+    @Test
     void invalidFileOnFirstLoadStillGivesDefaults(@TempDir Path dir) throws IOException {
         Path file = dir.resolve("oneblock.json");
         Files.writeString(file, "nope");

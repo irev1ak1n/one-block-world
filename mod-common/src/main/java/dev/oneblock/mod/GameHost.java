@@ -49,6 +49,13 @@ final class GameHost implements Host {
     }
 
     @Override
+    public ReloadResult setInterval(double seconds) {
+        boolean[] applied = new boolean[1];
+        List<String> messages = runtime.setInterval(seconds, applied);
+        return new ReloadResult(applied[0], messages);
+    }
+
+    @Override
     public List<String> poolSuggestions() {
         if (allItems == null) {
             allItems = ItemFactory.registeredIds();

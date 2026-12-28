@@ -93,6 +93,22 @@ public final class Controller {
         return new Result(result.applied(), lines);
     }
 
+    public Result interval(double seconds) {
+        if (Double.isNaN(seconds) || seconds < OneBlockConfig.MIN_INTERVAL_SECONDS
+                || seconds > OneBlockConfig.MAX_INTERVAL_SECONDS) {
+            return Result.fail("The interval must be between " + OneBlockConfig.MIN_INTERVAL_SECONDS + " and "
+                    + (long) OneBlockConfig.MAX_INTERVAL_SECONDS + " seconds.");
+        }
+        Host.ReloadResult result = host.setInterval(seconds);
+        List<String> lines = new ArrayList<>(result.messages());
+        if (result.applied()) {
+            lines.add("Interval set to " + formatSeconds((int) Math.round(seconds * 20)) + " and saved to the config.");
+        } else {
+            lines.add("Interval not changed.");
+        }
+        return new Result(result.applied(), lines);
+    }
+
     public static String formatSeconds(int ticks) {
         double seconds = ticks / 20.0;
         return seconds == Math.floor(seconds) ? String.format(Locale.ROOT, "%d s", (long) seconds)

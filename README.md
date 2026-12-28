@@ -39,6 +39,7 @@ All commands need operator permission (level 2).
 | `/oneblock stop` | Pauses the distribution. The world and players are untouched. |
 | `/oneblock status` | Shows if it is running, the item pool size, the interval and the time to the next item. |
 | `/oneblock overwrite <item> [player]` | The player's next item is this one instead of a random item. Random online player if omitted. |
+| `/oneblock interval <seconds>` | Sets the seconds between item distributions (0.5 to 86400), saves it to the config file and applies it at once. Without a number it shows the current status. |
 | `/oneblock portalboost [cycles]` | The next cycles give End portal frames instead of random items (default from the config, 5). |
 | `/oneblock reload` | Reloads the config file. A broken file keeps the current settings. |
 
