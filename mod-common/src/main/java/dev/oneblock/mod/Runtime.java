@@ -30,6 +30,9 @@ import java.util.concurrent.ThreadLocalRandom;
 final class Runtime {
     static final Logger LOG = LoggerFactory.getLogger("OneBlock");
 
+    /** Test aid, off by default: -Doneblock.drawLog=true logs every handout and the item pool. */
+    static final boolean DRAW_LOG = Boolean.getBoolean("oneblock.drawLog");
+
     final MinecraftServer server;
     final ConfigStore configStore;
     final StateStore stateStore;
@@ -55,8 +58,13 @@ final class Runtime {
     }
 
     private static ItemPool buildPool(OneBlockConfig config) {
-        ItemPool built = ItemPool.build(ItemFactory.registeredIds(), config);
+        List<String> registered = ItemFactory.registeredIds();
+        ItemPool built = ItemPool.build(registered, config);
         built.unmatched().forEach(message -> LOG.warn("config: {}", message));
+        if (DRAW_LOG) {
+            LOG.info("pool {} {} {}", built.size(), registered.size(), String.join(",", built.ids()));
+            LOG.info("registered {}", String.join(",", registered));
+        }
         if (built.isEmpty()) {
             LOG.warn("The item pool is empty, so no random items will be given out. Check the whitelist and blacklist.");
         }
@@ -112,7 +120,11 @@ final class Runtime {
         for (DistributionEngine.Delivery delivery : engine.tick(online)) {
             ServerPlayer player = server.getPlayerList().getPlayer(delivery.player());
             if (player != null) {
-                give(player, delivery.item());
+                Handout.Outcome outcome = give(player, delivery.item());
+                if (DRAW_LOG) {
+                    LOG.info("draw {} {} {} {} {} {}", System.currentTimeMillis(), server.getTickCount(),
+                            Compat.playerName(player), delivery.item(), delivery.source(), outcome);
+                }
             }
         }
 
@@ -120,13 +132,13 @@ final class Runtime {
         saveIfDirty();
     }
 
-    private void give(ServerPlayer player, String id) {
+    private Handout.Outcome give(ServerPlayer player, String id) {
         ItemStack stack = ItemFactory.create(id, player.getRandom(), server.registryAccess());
         if (stack.isEmpty()) {
             LOG.warn("Could not create item {}", id);
-            return;
+            return Handout.Outcome.FAILED;
         }
-        Handout.give(new Handout.Recipient<ItemStack>() {
+        Handout.Outcome outcome = Handout.give(new Handout.Recipient<ItemStack>() {
             @Override
             public boolean tryInsert(ItemStack item) {
                 return player.getInventory().add(item);
@@ -145,6 +157,7 @@ final class Runtime {
         }, stack);
         Compat.level(player).playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.ITEM_PICKUP,
                 SoundSource.PLAYERS, 0.3F, 1.0F);
+        return outcome;
     }
 
     void saveIfDirty() {

@@ -2,7 +2,7 @@ package dev.oneblock.core.distribution;
 
 /** Gives an item to a player, dropping it at their feet when the inventory has no room. */
 public final class Handout {
-    public enum Outcome { INSERTED, DROPPED }
+    public enum Outcome { INSERTED, DROPPED, FAILED }
 
     public interface Recipient<I> {
         /** Tries to put the whole item into the inventory. */

@@ -61,7 +61,9 @@ def link_tree(source, target):
 
 
 class Server:
-    def __init__(self, name, mod_jar, port=25599, seed="8675309", properties=None, memory="2G", mod=True):
+    def __init__(self, name, mod_jar, port=25599, seed="8675309", properties=None, memory="2G", mod=True,
+                 jvm_args=None):
+        self.jvm_args = list(jvm_args or [])
         self.dir = SERVERS / name
         self.mod_jar = Path(mod_jar)
         self.mod = mod
@@ -123,7 +125,7 @@ class Server:
 
     def start(self, timeout=420):
         command = [str(java_home(TARGET["java"]) / "bin" / "java.exe"), f"-Xms{self.memory}", f"-Xmx{self.memory}",
-                   "-jar", "server.jar", "nogui"]
+                   *self.jvm_args, "-jar", "server.jar", "nogui"]
         self.lines = []
         self._queue = queue.Queue()
         self.process = subprocess.Popen(command, cwd=self.dir, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
