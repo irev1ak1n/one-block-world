@@ -591,7 +591,7 @@ def sc_nether():
         time.sleep(2)
         ax, ay, az = int(arrive[0]), int(arrive[1]), int(arrive[2])
         server.command(f"execute in {NETHER} run fill {ax - 6} {ay - 1} {az + 8} {ax + 6} {ay - 1} {az + 14} stone")
-        server.command(f"execute in {NETHER} run summon piglin {ax} {ay} {az + 11} {{PersistenceRequired:1b}}")
+        server.command(f"execute in {NETHER} run summon piglin {ax} {ay} {az + 11} {{PersistenceRequired:1b,CanPickUpLoot:1b}}")
         server.command(f"execute in {NETHER} run summon item {ax} {ay + 1} {az + 12} {{Item:{{id:\"minecraft:gold_ingot\",{'Count:1b' if LEGACY_NBT else 'count:1'}}}}}")
         time.sleep(1)
         wait_until(lambda: entity_count(server, f"@e[type=piglin]", NETHER) == 1, 5, what="piglin")
@@ -605,7 +605,10 @@ def sc_nether():
             if gold >= 1 or (in_hand and "gold_ingot" not in held):
                 bartered = True
                 break
-        check("piglin barters: the gold ingot was exchanged for another item", bartered, held)
+        around = server.text(f"execute in {NETHER} run data get entity @e[type=item,limit=1]")
+        brain = server.text(f"execute in {NETHER} run data get entity @e[type=piglin,limit=1]")
+        check("piglin barters: the gold ingot was exchanged for another item", bartered,
+              f"{held} | items: {around} | piglin: {brain[:900]}")
 
         server.command(f"execute in {NETHER} run kill @e[type=item]")
         for i in range(30):

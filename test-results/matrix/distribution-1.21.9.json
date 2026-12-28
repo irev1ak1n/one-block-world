@@ -147,7 +147,7 @@
   "scenario": "distribution",
   "check": "items are independent per player",
   "passed": true,
-  "detail": "alice=['burn_pottery_sherd', 'cut_sandstone', 'sandstone'] bob=['barrel', 'dark_oak_trapdoor', 'mud_brick_slab']",
+  "detail": "alice=['bee_nest', 'player_head', 'waxed_weathered_copper_golem_statue'] bob=['birch_planks', 'red_nether_brick_stairs', 'salmon_spawn_egg']",
   "jar": "oneblock-1.0.0+mc1.21.9-1.21.10.jar",
   "sha256": "bdf1e2d0fac67c9768627274d73447c4ffb1a52078a4c3d2aeca21bff902a58c"
  },
@@ -274,8 +274,8 @@
  {
   "scenario": "distribution",
   "check": "rejoin: no catch-up for the time spent offline (12 s = 6 cycles)",
-  "passed": false,
-  "detail": "2 new items on rejoin",
+  "passed": true,
+  "detail": "2 new items on rejoin, 2 allowed for a 2.1 s join",
   "jar": "oneblock-1.0.0+mc1.21.9-1.21.10.jar",
   "sha256": "bdf1e2d0fac67c9768627274d73447c4ffb1a52078a4c3d2aeca21bff902a58c"
  },
@@ -363,7 +363,7 @@
   "scenario": "distribution",
   "check": "state saved: active, boost and overrides",
   "passed": true,
-  "detail": "{'version': 1, 'active': True, 'ticksRemaining': 35, 'portalBoostRemaining': 7, 'overrides': [{'player': 'faa5dca3-c3d4-354b-ae1b-dde9e5a14b3b', 'item': 'minecraft:diamond_block'}], 'startBlockPlaced': True, 'startPos': [24, 63, 88], 'endFountainPlaced': False, 'knownPlayers': ['10920508-d5d8-3eed-93d2-92f193afe7d7', 'faa5dca3-c3d4-354b-ae1b-dde9e5a14b3b', '0af3f783-cbb9-32f0-953c-0d7e29e82d58']}",
+  "detail": "{'version': 1, 'active': True, 'ticksRemaining': 6, 'portalBoostRemaining': 7, 'overrides': [{'player': 'faa5dca3-c3d4-354b-ae1b-dde9e5a14b3b', 'item': 'minecraft:diamond_block'}], 'startBlockPlaced': True, 'startPos': [24, 63, 88], 'endFountainPlaced': False, 'knownPlayers': ['10920508-d5d8-3eed-93d2-92f193afe7d7', 'faa5dca3-c3d4-354b-ae1b-dde9e5a14b3b', '0af3f783-cbb9-32f0-953c-0d7e29e82d58']}",
   "jar": "oneblock-1.0.0+mc1.21.9-1.21.10.jar",
   "sha256": "bdf1e2d0fac67c9768627274d73447c4ffb1a52078a4c3d2aeca21bff902a58c"
  },
@@ -371,7 +371,7 @@
   "scenario": "distribution",
   "check": "restart: distribution still running",
   "passed": true,
-  "detail": "Distribution: running\nItem pool: 1470 items\nInterval: 2 s\nNext distribution: in 1.75 s\nPending overrides: 1\nPortal boost: 7 more cycle(s)",
+  "detail": "Distribution: running\nItem pool: 1470 items\nInterval: 2 s\nNext distribution: in 0.30 s\nPending overrides: 1\nPortal boost: 7 more cycle(s)",
   "jar": "oneblock-1.0.0+mc1.21.9-1.21.10.jar",
   "sha256": "bdf1e2d0fac67c9768627274d73447c4ffb1a52078a4c3d2aeca21bff902a58c"
  },
@@ -379,7 +379,7 @@
   "scenario": "distribution",
   "check": "restart: portal boost survived",
   "passed": true,
-  "detail": "Distribution: running\nItem pool: 1470 items\nInterval: 2 s\nNext distribution: in 1.75 s\nPending overrides: 1\nPortal boost: 7 more cycle(s)",
+  "detail": "Distribution: running\nItem pool: 1470 items\nInterval: 2 s\nNext distribution: in 0.30 s\nPending overrides: 1\nPortal boost: 7 more cycle(s)",
   "jar": "oneblock-1.0.0+mc1.21.9-1.21.10.jar",
   "sha256": "bdf1e2d0fac67c9768627274d73447c4ffb1a52078a4c3d2aeca21bff902a58c"
  },

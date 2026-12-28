@@ -1,5 +1,245 @@
 [
  {
+  "scenario": "generation",
+  "check": "info",
+  "passed": true,
+  "detail": "reference chunks: overworld=361, the_nether=361, the_end=361",
+  "jar": "oneblock-1.0.0+mc1.20.5-1.20.6.jar",
+  "sha256": "8c401e66ab34560f22d6b2b4fbb6069a4262c83383403f40c8fc08a8c8baff9c"
+ },
+ {
+  "scenario": "generation",
+  "check": "state file written after first start",
+  "passed": true,
+  "detail": "",
+  "jar": "oneblock-1.0.0+mc1.20.5-1.20.6.jar",
+  "sha256": "8c401e66ab34560f22d6b2b4fbb6069a4262c83383403f40c8fc08a8c8baff9c"
+ },
+ {
+  "scenario": "generation",
+  "check": "start position recorded",
+  "passed": true,
+  "detail": "(24, 63, 88)",
+  "jar": "oneblock-1.0.0+mc1.20.5-1.20.6.jar",
+  "sha256": "8c401e66ab34560f22d6b2b4fbb6069a4262c83383403f40c8fc08a8c8baff9c"
+ },
+ {
+  "scenario": "generation",
+  "check": "overworld: exactly one non-air block in the loaded area",
+  "passed": true,
+  "detail": "{'minecraft:grass_block': 1}",
+  "jar": "oneblock-1.0.0+mc1.20.5-1.20.6.jar",
+  "sha256": "8c401e66ab34560f22d6b2b4fbb6069a4262c83383403f40c8fc08a8c8baff9c"
+ },
+ {
+  "scenario": "generation",
+  "check": "overworld: that block is a grass block at the recorded start position",
+  "passed": true,
+  "detail": "{'minecraft:grass_block': [(24, 63, 88)]}",
+  "jar": "oneblock-1.0.0+mc1.20.5-1.20.6.jar",
+  "sha256": "8c401e66ab34560f22d6b2b4fbb6069a4262c83383403f40c8fc08a8c8baff9c"
+ },
+ {
+  "scenario": "generation",
+  "check": "reference overworld really has terrain",
+  "passed": true,
+  "detail": "11595577",
+  "jar": "oneblock-1.0.0+mc1.20.5-1.20.6.jar",
+  "sha256": "8c401e66ab34560f22d6b2b4fbb6069a4262c83383403f40c8fc08a8c8baff9c"
+ },
+ {
+  "scenario": "generation",
+  "check": "nether: no blocks at all (no terrain, lava, bedrock or structures)",
+  "passed": true,
+  "detail": "{}",
+  "jar": "oneblock-1.0.0+mc1.20.5-1.20.6.jar",
+  "sha256": "8c401e66ab34560f22d6b2b4fbb6069a4262c83383403f40c8fc08a8c8baff9c"
+ },
+ {
+  "scenario": "generation",
+  "check": "reference nether really has terrain",
+  "passed": true,
+  "detail": "7891603",
+  "jar": "oneblock-1.0.0+mc1.20.5-1.20.6.jar",
+  "sha256": "8c401e66ab34560f22d6b2b4fbb6069a4262c83383403f40c8fc08a8c8baff9c"
+ },
+ {
+  "scenario": "generation",
+  "check": "end: no blocks before anyone arrives (no island, towers or crystals' bedrock)",
+  "passed": true,
+  "detail": "{}",
+  "jar": "oneblock-1.0.0+mc1.20.5-1.20.6.jar",
+  "sha256": "8c401e66ab34560f22d6b2b4fbb6069a4262c83383403f40c8fc08a8c8baff9c"
+ },
+ {
+  "scenario": "generation",
+  "check": "reference end really has an island",
+  "passed": true,
+  "detail": "983570",
+  "jar": "oneblock-1.0.0+mc1.20.5-1.20.6.jar",
+  "sha256": "8c401e66ab34560f22d6b2b4fbb6069a4262c83383403f40c8fc08a8c8baff9c"
+ },
+ {
+  "scenario": "generation",
+  "check": "overworld: biomes identical to vanilla",
+  "passed": true,
+  "detail": "8664 sections in 361 chunks compared, 0 differ",
+  "jar": "oneblock-1.0.0+mc1.20.5-1.20.6.jar",
+  "sha256": "8c401e66ab34560f22d6b2b4fbb6069a4262c83383403f40c8fc08a8c8baff9c"
+ },
+ {
+  "scenario": "generation",
+  "check": "overworld: structure starts and bounding boxes identical to vanilla",
+  "passed": true,
+  "detail": "1 starts: ['minecraft:mineshaft']",
+  "jar": "oneblock-1.0.0+mc1.20.5-1.20.6.jar",
+  "sha256": "8c401e66ab34560f22d6b2b4fbb6069a4262c83383403f40c8fc08a8c8baff9c"
+ },
+ {
+  "scenario": "generation",
+  "check": "the_nether: biomes identical to vanilla",
+  "passed": true,
+  "detail": "5776 sections in 361 chunks compared, 0 differ",
+  "jar": "oneblock-1.0.0+mc1.20.5-1.20.6.jar",
+  "sha256": "8c401e66ab34560f22d6b2b4fbb6069a4262c83383403f40c8fc08a8c8baff9c"
+ },
+ {
+  "scenario": "generation",
+  "check": "the_nether: structure starts and bounding boxes identical to vanilla",
+  "passed": true,
+  "detail": "0 starts: []",
+  "jar": "oneblock-1.0.0+mc1.20.5-1.20.6.jar",
+  "sha256": "8c401e66ab34560f22d6b2b4fbb6069a4262c83383403f40c8fc08a8c8baff9c"
+ },
+ {
+  "scenario": "generation",
+  "check": "the_end: biomes identical to vanilla",
+  "passed": true,
+  "detail": "5776 sections in 361 chunks compared, 0 differ",
+  "jar": "oneblock-1.0.0+mc1.20.5-1.20.6.jar",
+  "sha256": "8c401e66ab34560f22d6b2b4fbb6069a4262c83383403f40c8fc08a8c8baff9c"
+ },
+ {
+  "scenario": "generation",
+  "check": "the_end: structure starts and bounding boxes identical to vanilla",
+  "passed": true,
+  "detail": "0 starts: []",
+  "jar": "oneblock-1.0.0+mc1.20.5-1.20.6.jar",
+  "sha256": "8c401e66ab34560f22d6b2b4fbb6069a4262c83383403f40c8fc08a8c8baff9c"
+ },
+ {
+  "scenario": "generation",
+  "check": "no errors or exceptions in the server log",
+  "passed": true,
+  "detail": "[]",
+  "jar": "oneblock-1.0.0+mc1.20.5-1.20.6.jar",
+  "sha256": "8c401e66ab34560f22d6b2b4fbb6069a4262c83383403f40c8fc08a8c8baff9c"
+ },
+ {
+  "scenario": "overworld",
+  "check": "first join: survival mode",
+  "passed": true,
+  "detail": "SURVIVAL",
+  "jar": "oneblock-1.0.0+mc1.20.5-1.20.6.jar",
+  "sha256": "8c401e66ab34560f22d6b2b4fbb6069a4262c83383403f40c8fc08a8c8baff9c"
+ },
+ {
+  "scenario": "overworld",
+  "check": "first join: standing on the start block",
+  "passed": true,
+  "detail": "[24.5, 64, 88.5] start=(24, 63, 88)",
+  "jar": "oneblock-1.0.0+mc1.20.5-1.20.6.jar",
+  "sha256": "8c401e66ab34560f22d6b2b4fbb6069a4262c83383403f40c8fc08a8c8baff9c"
+ },
+ {
+  "scenario": "overworld",
+  "check": "first join: start block is grass",
+  "passed": true,
+  "detail": "{'name': 'grass_block', 'properties': {'snowy': False}}",
+  "jar": "oneblock-1.0.0+mc1.20.5-1.20.6.jar",
+  "sha256": "8c401e66ab34560f22d6b2b4fbb6069a4262c83383403f40c8fc08a8c8baff9c"
+ },
+ {
+  "scenario": "overworld",
+  "check": "player recorded as known",
+  "passed": true,
+  "detail": "['10920508-d5d8-3eed-93d2-92f193afe7d7']",
+  "jar": "oneblock-1.0.0+mc1.20.5-1.20.6.jar",
+  "sha256": "8c401e66ab34560f22d6b2b4fbb6069a4262c83383403f40c8fc08a8c8baff9c"
+ },
+ {
+  "scenario": "overworld",
+  "check": "reconnect: not teleported back to the start block",
+  "passed": true,
+  "detail": "[40.5, 200, 120.5]",
+  "jar": "oneblock-1.0.0+mc1.20.5-1.20.6.jar",
+  "sha256": "8c401e66ab34560f22d6b2b4fbb6069a4262c83383403f40c8fc08a8c8baff9c"
+ },
+ {
+  "scenario": "overworld",
+  "check": "reconnect: start block not placed again or moved",
+  "passed": true,
+  "detail": "",
+  "jar": "oneblock-1.0.0+mc1.20.5-1.20.6.jar",
+  "sha256": "8c401e66ab34560f22d6b2b4fbb6069a4262c83383403f40c8fc08a8c8baff9c"
+ },
+ {
+  "scenario": "overworld",
+  "check": "death: respawns on the start block (vanilla respawn)",
+  "passed": true,
+  "detail": "[24.5, 64, 88.5]",
+  "jar": "oneblock-1.0.0+mc1.20.5-1.20.6.jar",
+  "sha256": "8c401e66ab34560f22d6b2b4fbb6069a4262c83383403f40c8fc08a8c8baff9c"
+ },
+ {
+  "scenario": "overworld",
+  "check": "info",
+  "passed": true,
+  "detail": "hostile mobs on the platform: {'zombie': 10, 'skeleton': 20, 'creeper': 18, 'spider': 19, 'enderman': 2}; all non-item entities: 69",
+  "jar": "oneblock-1.0.0+mc1.20.5-1.20.6.jar",
+  "sha256": "8c401e66ab34560f22d6b2b4fbb6069a4262c83383403f40c8fc08a8c8baff9c"
+ },
+ {
+  "scenario": "overworld",
+  "check": "natural hostile mobs spawn on a player-built platform in the void",
+  "passed": true,
+  "detail": "{'zombie': 10, 'skeleton': 20, 'creeper': 18, 'spider': 19, 'enderman': 2}",
+  "jar": "oneblock-1.0.0+mc1.20.5-1.20.6.jar",
+  "sha256": "8c401e66ab34560f22d6b2b4fbb6069a4262c83383403f40c8fc08a8c8baff9c"
+ },
+ {
+  "scenario": "overworld",
+  "check": "start block removed by an operator",
+  "passed": true,
+  "detail": "Changed the block at 24, 63, 88",
+  "jar": "oneblock-1.0.0+mc1.20.5-1.20.6.jar",
+  "sha256": "8c401e66ab34560f22d6b2b4fbb6069a4262c83383403f40c8fc08a8c8baff9c"
+ },
+ {
+  "scenario": "overworld",
+  "check": "restart: removed start block is not regenerated",
+  "passed": true,
+  "detail": "Test passed",
+  "jar": "oneblock-1.0.0+mc1.20.5-1.20.6.jar",
+  "sha256": "8c401e66ab34560f22d6b2b4fbb6069a4262c83383403f40c8fc08a8c8baff9c"
+ },
+ {
+  "scenario": "overworld",
+  "check": "restart: start position unchanged",
+  "passed": true,
+  "detail": "",
+  "jar": "oneblock-1.0.0+mc1.20.5-1.20.6.jar",
+  "sha256": "8c401e66ab34560f22d6b2b4fbb6069a4262c83383403f40c8fc08a8c8baff9c"
+ },
+ {
+  "scenario": "overworld",
+  "check": "no errors or exceptions in the server log",
+  "passed": true,
+  "detail": "[]",
+  "jar": "oneblock-1.0.0+mc1.20.5-1.20.6.jar",
+  "sha256": "8c401e66ab34560f22d6b2b4fbb6069a4262c83383403f40c8fc08a8c8baff9c"
+ },
+ {
   "scenario": "distribution",
   "check": "status when stopped",
   "passed": true,
@@ -139,7 +379,7 @@
   "scenario": "distribution",
   "check": "every player gets items on the interval (>=3 each within 30 s)",
   "passed": true,
-  "detail": "6.0s",
+  "detail": "8.0s",
   "jar": "oneblock-1.0.0+mc1.20.5-1.20.6.jar",
   "sha256": "8c401e66ab34560f22d6b2b4fbb6069a4262c83383403f40c8fc08a8c8baff9c"
  },
@@ -147,7 +387,7 @@
   "scenario": "distribution",
   "check": "items are independent per player",
   "passed": true,
-  "detail": "alice=['lapis_ore', 'lime_banner', 'polished_andesite_stairs'] bob=['cherry_fence_gate', 'heavy_weighted_pressure_plate', 'honeycomb_block']",
+  "detail": "alice=['mangrove_wood', 'sandstone_wall', 'zombie_head'] bob=['copper_ore', 'furnace', 'glow_item_frame', 'shulker_shell']",
   "jar": "oneblock-1.0.0+mc1.20.5-1.20.6.jar",
   "sha256": "8c401e66ab34560f22d6b2b4fbb6069a4262c83383403f40c8fc08a8c8baff9c"
  },
@@ -275,7 +515,7 @@
   "scenario": "distribution",
   "check": "rejoin: no catch-up for the time spent offline (12 s = 6 cycles)",
   "passed": true,
-  "detail": "0 new items on rejoin",
+  "detail": "1 new items on rejoin, 2 allowed for a 3.9 s join",
   "jar": "oneblock-1.0.0+mc1.20.5-1.20.6.jar",
   "sha256": "8c401e66ab34560f22d6b2b4fbb6069a4262c83383403f40c8fc08a8c8baff9c"
  },

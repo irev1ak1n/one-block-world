@@ -1,5 +1,845 @@
 [
  {
+  "scenario": "generation",
+  "check": "info",
+  "passed": true,
+  "detail": "reference chunks: overworld=361, the_nether=361, the_end=361",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "generation",
+  "check": "state file written after first start",
+  "passed": true,
+  "detail": "",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "generation",
+  "check": "start position recorded",
+  "passed": true,
+  "detail": "(24, 63, 88)",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "generation",
+  "check": "overworld: exactly one non-air block in the loaded area",
+  "passed": true,
+  "detail": "{'minecraft:grass_block': 1}",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "generation",
+  "check": "overworld: that block is a grass block at the recorded start position",
+  "passed": true,
+  "detail": "{'minecraft:grass_block': [(24, 63, 88)]}",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "generation",
+  "check": "reference overworld really has terrain",
+  "passed": true,
+  "detail": "11599411",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "generation",
+  "check": "nether: no blocks at all (no terrain, lava, bedrock or structures)",
+  "passed": true,
+  "detail": "{}",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "generation",
+  "check": "reference nether really has terrain",
+  "passed": true,
+  "detail": "7892734",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "generation",
+  "check": "end: no blocks before anyone arrives (no island, towers or crystals' bedrock)",
+  "passed": true,
+  "detail": "{}",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "generation",
+  "check": "reference end really has an island",
+  "passed": true,
+  "detail": "983595",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "generation",
+  "check": "overworld: biomes identical to vanilla",
+  "passed": true,
+  "detail": "8664 sections in 361 chunks compared, 0 differ",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "generation",
+  "check": "overworld: structure starts and bounding boxes identical to vanilla",
+  "passed": true,
+  "detail": "1 starts: ['minecraft:mineshaft']",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "generation",
+  "check": "the_nether: biomes identical to vanilla",
+  "passed": true,
+  "detail": "5776 sections in 361 chunks compared, 0 differ",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "generation",
+  "check": "the_nether: structure starts and bounding boxes identical to vanilla",
+  "passed": true,
+  "detail": "0 starts: []",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "generation",
+  "check": "the_end: biomes identical to vanilla",
+  "passed": true,
+  "detail": "5776 sections in 361 chunks compared, 0 differ",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "generation",
+  "check": "the_end: structure starts and bounding boxes identical to vanilla",
+  "passed": true,
+  "detail": "0 starts: []",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "generation",
+  "check": "no errors or exceptions in the server log",
+  "passed": true,
+  "detail": "[]",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "overworld",
+  "check": "first join: survival mode",
+  "passed": true,
+  "detail": "SURVIVAL",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "overworld",
+  "check": "first join: standing on the start block",
+  "passed": true,
+  "detail": "[24.5, 64, 88.5] start=(24, 63, 88)",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "overworld",
+  "check": "first join: start block is grass",
+  "passed": true,
+  "detail": "{'name': 'grass_block', 'properties': {'snowy': False}}",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "overworld",
+  "check": "player recorded as known",
+  "passed": true,
+  "detail": "['10920508-d5d8-3eed-93d2-92f193afe7d7']",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "overworld",
+  "check": "reconnect: not teleported back to the start block",
+  "passed": true,
+  "detail": "[40.5, 200, 120.5]",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "overworld",
+  "check": "reconnect: start block not placed again or moved",
+  "passed": true,
+  "detail": "",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "overworld",
+  "check": "death: respawns on the start block (vanilla respawn)",
+  "passed": true,
+  "detail": "[24.5, 64, 88.5]",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "overworld",
+  "check": "info",
+  "passed": true,
+  "detail": "hostile mobs on the platform: {'zombie': 13, 'skeleton': 10, 'creeper': 21, 'spider': 10, 'enderman': 1}; all non-item entities: 54",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "overworld",
+  "check": "natural hostile mobs spawn on a player-built platform in the void",
+  "passed": true,
+  "detail": "{'zombie': 13, 'skeleton': 10, 'creeper': 21, 'spider': 10, 'enderman': 1}",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "overworld",
+  "check": "start block removed by an operator",
+  "passed": true,
+  "detail": "Changed the block at 24, 63, 88",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "overworld",
+  "check": "restart: removed start block is not regenerated",
+  "passed": true,
+  "detail": "Test passed",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "overworld",
+  "check": "restart: start position unchanged",
+  "passed": true,
+  "detail": "",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "overworld",
+  "check": "no errors or exceptions in the server log",
+  "passed": true,
+  "detail": "[]",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "fortress",
+  "check": "/locate finds a Nether fortress in the void Nether",
+  "passed": true,
+  "detail": "(272, None, 192)",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "fortress",
+  "check": "info",
+  "passed": true,
+  "detail": "fortress located at (272, None, 192); 95 pieces with bounding boxes in the saved chunks",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "fortress",
+  "check": "fortress start with piece bounding boxes is stored in chunk data",
+  "passed": true,
+  "detail": "95",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "fortress",
+  "check": "no fortress blocks exist (no physical structure)",
+  "passed": true,
+  "detail": "{}",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "fortress",
+  "check": "info",
+  "passed": true,
+  "detail": "largest piece bounding box (236, 52, 156, 254, 61, 174)",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "fortress",
+  "check": "found a Crimson forest spot outside the fortress for the control",
+  "passed": true,
+  "detail": "(-67, 64, -59, -49, -41)",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "fortress",
+  "check": "info",
+  "passed": true,
+  "detail": "biome at the nether_bricks platform: nether_wastes",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "fortress",
+  "check": "info",
+  "passed": true,
+  "detail": "trial nether_bricks at (236, 53, 156, 254, 174): player at (294.5, 54.0, 156.5), entities in dimension 329",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "fortress",
+  "check": "info",
+  "passed": true,
+  "detail": "nether bricks inside the fortress piece: {'blaze': 18, 'wither_skeleton': 34, 'zombified_piglin': 12, 'magma_cube': 10, 'skeleton': 7, '(any entity)': 70}",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "fortress",
+  "check": "nether-brick platform inside a fortress piece: blazes or wither skeletons spawn",
+  "passed": true,
+  "detail": "{'blaze': 18, 'wither_skeleton': 34, 'zombified_piglin': 12, 'magma_cube': 10, 'skeleton': 7, '(any entity)': 70}",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "fortress",
+  "check": "info",
+  "passed": true,
+  "detail": "biome at the netherrack platform: nether_wastes",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "fortress",
+  "check": "info",
+  "passed": true,
+  "detail": "trial netherrack at (236, 53, 156, 254, 174): player at (294.5, 54.0, 156.5), entities in dimension 781",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "fortress",
+  "check": "info",
+  "passed": true,
+  "detail": "netherrack inside the same piece: {'blaze': 15, 'wither_skeleton': 29, 'zombified_piglin': 21, 'magma_cube': 9, 'skeleton': 11, '(any entity)': 69}",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "fortress",
+  "check": "netherrack in the same piece also gives fortress mobs (the piece spawn override does not need nether bricks)",
+  "passed": true,
+  "detail": "{'blaze': 15, 'wither_skeleton': 29, 'zombified_piglin': 21, 'magma_cube': 9, 'skeleton': 11, '(any entity)': 69}",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "fortress",
+  "check": "info",
+  "passed": true,
+  "detail": "biome at the nether_bricks platform: crimson_forest",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "fortress",
+  "check": "info",
+  "passed": true,
+  "detail": "trial nether_bricks at (-67, 64, -59, -49, -41): player at (-8.5, 65.0, -58.5), entities in dimension 64",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "fortress",
+  "check": "info",
+  "passed": true,
+  "detail": "nether bricks far from any fortress: {'zombified_piglin': 10, 'piglin': 29, 'hoglin': 34, '(any entity)': 64}",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "fortress",
+  "check": "control: nether bricks outside the fortress give no fortress mobs",
+  "passed": true,
+  "detail": "{'zombified_piglin': 10, 'piglin': 29, 'hoglin': 34, '(any entity)': 64}",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "fortress",
+  "check": "control: ordinary Crimson forest mobs do spawn on the same kind of platform",
+  "passed": true,
+  "detail": "{'zombified_piglin': 10, 'piglin': 29, 'hoglin': 34, '(any entity)': 64}",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "fortress",
+  "check": "no errors or exceptions in the server log",
+  "passed": true,
+  "detail": "[]",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "nether_biomes",
+  "check": "info",
+  "passed": true,
+  "detail": "biome at the netherrack platform: nether_wastes",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "nether_biomes",
+  "check": "info",
+  "passed": true,
+  "detail": "trial netherrack at (-5, 64, 25, 13, 43): player at (53.5, 65.0, 25.5), entities in dimension 69",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "nether_biomes",
+  "check": "info",
+  "passed": true,
+  "detail": "nether_wastes: spawned {'magma_cube': 1, 'piglin': 11, 'zombified_piglin': 62, 'enderman': 4}",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "nether_biomes",
+  "check": "nether_wastes: only mobs from the vanilla list spawn",
+  "passed": true,
+  "detail": "['enderman', 'magma_cube', 'piglin', 'zombified_piglin'] vs ['enderman', 'ghast', 'magma_cube', 'piglin', 'strider', 'zombified_piglin']",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "nether_biomes",
+  "check": "nether_wastes: natural mobs do spawn",
+  "passed": true,
+  "detail": "{'magma_cube': 1, 'piglin': 11, 'zombified_piglin': 62, 'enderman': 4}",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "nether_biomes",
+  "check": "info",
+  "passed": true,
+  "detail": "biome at the netherrack platform: crimson_forest",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "nether_biomes",
+  "check": "info",
+  "passed": true,
+  "detail": "trial netherrack at (-37, 64, -29, -19, -11): player at (21.5, 65.0, -28.5), entities in dimension 66",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "nether_biomes",
+  "check": "info",
+  "passed": true,
+  "detail": "crimson_forest: spawned {'hoglin': 31, 'piglin': 37, 'zombified_piglin': 5}",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "nether_biomes",
+  "check": "crimson_forest: only mobs from the vanilla list spawn",
+  "passed": true,
+  "detail": "['hoglin', 'piglin', 'zombified_piglin'] vs ['hoglin', 'piglin', 'strider', 'zombified_piglin']",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "nether_biomes",
+  "check": "crimson_forest: natural mobs do spawn",
+  "passed": true,
+  "detail": "{'hoglin': 31, 'piglin': 37, 'zombified_piglin': 5}",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "nether_biomes",
+  "check": "info",
+  "passed": true,
+  "detail": "biome at the netherrack platform: warped_forest",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "nether_biomes",
+  "check": "info",
+  "passed": true,
+  "detail": "trial netherrack at (467, 64, 261, 485, 279): player at (525.5, 65.0, 261.5), entities in dimension 3",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "nether_biomes",
+  "check": "info",
+  "passed": true,
+  "detail": "warped_forest: spawned {'enderman': 3}",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "nether_biomes",
+  "check": "warped_forest: only mobs from the vanilla list spawn",
+  "passed": true,
+  "detail": "['enderman'] vs ['enderman', 'strider']",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "nether_biomes",
+  "check": "info",
+  "passed": true,
+  "detail": "biome at the netherrack platform: soul_sand_valley",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "nether_biomes",
+  "check": "info",
+  "passed": true,
+  "detail": "trial netherrack at (231, 64, 293, 249, 311): player at (289.5, 65.0, 293.5), entities in dimension 4",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "nether_biomes",
+  "check": "info",
+  "passed": true,
+  "detail": "soul_sand_valley: spawned {'enderman': 2, 'skeleton': 10}",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "nether_biomes",
+  "check": "soul_sand_valley: only mobs from the vanilla list spawn",
+  "passed": true,
+  "detail": "['enderman', 'skeleton'] vs ['enderman', 'ghast', 'skeleton', 'strider']",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "nether_biomes",
+  "check": "soul_sand_valley: natural mobs do spawn",
+  "passed": true,
+  "detail": "{'enderman': 2, 'skeleton': 10}",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "nether_biomes",
+  "check": "info",
+  "passed": true,
+  "detail": "biome at the netherrack platform: basalt_deltas",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "nether_biomes",
+  "check": "info",
+  "passed": true,
+  "detail": "trial netherrack at (-69, 64, 257, -51, 275): player at (-10.5, 65.0, 257.5), entities in dimension 51",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "nether_biomes",
+  "check": "info",
+  "passed": true,
+  "detail": "basalt_deltas: spawned {'magma_cube': 52}",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "nether_biomes",
+  "check": "basalt_deltas: only mobs from the vanilla list spawn",
+  "passed": true,
+  "detail": "['magma_cube'] vs ['ghast', 'magma_cube', 'strider']",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "nether_biomes",
+  "check": "no errors or exceptions in the server log",
+  "passed": true,
+  "detail": "[]",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "end",
+  "check": "distribution delivered 12 End portal frames and 12 Eyes of Ender",
+  "passed": true,
+  "detail": "(12, 12)",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "end",
+  "check": "all 12 frames placed by the player",
+  "passed": true,
+  "detail": "12",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "end",
+  "check": "all 12 frames filled with Eyes of Ender",
+  "passed": true,
+  "detail": "12",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "end",
+  "check": "portal interior is active (9 end_portal blocks)",
+  "passed": true,
+  "detail": "",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "end",
+  "check": "player entered the End through the portal",
+  "passed": true,
+  "detail": "minecraft:the_end",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "end",
+  "check": "arrival: on the obsidian platform at the vanilla spawn point",
+  "passed": true,
+  "detail": "(100.5, 49.0, 0.5)",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "end",
+  "check": "arrival: not falling",
+  "passed": true,
+  "detail": "(100.5, 49.0, 0.5)",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "end",
+  "check": "info",
+  "passed": true,
+  "detail": "End blocks after arrival (chunks -6..12 x -6..6): {'minecraft:end_stone': 16, 'minecraft:bedrock': 41, 'minecraft:wall_torch': 4, 'minecraft:obsidian': 25}",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "end",
+  "check": "5x5 obsidian arrival platform, one block thick",
+  "passed": true,
+  "detail": "(25, [48])",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "end",
+  "check": "info",
+  "passed": true,
+  "detail": "platform y level [48]",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "end",
+  "check": "no other obsidian (no towers, no cages)",
+  "passed": true,
+  "detail": "[]",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "end",
+  "check": "no End island: the only end stone is the fountain's own base",
+  "passed": true,
+  "detail": "16",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "end",
+  "check": "no crystals or cage blocks",
+  "passed": true,
+  "detail": "",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "end",
+  "check": "info",
+  "passed": true,
+  "detail": "bedrock at [(-3, 64, -1), (-3, 64, 0), (-3, 64, 1), (-2, 63, -1), (-2, 63, 0), (-2, 63, 1), (-2, 64, -2), (-2, 64, 2), (-1, 63, -2), (-1, 63, -1), (-1, 63, 0), (-1, 63, 1), (-1, 63, 2), (-1, 64, -3), (-1, 64, 3), (0, 63, -2), (0, 63, -1), (0, 63, 0), (0, 63, 1), (0, 63, 2), (0, 64, -3), (0, 64, 0), (0, 64, 3), (0, 65, 0), (0, 66, 0), (0, 67, 0), (1, 63, -2), (1, 63, -1), (1, 63, 0), (1, 63, 1)]",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "end",
+  "check": "central exit portal fountain exists (bedrock)",
+  "passed": true,
+  "detail": "41",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "end",
+  "check": "fountain is centred on x=0, z=0",
+  "passed": true,
+  "detail": "[(-1, 63, -2), (-2, 63, -1), (-1, 63, -1), (-1, 64, -3), (-2, 64, -2)]",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "end",
+  "check": "exactly one Ender Dragon",
+  "passed": true,
+  "detail": "1",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "end",
+  "check": "dragon has full health at the start",
+  "passed": true,
+  "detail": "200.0",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "end",
+  "check": "info",
+  "passed": true,
+  "detail": "dragon phases seen: [0, 1, 3, 8]; the player's lowest health: 2.3999972343444824",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "end",
+  "check": "dragon moves through several phases",
+  "passed": true,
+  "detail": "[0, 1, 3, 8]",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "end",
+  "check": "dragon takes damage",
+  "passed": true,
+  "detail": "(200.0, 196.5, 'Applied 10.0 damage to Ender Dragon')",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "end",
+  "check": "the dragon dies (death animation finishes and it is removed)",
+  "passed": true,
+  "detail": "",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "end",
+  "check": "player received experience from the dragon",
+  "passed": true,
+  "detail": "Alice has the following entity data: 35",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "end",
+  "check": "info",
+  "passed": true,
+  "detail": "XP orbs still around: 0; server says: Alice has the following entity data: 35; bot level 35",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "end",
+  "check": "info",
+  "passed": true,
+  "detail": "End blocks after the kill: {'minecraft:end_stone': 16, 'minecraft:end_portal': 20, 'minecraft:wall_torch': 4, 'minecraft:end_gateway': 1, 'minecraft:obsidian': 50, 'minecraft:dragon_egg': 1}",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "end",
+  "check": "exit portal is active after the kill",
+  "passed": true,
+  "detail": "20",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "end",
+  "check": "dragon egg appeared",
+  "passed": true,
+  "detail": "1",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "end",
+  "check": "the win-game (credits) screen is triggered by the exit portal",
+  "passed": true,
+  "detail": "",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "end",
+  "check": "info",
+  "passed": true,
+  "detail": "the client had to be told to leave the credits screen a second time",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "end",
+  "check": "scenario completed without an unexpected error",
+  "passed": false,
+  "detail": "TimeoutError('timed out waiting for return to the Overworld')",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
+  "scenario": "nether",
+  "check": "scenario completed without an unexpected error",
+  "passed": false,
+  "detail": "RuntimeError('server exited:\\n\\t   |-- fabric-events-interaction-v0 4.0.4+a4eebcf004\\n\\t   |-- fabric-game-rule-api-v1 1.0.63+7d48d43904\\n\\t   |-- fabric-item-api-v1 11.4.0+189dd6fe04\\n\\t   |-- fabric-item-group-api-v1 4.2.2+fcb9601404\\n\\t   |-- fabric-lifecycle-events-v1 2.5.4+bf2a60eb04\\n\\t   |-- fabric-loot-api-v2 3.0.38+3f89f5a504\\n\\t   |-- fabric-loot-api-v3 1.0.26+203e6b2304\\n\\t   |-- fabric-message-api-v1 6.0.26+238a33c004\\n\\t   |-- fabric-networking-api-v1 4.4.0+db5e668204\\n\\t   |-- fabric-object-builder-api-v1 18.0.14+38b0d59804\\n\\t   |-- fabric-particles-v1 4.0.14+7feeb73304\\n\\t   |-- fabric-recipe-api-v1 8.1.1+640e77ae04\\n\\t   |-- fabric-registry-sync-v0 6.1.11+4a9c1ece04\\n\\t   |-- fabric-rendering-data-attachment-v1 0.3.58+73761d2e04\\n\\t   |-- fabric-rendering-fluids-v1 3.1.19+7feeb73304\\n\\t   |-- fabric-resource-conditions-api-v1 5.0.13+203e6b2304\\n\\t   |-- fabric-resource-loader-v0 3.1.1+360374ac04\\n\\t   |-- fabric-screen-handler-api-v1 1.3.118+7feeb73304\\n\\t   |-- fabric-tag-api-v1 1.0.7+7d48d43904\\n\\t   |-- fabric-transfer-api-v1 5.4.9+efa825c904\\n\\t   \\\\-- fabric-transitive-access-wideners-v1 6.3.2+56e78b9b04\\n\\t- fabricloader 0.20.1\\n\\t   \\\\-- mixinextras 0.5.5\\n\\t- java 21\\n\\t- minecraft 1.21.4\\n\\t- oneblock 1.0.0+mc1.21.2-1.21.4\\n\\t   \\\\-- dev_oneblock_core 1.0.0\\n[11:55:13] [main/INFO]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=file:/D:/one-block-world/test-servers/it-nether-1.21.4/libraries/net/fabricmc/sponge-mixin/0.17.5+mixin.0.8.7/sponge-mixin-0.17.5+mixin.0.8.7.jar Service=Knot/Fabric Env=SERVER\\n[11:55:14] [main/INFO]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).\\n[11:55:23] [main/INFO]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, name=PROD]\\n[11:55:24] [main/INFO]: No existing world data, creating new world\\n[11:55:25] [main/INFO]: Loaded 1370 recipes\\n[11:55:25] [main/INFO]: Loaded 1481 advancements\\n[11:55:26] [main/INFO]: Applied 0 biome modifications to 0 of 65 new biomes in 3.293 ms\\n[11:55:26] [Server thread/WARN]: config: created oneblock.json with the default settings\\n[11:55:26] [Server thread/INFO]: Starting minecraft server version 1.21.4\\n[11:55:26] [Server thread/INFO]: Loading properties\\n[11:55:26] [Server thread/INFO]: Default game type: SURVIVAL\\n[11:55:26] [Server thread/INFO]: Generating keypair\\n[11:55:26] [Server thread/INFO]: Starting Minecraft server on 127.0.0.1:25709\\n[11:55:26] [Server thread/INFO]: Using default channel type\\n[11:55:26] [Server thread/WARN]: **** FAILED TO BIND TO PORT!\\n[11:55:26] [Server thread/WARN]: The exception was: java.net.BindException: Address already in use: bind\\n[11:55:26] [Server thread/WARN]: Perhaps a server is already running on that port?\\n[11:55:26] [Server thread/ERROR]: Encountered an unexpected exception\\njava.lang.IllegalStateException: Failed to initialize server\\n\\tat knot/net.minecraft.server.MinecraftServer.method_29741(MinecraftServer.java:735) ~[server-intermediary.jar:?]\\n\\tat knot/net.minecraft.server.MinecraftServer.method_29739(MinecraftServer.java:292) ~[server-intermediary.jar:?]\\n\\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?]\\n[11:55:26] [Server thread/ERROR]: This crash report has been saved to: D:\\\\one-block-world\\\\test-servers\\\\it-nether-1.21.4\\\\crash-reports\\\\crash-2026-12-28_11.55.26-server.txt\\n[11:55:26] [Server thread/INFO]: Stopping server\\n[11:55:26] [Server thread/INFO]: Saving worlds\\n[11:55:26] [Server thread/ERROR]: Exception stopping the server\\njava.lang.NullPointerException: Cannot invoke \"net.minecraft.class_3218.method_8621()\" because \"$$5\" is null\\n\\tat knot/net.minecraft.server.MinecraftServer.method_3723(MinecraftServer.java:575) ~[server-intermediary.jar:?]\\n\\tat knot/net.minecraft.server.MinecraftServer.method_3782(MinecraftServer.java:634) ~[server-intermediary.jar:?]\\n\\tat knot/net.minecraft.class_3176.method_3782(class_3176.java:543) ~[server-intermediary.jar:?]\\n\\tat knot/net.minecraft.server.MinecraftServer.method_29741(MinecraftServer.java:754) ~[server-intermediary.jar:?]\\n\\tat knot/net.minecraft.server.MinecraftServer.method_29739(MinecraftServer.java:292) ~[server-intermediary.jar:?]\\n\\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?]')",
+  "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
+  "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
+ },
+ {
   "scenario": "distribution",
   "check": "status when stopped",
   "passed": true,
@@ -147,7 +987,7 @@
   "scenario": "distribution",
   "check": "items are independent per player",
   "passed": true,
-  "detail": "alice=['prismarine_brick_slab', 'stray_spawn_egg', 'warped_trapdoor'] bob=['bamboo_pressure_plate', 'big_dripleaf', 'pink_glazed_terracotta']",
+  "detail": "alice=['nether_brick_slab', 'netherite_scrap', 'tnt_minecart'] bob=['iron_bars', 'jungle_button', 'stone_brick_slab']",
   "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
   "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
  },
@@ -274,8 +1114,8 @@
  {
   "scenario": "distribution",
   "check": "rejoin: no catch-up for the time spent offline (12 s = 6 cycles)",
-  "passed": false,
-  "detail": "2 new items on rejoin",
+  "passed": true,
+  "detail": "2 new items on rejoin, 2 allowed for a 2.4 s join",
   "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
   "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
  },
@@ -355,7 +1195,7 @@
   "scenario": "distribution",
   "check": "reload with black/whitelist changes the pool",
   "passed": true,
-  "detail": "Distribution: running\nItem pool: 1 items\nInterval: 5 s\nNext distribution: in 1.50 s",
+  "detail": "Distribution: running\nItem pool: 1 items\nInterval: 5 s\nNext distribution: in 1.60 s",
   "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
   "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
  },
@@ -363,7 +1203,7 @@
   "scenario": "distribution",
   "check": "state saved: active, boost and overrides",
   "passed": true,
-  "detail": "{'version': 1, 'active': True, 'ticksRemaining': 2, 'portalBoostRemaining': 7, 'overrides': [{'player': 'faa5dca3-c3d4-354b-ae1b-dde9e5a14b3b', 'item': 'minecraft:diamond_block'}], 'startBlockPlaced': True, 'startPos': [24, 63, 88], 'endFountainPlaced': False, 'knownPlayers': ['10920508-d5d8-3eed-93d2-92f193afe7d7', 'faa5dca3-c3d4-354b-ae1b-dde9e5a14b3b', '0af3f783-cbb9-32f0-953c-0d7e29e82d58']}",
+  "detail": "{'version': 1, 'active': True, 'ticksRemaining': 5, 'portalBoostRemaining': 7, 'overrides': [{'player': 'faa5dca3-c3d4-354b-ae1b-dde9e5a14b3b', 'item': 'minecraft:diamond_block'}], 'startBlockPlaced': True, 'startPos': [24, 63, 88], 'endFountainPlaced': False, 'knownPlayers': ['10920508-d5d8-3eed-93d2-92f193afe7d7', 'faa5dca3-c3d4-354b-ae1b-dde9e5a14b3b', '0af3f783-cbb9-32f0-953c-0d7e29e82d58']}",
   "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
   "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
  },
@@ -371,7 +1211,7 @@
   "scenario": "distribution",
   "check": "restart: distribution still running",
   "passed": true,
-  "detail": "Distribution: running\nItem pool: 1369 items\nInterval: 2 s\nNext distribution: in 0.10 s\nPending overrides: 1\nPortal boost: 7 more cycle(s)",
+  "detail": "Distribution: running\nItem pool: 1369 items\nInterval: 2 s\nNext distribution: in 0.25 s\nPending overrides: 1\nPortal boost: 7 more cycle(s)",
   "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
   "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
  },
@@ -379,7 +1219,7 @@
   "scenario": "distribution",
   "check": "restart: portal boost survived",
   "passed": true,
-  "detail": "Distribution: running\nItem pool: 1369 items\nInterval: 2 s\nNext distribution: in 0.10 s\nPending overrides: 1\nPortal boost: 7 more cycle(s)",
+  "detail": "Distribution: running\nItem pool: 1369 items\nInterval: 2 s\nNext distribution: in 0.25 s\nPending overrides: 1\nPortal boost: 7 more cycle(s)",
   "jar": "oneblock-1.0.0+mc1.21.2-1.21.4.jar",
   "sha256": "7e01a73018c5b208054ec1365b2ce3306ecead506b9529eaef98259a85b1969e"
  },
