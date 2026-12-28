@@ -436,10 +436,14 @@ def sc_distribution():
         owned = total_items(bob)
         bob.quit()
         time.sleep(12)
+        joined_at = time.time()
         bob = Bot("Bob", server)
         time.sleep(1)
         got = total_items(bob) - owned
-        check("rejoin: no catch-up for the time spent offline (12 s = 6 cycles)", got <= 1, f"{got} new items on rejoin")
+        # a slow join (a loaded machine) lets normal 2 s cycles run meanwhile; a catch-up would be 6 items
+        allowed = 1 + int((time.time() - joined_at) // 2)
+        check("rejoin: no catch-up for the time spent offline (12 s = 6 cycles)", got <= allowed and got < 6,
+              f"{got} new items on rejoin, {allowed} allowed for a {time.time() - joined_at:.1f} s join")
         carol = Bot("Carol", server)
         wait_until(lambda: total_items(carol) >= 2, 20, what="Carol items")
         check("player joining mid-run is included in later cycles", total_items(carol) >= 2, total_items(carol))

@@ -536,22 +536,6 @@
   "sha256": "855d4877a019be3182d61234914f1ef39b773f6cf71bbc0ce3ac3ca09a947759"
  },
  {
-  "scenario": "nether_biomes",
-  "check": "scenario completed without an unexpected error",
-  "passed": false,
-  "detail": "RuntimeError('server exited:\\n[10:52:04] [Server thread/INFO]: Starting Minecraft server on 127.0.0.1:25789\\n[10:52:05] [Server thread/WARN]: **** FAILED TO BIND TO PORT!\\n[10:52:05] [Server thread/WARN]: The exception was: java.net.BindException: Address already in use: bind\\n[10:52:05] [Server thread/WARN]: Perhaps a server is already running on that port?\\n[10:52:05] [Server thread/ERROR]: Encountered an unexpected exception\\njava.lang.IllegalStateException: Failed to initialize server\\n\\tat knot//net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:774)\\n\\tat knot//net.minecraft.server.MinecraftServer.lambda$spin$0(MinecraftServer.java:310)\\n\\tat java.base/java.lang.Thread.run(Thread.java:1474)\\n[10:52:06] [Server thread/WARN]: Failed to get system info for Process Loads\\njava.lang.NullPointerException: Cannot invoke \"oshi.software.os.OSProcess.getUserTime()\" because \"process\" is null\\n\\tat knot//net.minecraft.SystemReport.lambda$putProcessDetails$0(SystemReport.java:190)\\n\\tat knot//net.minecraft.SystemReport.setDetail(SystemReport.java:96)\\n\\tat knot//net.minecraft.SystemReport.putProcessDetails(SystemReport.java:189)\\n\\tat knot//net.minecraft.SystemReport.lambda$putSoftware$0(SystemReport.java:116)\\n\\tat knot//net.minecraft.SystemReport.ignoreErrors(SystemReport.java:121)\\n\\tat knot//net.minecraft.SystemReport.putSoftware(SystemReport.java:116)\\n\\tat knot//net.minecraft.SystemReport.lambda$new$7(SystemReport.java:68)\\n\\tat knot//net.minecraft.SystemReport.ignoreErrors(SystemReport.java:121)\\n\\tat knot//net.minecraft.SystemReport.<init>(SystemReport.java:68)\\n\\tat knot//net.minecraft.CrashReport.<init>(CrashReport.java:35)\\n\\tat knot//net.minecraft.server.MinecraftServer.constructOrExtractCrashReport(MinecraftServer.java:842)\\n\\tat knot//net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:778)\\n\\tat knot//net.minecraft.server.MinecraftServer.lambda$spin$0(MinecraftServer.java:310)\\n\\tat java.base/java.lang.Thread.run(Thread.java:1474)\\n[10:52:06] [Server thread/WARN]: Failed to get system info for Process Virtual Size (MiB)\\njava.lang.NullPointerException: Cannot invoke \"oshi.software.os.OSProcess.getVirtualSize()\" because \"process\" is null\\n\\tat knot//net.minecraft.SystemReport.lambda$putProcessDetails$1(SystemReport.java:202)\\n\\tat knot//net.minecraft.SystemReport.setDetail(SystemReport.java:96)\\n\\tat knot//net.minecraft.SystemReport.putProcessDetails(SystemReport.java:202)\\n\\tat knot//net.minecraft.SystemReport.lambda$putSoftware$0(SystemReport.java:116)\\n\\tat knot//net.minecraft.SystemReport.ignoreErrors(SystemReport.java:121)\\n\\tat knot//net.minecraft.SystemReport.putSoftware(SystemReport.java:116)\\n\\tat knot//net.minecraft.SystemReport.lambda$new$7(SystemReport.java:68)\\n\\tat knot//net.minecraft.SystemReport.ignoreErrors(SystemReport.java:121)\\n\\tat knot//net.minecraft.SystemReport.<init>(SystemReport.java:68)\\n\\tat knot//net.minecraft.CrashReport.<init>(CrashReport.java:35)\\n\\tat knot//net.minecraft.server.MinecraftServer.constructOrExtractCrashReport(MinecraftServer.java:842)\\n\\tat knot//net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:778)\\n\\tat knot//net.minecraft.server.MinecraftServer.lambda$spin$0(MinecraftServer.java:310)\\n\\tat java.base/java.lang.Thread.run(Thread.java:1474)\\n[10:52:06] [Server thread/WARN]: Failed to get system info for Process Resident Size (MiB)\\njava.lang.NullPointerException: Cannot invoke \"oshi.software.os.OSProcess.getResidentSetSize()\" because \"process\" is null\\n\\tat knot//net.minecraft.SystemReport.lambda$putProcessDetails$2(SystemReport.java:203)\\n\\tat knot//net.minecraft.SystemReport.setDetail(SystemReport.java:96)\\n\\tat knot//net.minecraft.SystemReport.putProcessDetails(SystemReport.java:203)\\n\\tat knot//net.minecraft.SystemReport.lambda$putSoftware$0(SystemReport.java:116)\\n\\tat knot//net.minecraft.SystemReport.ignoreErrors(SystemReport.java:121)\\n\\tat knot//net.minecraft.SystemReport.putSoftware(SystemReport.java:116)\\n\\tat knot//net.minecraft.SystemReport.lambda$new$7(SystemReport.java:68)\\n\\tat knot//net.minecraft.SystemReport.ignoreErrors(SystemReport.java:121)\\n\\tat knot//net.minecraft.SystemReport.<init>(SystemReport.java:68)\\n\\tat knot//net.minecraft.CrashReport.<init>(CrashReport.java:35)\\n\\tat knot//net.minecraft.server.MinecraftServer.constructOrExtractCrashReport(MinecraftServer.java:842)\\n\\tat knot//net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:778)\\n\\tat knot//net.minecraft.server.MinecraftServer.lambda$spin$0(MinecraftServer.java:310)\\n\\tat java.base/java.lang.Thread.run(Thread.java:1474)\\n[10:52:06] [Server thread/ERROR]: This crash report has been saved to: D:\\\\one-block-world\\\\test-servers\\\\it-biomes-26.3\\\\crash-reports\\\\crash-2026-12-28_10.52.06-server.txt\\n[10:52:06] [Server thread/INFO]: Stopping server\\n[10:52:06] [Server thread/INFO]: Saving worlds')",
-  "jar": "oneblock-1.0.0+mc26.3.jar",
-  "sha256": "855d4877a019be3182d61234914f1ef39b773f6cf71bbc0ce3ac3ca09a947759"
- },
- {
-  "scenario": "end",
-  "check": "scenario completed without an unexpected error",
-  "passed": false,
-  "detail": "RuntimeError('server exited:\\n[10:52:52] [Server thread/INFO]: Starting Minecraft server on 127.0.0.1:25789\\n[10:52:53] [Server thread/WARN]: **** FAILED TO BIND TO PORT!\\n[10:52:53] [Server thread/WARN]: The exception was: java.net.BindException: Address already in use: bind\\n[10:52:53] [Server thread/WARN]: Perhaps a server is already running on that port?\\n[10:52:53] [Server thread/ERROR]: Encountered an unexpected exception\\njava.lang.IllegalStateException: Failed to initialize server\\n\\tat knot//net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:774)\\n\\tat knot//net.minecraft.server.MinecraftServer.lambda$spin$0(MinecraftServer.java:310)\\n\\tat java.base/java.lang.Thread.run(Thread.java:1474)\\n[10:52:53] [Server thread/WARN]: Failed to get system info for Process Loads\\njava.lang.NullPointerException: Cannot invoke \"oshi.software.os.OSProcess.getUserTime()\" because \"process\" is null\\n\\tat knot//net.minecraft.SystemReport.lambda$putProcessDetails$0(SystemReport.java:190)\\n\\tat knot//net.minecraft.SystemReport.setDetail(SystemReport.java:96)\\n\\tat knot//net.minecraft.SystemReport.putProcessDetails(SystemReport.java:189)\\n\\tat knot//net.minecraft.SystemReport.lambda$putSoftware$0(SystemReport.java:116)\\n\\tat knot//net.minecraft.SystemReport.ignoreErrors(SystemReport.java:121)\\n\\tat knot//net.minecraft.SystemReport.putSoftware(SystemReport.java:116)\\n\\tat knot//net.minecraft.SystemReport.lambda$new$7(SystemReport.java:68)\\n\\tat knot//net.minecraft.SystemReport.ignoreErrors(SystemReport.java:121)\\n\\tat knot//net.minecraft.SystemReport.<init>(SystemReport.java:68)\\n\\tat knot//net.minecraft.CrashReport.<init>(CrashReport.java:35)\\n\\tat knot//net.minecraft.server.MinecraftServer.constructOrExtractCrashReport(MinecraftServer.java:842)\\n\\tat knot//net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:778)\\n\\tat knot//net.minecraft.server.MinecraftServer.lambda$spin$0(MinecraftServer.java:310)\\n\\tat java.base/java.lang.Thread.run(Thread.java:1474)\\n[10:52:53] [Server thread/WARN]: Failed to get system info for Process Virtual Size (MiB)\\njava.lang.NullPointerException: Cannot invoke \"oshi.software.os.OSProcess.getVirtualSize()\" because \"process\" is null\\n\\tat knot//net.minecraft.SystemReport.lambda$putProcessDetails$1(SystemReport.java:202)\\n\\tat knot//net.minecraft.SystemReport.setDetail(SystemReport.java:96)\\n\\tat knot//net.minecraft.SystemReport.putProcessDetails(SystemReport.java:202)\\n\\tat knot//net.minecraft.SystemReport.lambda$putSoftware$0(SystemReport.java:116)\\n\\tat knot//net.minecraft.SystemReport.ignoreErrors(SystemReport.java:121)\\n\\tat knot//net.minecraft.SystemReport.putSoftware(SystemReport.java:116)\\n\\tat knot//net.minecraft.SystemReport.lambda$new$7(SystemReport.java:68)\\n\\tat knot//net.minecraft.SystemReport.ignoreErrors(SystemReport.java:121)\\n\\tat knot//net.minecraft.SystemReport.<init>(SystemReport.java:68)\\n\\tat knot//net.minecraft.CrashReport.<init>(CrashReport.java:35)\\n\\tat knot//net.minecraft.server.MinecraftServer.constructOrExtractCrashReport(MinecraftServer.java:842)\\n\\tat knot//net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:778)\\n\\tat knot//net.minecraft.server.MinecraftServer.lambda$spin$0(MinecraftServer.java:310)\\n\\tat java.base/java.lang.Thread.run(Thread.java:1474)\\n[10:52:53] [Server thread/WARN]: Failed to get system info for Process Resident Size (MiB)\\njava.lang.NullPointerException: Cannot invoke \"oshi.software.os.OSProcess.getResidentSetSize()\" because \"process\" is null\\n\\tat knot//net.minecraft.SystemReport.lambda$putProcessDetails$2(SystemReport.java:203)\\n\\tat knot//net.minecraft.SystemReport.setDetail(SystemReport.java:96)\\n\\tat knot//net.minecraft.SystemReport.putProcessDetails(SystemReport.java:203)\\n\\tat knot//net.minecraft.SystemReport.lambda$putSoftware$0(SystemReport.java:116)\\n\\tat knot//net.minecraft.SystemReport.ignoreErrors(SystemReport.java:121)\\n\\tat knot//net.minecraft.SystemReport.putSoftware(SystemReport.java:116)\\n\\tat knot//net.minecraft.SystemReport.lambda$new$7(SystemReport.java:68)\\n\\tat knot//net.minecraft.SystemReport.ignoreErrors(SystemReport.java:121)\\n\\tat knot//net.minecraft.SystemReport.<init>(SystemReport.java:68)\\n\\tat knot//net.minecraft.CrashReport.<init>(CrashReport.java:35)\\n\\tat knot//net.minecraft.server.MinecraftServer.constructOrExtractCrashReport(MinecraftServer.java:842)\\n\\tat knot//net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:778)\\n\\tat knot//net.minecraft.server.MinecraftServer.lambda$spin$0(MinecraftServer.java:310)\\n\\tat java.base/java.lang.Thread.run(Thread.java:1474)\\n[10:52:53] [Server thread/ERROR]: This crash report has been saved to: D:\\\\one-block-world\\\\test-servers\\\\it-end-26.3\\\\crash-reports\\\\crash-2026-12-28_10.52.53-server.txt\\n[10:52:53] [Server thread/INFO]: Stopping server\\n[10:52:53] [Server thread/INFO]: Saving worlds')",
-  "jar": "oneblock-1.0.0+mc26.3.jar",
-  "sha256": "855d4877a019be3182d61234914f1ef39b773f6cf71bbc0ce3ac3ca09a947759"
- },
- {
   "scenario": "distribution",
   "check": "status when stopped",
   "passed": true,
@@ -937,6 +921,446 @@
  },
  {
   "scenario": "distribution",
+  "check": "no errors or exceptions in the server log",
+  "passed": true,
+  "detail": "[]",
+  "jar": "oneblock-1.0.0+mc26.3.jar",
+  "sha256": "855d4877a019be3182d61234914f1ef39b773f6cf71bbc0ce3ac3ca09a947759"
+ },
+ {
+  "scenario": "nether_biomes",
+  "check": "info",
+  "passed": true,
+  "detail": "biome at the netherrack platform: nether_wastes",
+  "jar": "oneblock-1.0.0+mc26.3.jar",
+  "sha256": "855d4877a019be3182d61234914f1ef39b773f6cf71bbc0ce3ac3ca09a947759"
+ },
+ {
+  "scenario": "nether_biomes",
+  "check": "info",
+  "passed": true,
+  "detail": "trial netherrack at (-5, 64, 25, 13, 43): player at (53.5, 65.0, 25.5), entities in dimension 69",
+  "jar": "oneblock-1.0.0+mc26.3.jar",
+  "sha256": "855d4877a019be3182d61234914f1ef39b773f6cf71bbc0ce3ac3ca09a947759"
+ },
+ {
+  "scenario": "nether_biomes",
+  "check": "info",
+  "passed": true,
+  "detail": "nether_wastes: spawned {'piglin': 16, 'zombified_piglin': 61, 'enderman': 1, 'magma_cube': 4}",
+  "jar": "oneblock-1.0.0+mc26.3.jar",
+  "sha256": "855d4877a019be3182d61234914f1ef39b773f6cf71bbc0ce3ac3ca09a947759"
+ },
+ {
+  "scenario": "nether_biomes",
+  "check": "nether_wastes: only mobs from the vanilla list spawn",
+  "passed": true,
+  "detail": "['enderman', 'magma_cube', 'piglin', 'zombified_piglin'] vs ['enderman', 'ghast', 'magma_cube', 'piglin', 'strider', 'zombified_piglin']",
+  "jar": "oneblock-1.0.0+mc26.3.jar",
+  "sha256": "855d4877a019be3182d61234914f1ef39b773f6cf71bbc0ce3ac3ca09a947759"
+ },
+ {
+  "scenario": "nether_biomes",
+  "check": "nether_wastes: natural mobs do spawn",
+  "passed": true,
+  "detail": "{'piglin': 16, 'zombified_piglin': 61, 'enderman': 1, 'magma_cube': 4}",
+  "jar": "oneblock-1.0.0+mc26.3.jar",
+  "sha256": "855d4877a019be3182d61234914f1ef39b773f6cf71bbc0ce3ac3ca09a947759"
+ },
+ {
+  "scenario": "nether_biomes",
+  "check": "info",
+  "passed": true,
+  "detail": "biome at the netherrack platform: crimson_forest",
+  "jar": "oneblock-1.0.0+mc26.3.jar",
+  "sha256": "855d4877a019be3182d61234914f1ef39b773f6cf71bbc0ce3ac3ca09a947759"
+ },
+ {
+  "scenario": "nether_biomes",
+  "check": "info",
+  "passed": true,
+  "detail": "trial netherrack at (-37, 64, -29, -19, -11): player at (21.5, 65.0, -28.5), entities in dimension 54",
+  "jar": "oneblock-1.0.0+mc26.3.jar",
+  "sha256": "855d4877a019be3182d61234914f1ef39b773f6cf71bbc0ce3ac3ca09a947759"
+ },
+ {
+  "scenario": "nether_biomes",
+  "check": "info",
+  "passed": true,
+  "detail": "crimson_forest: spawned {'hoglin': 33, 'piglin': 24, 'zombified_piglin': 4}",
+  "jar": "oneblock-1.0.0+mc26.3.jar",
+  "sha256": "855d4877a019be3182d61234914f1ef39b773f6cf71bbc0ce3ac3ca09a947759"
+ },
+ {
+  "scenario": "nether_biomes",
+  "check": "crimson_forest: only mobs from the vanilla list spawn",
+  "passed": true,
+  "detail": "['hoglin', 'piglin', 'zombified_piglin'] vs ['hoglin', 'piglin', 'strider', 'zombified_piglin']",
+  "jar": "oneblock-1.0.0+mc26.3.jar",
+  "sha256": "855d4877a019be3182d61234914f1ef39b773f6cf71bbc0ce3ac3ca09a947759"
+ },
+ {
+  "scenario": "nether_biomes",
+  "check": "crimson_forest: natural mobs do spawn",
+  "passed": true,
+  "detail": "{'hoglin': 33, 'piglin': 24, 'zombified_piglin': 4}",
+  "jar": "oneblock-1.0.0+mc26.3.jar",
+  "sha256": "855d4877a019be3182d61234914f1ef39b773f6cf71bbc0ce3ac3ca09a947759"
+ },
+ {
+  "scenario": "nether_biomes",
+  "check": "info",
+  "passed": true,
+  "detail": "biome at the netherrack platform: warped_forest",
+  "jar": "oneblock-1.0.0+mc26.3.jar",
+  "sha256": "855d4877a019be3182d61234914f1ef39b773f6cf71bbc0ce3ac3ca09a947759"
+ },
+ {
+  "scenario": "nether_biomes",
+  "check": "info",
+  "passed": true,
+  "detail": "trial netherrack at (467, 64, 261, 485, 279): player at (525.5, 65.0, 261.5), entities in dimension 2",
+  "jar": "oneblock-1.0.0+mc26.3.jar",
+  "sha256": "855d4877a019be3182d61234914f1ef39b773f6cf71bbc0ce3ac3ca09a947759"
+ },
+ {
+  "scenario": "nether_biomes",
+  "check": "info",
+  "passed": true,
+  "detail": "warped_forest: spawned {'enderman': 3}",
+  "jar": "oneblock-1.0.0+mc26.3.jar",
+  "sha256": "855d4877a019be3182d61234914f1ef39b773f6cf71bbc0ce3ac3ca09a947759"
+ },
+ {
+  "scenario": "nether_biomes",
+  "check": "warped_forest: only mobs from the vanilla list spawn",
+  "passed": true,
+  "detail": "['enderman'] vs ['enderman', 'strider']",
+  "jar": "oneblock-1.0.0+mc26.3.jar",
+  "sha256": "855d4877a019be3182d61234914f1ef39b773f6cf71bbc0ce3ac3ca09a947759"
+ },
+ {
+  "scenario": "nether_biomes",
+  "check": "info",
+  "passed": true,
+  "detail": "biome at the netherrack platform: soul_sand_valley",
+  "jar": "oneblock-1.0.0+mc26.3.jar",
+  "sha256": "855d4877a019be3182d61234914f1ef39b773f6cf71bbc0ce3ac3ca09a947759"
+ },
+ {
+  "scenario": "nether_biomes",
+  "check": "info",
+  "passed": true,
+  "detail": "trial netherrack at (231, 64, 293, 249, 311): player at (289.5, 65.0, 293.5), entities in dimension 4",
+  "jar": "oneblock-1.0.0+mc26.3.jar",
+  "sha256": "855d4877a019be3182d61234914f1ef39b773f6cf71bbc0ce3ac3ca09a947759"
+ },
+ {
+  "scenario": "nether_biomes",
+  "check": "info",
+  "passed": true,
+  "detail": "soul_sand_valley: spawned {'skeleton': 3, 'ghast': 1}",
+  "jar": "oneblock-1.0.0+mc26.3.jar",
+  "sha256": "855d4877a019be3182d61234914f1ef39b773f6cf71bbc0ce3ac3ca09a947759"
+ },
+ {
+  "scenario": "nether_biomes",
+  "check": "soul_sand_valley: only mobs from the vanilla list spawn",
+  "passed": true,
+  "detail": "['ghast', 'skeleton'] vs ['enderman', 'ghast', 'skeleton', 'strider']",
+  "jar": "oneblock-1.0.0+mc26.3.jar",
+  "sha256": "855d4877a019be3182d61234914f1ef39b773f6cf71bbc0ce3ac3ca09a947759"
+ },
+ {
+  "scenario": "nether_biomes",
+  "check": "soul_sand_valley: natural mobs do spawn",
+  "passed": true,
+  "detail": "{'skeleton': 3, 'ghast': 1}",
+  "jar": "oneblock-1.0.0+mc26.3.jar",
+  "sha256": "855d4877a019be3182d61234914f1ef39b773f6cf71bbc0ce3ac3ca09a947759"
+ },
+ {
+  "scenario": "nether_biomes",
+  "check": "info",
+  "passed": true,
+  "detail": "biome at the netherrack platform: basalt_deltas",
+  "jar": "oneblock-1.0.0+mc26.3.jar",
+  "sha256": "855d4877a019be3182d61234914f1ef39b773f6cf71bbc0ce3ac3ca09a947759"
+ },
+ {
+  "scenario": "nether_biomes",
+  "check": "info",
+  "passed": true,
+  "detail": "trial netherrack at (-69, 64, 257, -51, 275): player at (-10.5, 65.0, 257.5), entities in dimension 60",
+  "jar": "oneblock-1.0.0+mc26.3.jar",
+  "sha256": "855d4877a019be3182d61234914f1ef39b773f6cf71bbc0ce3ac3ca09a947759"
+ },
+ {
+  "scenario": "nether_biomes",
+  "check": "info",
+  "passed": true,
+  "detail": "basalt_deltas: spawned {'magma_cube': 58}",
+  "jar": "oneblock-1.0.0+mc26.3.jar",
+  "sha256": "855d4877a019be3182d61234914f1ef39b773f6cf71bbc0ce3ac3ca09a947759"
+ },
+ {
+  "scenario": "nether_biomes",
+  "check": "basalt_deltas: only mobs from the vanilla list spawn",
+  "passed": true,
+  "detail": "['magma_cube'] vs ['ghast', 'magma_cube', 'strider']",
+  "jar": "oneblock-1.0.0+mc26.3.jar",
+  "sha256": "855d4877a019be3182d61234914f1ef39b773f6cf71bbc0ce3ac3ca09a947759"
+ },
+ {
+  "scenario": "nether_biomes",
+  "check": "no errors or exceptions in the server log",
+  "passed": true,
+  "detail": "[]",
+  "jar": "oneblock-1.0.0+mc26.3.jar",
+  "sha256": "855d4877a019be3182d61234914f1ef39b773f6cf71bbc0ce3ac3ca09a947759"
+ },
+ {
+  "scenario": "end",
+  "check": "distribution delivered 12 End portal frames and 12 Eyes of Ender",
+  "passed": true,
+  "detail": "(12, 12)",
+  "jar": "oneblock-1.0.0+mc26.3.jar",
+  "sha256": "855d4877a019be3182d61234914f1ef39b773f6cf71bbc0ce3ac3ca09a947759"
+ },
+ {
+  "scenario": "end",
+  "check": "all 12 frames placed by the player",
+  "passed": true,
+  "detail": "12",
+  "jar": "oneblock-1.0.0+mc26.3.jar",
+  "sha256": "855d4877a019be3182d61234914f1ef39b773f6cf71bbc0ce3ac3ca09a947759"
+ },
+ {
+  "scenario": "end",
+  "check": "all 12 frames filled with Eyes of Ender",
+  "passed": true,
+  "detail": "12",
+  "jar": "oneblock-1.0.0+mc26.3.jar",
+  "sha256": "855d4877a019be3182d61234914f1ef39b773f6cf71bbc0ce3ac3ca09a947759"
+ },
+ {
+  "scenario": "end",
+  "check": "portal interior is active (9 end_portal blocks)",
+  "passed": true,
+  "detail": "",
+  "jar": "oneblock-1.0.0+mc26.3.jar",
+  "sha256": "855d4877a019be3182d61234914f1ef39b773f6cf71bbc0ce3ac3ca09a947759"
+ },
+ {
+  "scenario": "end",
+  "check": "player entered the End through the portal",
+  "passed": true,
+  "detail": "minecraft:the_end",
+  "jar": "oneblock-1.0.0+mc26.3.jar",
+  "sha256": "855d4877a019be3182d61234914f1ef39b773f6cf71bbc0ce3ac3ca09a947759"
+ },
+ {
+  "scenario": "end",
+  "check": "arrival: on the obsidian platform at the vanilla spawn point",
+  "passed": true,
+  "detail": "(100.5, 49.0, 0.5)",
+  "jar": "oneblock-1.0.0+mc26.3.jar",
+  "sha256": "855d4877a019be3182d61234914f1ef39b773f6cf71bbc0ce3ac3ca09a947759"
+ },
+ {
+  "scenario": "end",
+  "check": "arrival: not falling",
+  "passed": true,
+  "detail": "(100.5, 49.0, 0.5)",
+  "jar": "oneblock-1.0.0+mc26.3.jar",
+  "sha256": "855d4877a019be3182d61234914f1ef39b773f6cf71bbc0ce3ac3ca09a947759"
+ },
+ {
+  "scenario": "end",
+  "check": "info",
+  "passed": true,
+  "detail": "End blocks after arrival (chunks -6..12 x -6..6): {'minecraft:end_stone': 16, 'minecraft:bedrock': 41, 'minecraft:wall_torch': 4, 'minecraft:obsidian': 25}",
+  "jar": "oneblock-1.0.0+mc26.3.jar",
+  "sha256": "855d4877a019be3182d61234914f1ef39b773f6cf71bbc0ce3ac3ca09a947759"
+ },
+ {
+  "scenario": "end",
+  "check": "5x5 obsidian arrival platform, one block thick",
+  "passed": true,
+  "detail": "(25, [48])",
+  "jar": "oneblock-1.0.0+mc26.3.jar",
+  "sha256": "855d4877a019be3182d61234914f1ef39b773f6cf71bbc0ce3ac3ca09a947759"
+ },
+ {
+  "scenario": "end",
+  "check": "info",
+  "passed": true,
+  "detail": "platform y level [48]",
+  "jar": "oneblock-1.0.0+mc26.3.jar",
+  "sha256": "855d4877a019be3182d61234914f1ef39b773f6cf71bbc0ce3ac3ca09a947759"
+ },
+ {
+  "scenario": "end",
+  "check": "no other obsidian (no towers, no cages)",
+  "passed": true,
+  "detail": "[]",
+  "jar": "oneblock-1.0.0+mc26.3.jar",
+  "sha256": "855d4877a019be3182d61234914f1ef39b773f6cf71bbc0ce3ac3ca09a947759"
+ },
+ {
+  "scenario": "end",
+  "check": "no End island: the only end stone is the fountain's own base",
+  "passed": true,
+  "detail": "16",
+  "jar": "oneblock-1.0.0+mc26.3.jar",
+  "sha256": "855d4877a019be3182d61234914f1ef39b773f6cf71bbc0ce3ac3ca09a947759"
+ },
+ {
+  "scenario": "end",
+  "check": "no crystals or cage blocks",
+  "passed": true,
+  "detail": "",
+  "jar": "oneblock-1.0.0+mc26.3.jar",
+  "sha256": "855d4877a019be3182d61234914f1ef39b773f6cf71bbc0ce3ac3ca09a947759"
+ },
+ {
+  "scenario": "end",
+  "check": "info",
+  "passed": true,
+  "detail": "bedrock at [(-3, 64, -1), (-3, 64, 0), (-3, 64, 1), (-2, 63, -1), (-2, 63, 0), (-2, 63, 1), (-2, 64, -2), (-2, 64, 2), (-1, 63, -2), (-1, 63, -1), (-1, 63, 0), (-1, 63, 1), (-1, 63, 2), (-1, 64, -3), (-1, 64, 3), (0, 63, -2), (0, 63, -1), (0, 63, 0), (0, 63, 1), (0, 63, 2), (0, 64, -3), (0, 64, 0), (0, 64, 3), (0, 65, 0), (0, 66, 0), (0, 67, 0), (1, 63, -2), (1, 63, -1), (1, 63, 0), (1, 63, 1)]",
+  "jar": "oneblock-1.0.0+mc26.3.jar",
+  "sha256": "855d4877a019be3182d61234914f1ef39b773f6cf71bbc0ce3ac3ca09a947759"
+ },
+ {
+  "scenario": "end",
+  "check": "central exit portal fountain exists (bedrock)",
+  "passed": true,
+  "detail": "41",
+  "jar": "oneblock-1.0.0+mc26.3.jar",
+  "sha256": "855d4877a019be3182d61234914f1ef39b773f6cf71bbc0ce3ac3ca09a947759"
+ },
+ {
+  "scenario": "end",
+  "check": "fountain is centred on x=0, z=0",
+  "passed": true,
+  "detail": "[(-1, 63, -2), (-2, 63, -1), (-1, 63, -1), (-1, 64, -3), (-2, 64, -2)]",
+  "jar": "oneblock-1.0.0+mc26.3.jar",
+  "sha256": "855d4877a019be3182d61234914f1ef39b773f6cf71bbc0ce3ac3ca09a947759"
+ },
+ {
+  "scenario": "end",
+  "check": "exactly one Ender Dragon",
+  "passed": true,
+  "detail": "1",
+  "jar": "oneblock-1.0.0+mc26.3.jar",
+  "sha256": "855d4877a019be3182d61234914f1ef39b773f6cf71bbc0ce3ac3ca09a947759"
+ },
+ {
+  "scenario": "end",
+  "check": "dragon has full health at the start",
+  "passed": true,
+  "detail": "200.0",
+  "jar": "oneblock-1.0.0+mc26.3.jar",
+  "sha256": "855d4877a019be3182d61234914f1ef39b773f6cf71bbc0ce3ac3ca09a947759"
+ },
+ {
+  "scenario": "end",
+  "check": "info",
+  "passed": true,
+  "detail": "dragon phases seen: [0, 1, 3, 8]; the player's lowest health: 0.0",
+  "jar": "oneblock-1.0.0+mc26.3.jar",
+  "sha256": "855d4877a019be3182d61234914f1ef39b773f6cf71bbc0ce3ac3ca09a947759"
+ },
+ {
+  "scenario": "end",
+  "check": "dragon moves through several phases",
+  "passed": true,
+  "detail": "[0, 1, 3, 8]",
+  "jar": "oneblock-1.0.0+mc26.3.jar",
+  "sha256": "855d4877a019be3182d61234914f1ef39b773f6cf71bbc0ce3ac3ca09a947759"
+ },
+ {
+  "scenario": "end",
+  "check": "dragon takes damage",
+  "passed": true,
+  "detail": "(200.0, 196.5, 'System chat: Applied 10.0 damage to Ender Dragon')",
+  "jar": "oneblock-1.0.0+mc26.3.jar",
+  "sha256": "855d4877a019be3182d61234914f1ef39b773f6cf71bbc0ce3ac3ca09a947759"
+ },
+ {
+  "scenario": "end",
+  "check": "the dragon dies (death animation finishes and it is removed)",
+  "passed": true,
+  "detail": "",
+  "jar": "oneblock-1.0.0+mc26.3.jar",
+  "sha256": "855d4877a019be3182d61234914f1ef39b773f6cf71bbc0ce3ac3ca09a947759"
+ },
+ {
+  "scenario": "end",
+  "check": "player received experience from the dragon",
+  "passed": true,
+  "detail": "System chat: Alice has the following entity data: 47",
+  "jar": "oneblock-1.0.0+mc26.3.jar",
+  "sha256": "855d4877a019be3182d61234914f1ef39b773f6cf71bbc0ce3ac3ca09a947759"
+ },
+ {
+  "scenario": "end",
+  "check": "info",
+  "passed": true,
+  "detail": "XP orbs still around: 0; server says: System chat: Alice has the following entity data: 47; bot level 47",
+  "jar": "oneblock-1.0.0+mc26.3.jar",
+  "sha256": "855d4877a019be3182d61234914f1ef39b773f6cf71bbc0ce3ac3ca09a947759"
+ },
+ {
+  "scenario": "end",
+  "check": "info",
+  "passed": true,
+  "detail": "End blocks after the kill: {'minecraft:end_stone': 16, 'minecraft:end_portal': 20, 'minecraft:wall_torch': 4, 'minecraft:end_gateway': 1, 'minecraft:obsidian': 50, 'minecraft:dragon_egg': 1}",
+  "jar": "oneblock-1.0.0+mc26.3.jar",
+  "sha256": "855d4877a019be3182d61234914f1ef39b773f6cf71bbc0ce3ac3ca09a947759"
+ },
+ {
+  "scenario": "end",
+  "check": "exit portal is active after the kill",
+  "passed": true,
+  "detail": "20",
+  "jar": "oneblock-1.0.0+mc26.3.jar",
+  "sha256": "855d4877a019be3182d61234914f1ef39b773f6cf71bbc0ce3ac3ca09a947759"
+ },
+ {
+  "scenario": "end",
+  "check": "dragon egg appeared",
+  "passed": true,
+  "detail": "1",
+  "jar": "oneblock-1.0.0+mc26.3.jar",
+  "sha256": "855d4877a019be3182d61234914f1ef39b773f6cf71bbc0ce3ac3ca09a947759"
+ },
+ {
+  "scenario": "end",
+  "check": "the win-game (credits) screen is triggered by the exit portal",
+  "passed": true,
+  "detail": "",
+  "jar": "oneblock-1.0.0+mc26.3.jar",
+  "sha256": "855d4877a019be3182d61234914f1ef39b773f6cf71bbc0ce3ac3ca09a947759"
+ },
+ {
+  "scenario": "end",
+  "check": "after the credits the player is back in the Overworld",
+  "passed": true,
+  "detail": "minecraft:overworld",
+  "jar": "oneblock-1.0.0+mc26.3.jar",
+  "sha256": "855d4877a019be3182d61234914f1ef39b773f6cf71bbc0ce3ac3ca09a947759"
+ },
+ {
+  "scenario": "end",
+  "check": "returns to the world spawn area (vanilla respawn picks a solid column near the start)",
+  "passed": true,
+  "detail": "(34.5, 65.0, 85.5)",
+  "jar": "oneblock-1.0.0+mc26.3.jar",
+  "sha256": "855d4877a019be3182d61234914f1ef39b773f6cf71bbc0ce3ac3ca09a947759"
+ },
+ {
+  "scenario": "end",
   "check": "no errors or exceptions in the server log",
   "passed": true,
   "detail": "[]",
