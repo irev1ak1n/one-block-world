@@ -73,7 +73,7 @@ def run(args):
     for old in out.glob("*"):
         old.unlink()
 
-    jar = ROOT / "dist" / f"oneblock-1.0.0+mc{version}.jar"
+    jar = harness.mod_jar(version)
     server = harness.Server(f"soak-{version}", jar, port=PORTS[version], memory="1536M",
                             properties={"difficulty": "peaceful"}, jvm_args=["-Doneblock.drawLog=true"])
     server.setup(clean=True, config='{"intervalSeconds": 0.5, "autoStart": false}')

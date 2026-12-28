@@ -20,16 +20,39 @@ ROOT = Path(__file__).resolve().parent.parent
 SERVERS = ROOT / "test-servers"
 CACHE = SERVERS / "cache"
 LOADER = "0.20.1"
-TARGETS = {
-    "26.3": {"java": 25, "api": "0.169.0+26.3", "client": "java"},
-    "1.21.1": {"java": 21, "api": "0.116.19+1.21.1", "client": "node"},
-    "1.20.1": {"java": 17, "api": "0.92.13+1.20.1", "client": "node"},
-}
+# The mineflayer name of the closest protocol it knows, for versions it does not list itself.
+CLIENT_NAMES = {"1.20": "1.20.1", "1.20.3": "1.20.4", "1.20.5": "1.20.6", "1.21": "1.21.1", "1.21.2": "1.21.3",
+                "1.21.7": "1.21.8", "1.21.10": "1.21.9"}
+
+
+def _targets():
+    table = json.loads((ROOT / "versions.json").read_text(encoding="utf-8"))
+    return {mc: {"java": row["java"], "api": row["fabricApi"], "client": "java" if mc == "26.3" else "node",
+                 "clientName": CLIENT_NAMES.get(mc, mc), "index": index}
+            for index, (mc, row) in enumerate(table.items())}
+
+
+TARGETS = _targets()
 VERSION = os.environ.get("OB_MC", "26.3")
 if VERSION not in TARGETS:
     raise SystemExit(f"unsupported OB_MC={VERSION}; use one of {', '.join(TARGETS)}")
 TARGET = TARGETS[VERSION]
 FABRIC_API = TARGET["api"]
+
+
+def version_key(version):
+    return tuple(int(part) for part in version.split("."))
+
+
+def mod_jar(version=None):
+    """The jar to test for a version: dist/jars.json (written by tools/package.py) says which shared jar covers it."""
+    version = version or VERSION
+    listing = ROOT / "dist" / "jars.json"
+    if listing.exists():
+        name = json.loads(listing.read_text(encoding="utf-8")).get(version)
+        if name:
+            return ROOT / "dist" / name
+    return ROOT / "dist" / f"oneblock-1.0.0+mc{version}.jar"
 CLASSES = CACHE / "protocol-client-classes"
 
 
@@ -203,7 +226,7 @@ class Server:
 def bot_command(name, port):
     """Command line of the protocol client; the Java one is compiled on first use."""
     if TARGET["client"] == "node":
-        return ["node", str(ROOT / "tools" / "bot" / "client.js"), name, VERSION, str(port)]
+        return ["node", str(ROOT / "tools" / "bot" / "client.js"), name, TARGET["clientName"], str(port)]
     source = ROOT / "tools" / "protocol-client" / "ObClient.java"
     compiled = CLASSES / "ObClient.class"
     classpath = (CACHE / "mcpl-classpath.txt").read_text().strip()

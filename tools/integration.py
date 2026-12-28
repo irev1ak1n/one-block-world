@@ -16,9 +16,9 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 import anvil
-from harness import Bot, Server, ROOT, VERSION, wait_until
+from harness import Bot, Server, ROOT, TARGET, VERSION, mod_jar, version_key, wait_until
 
-JAR = ROOT / "dist" / f"oneblock-1.0.0+mc{VERSION}.jar"
+JAR = mod_jar()
 RESULTS_FILE = ROOT / "test-results" / f"integration-{VERSION}.json"
 OVERWORLD, NETHER, END = "minecraft:overworld", "minecraft:the_nether", "minecraft:the_end"
 
@@ -44,7 +44,7 @@ def jar_path():
 # ---------------------------------------------------------------- server helpers
 
 # every version gets its own folders and ports, so versions can be tested side by side
-PORT_OFFSET = {"26.3": 0, "1.21.1": 10, "1.20.1": 20}[VERSION]
+PORT_OFFSET = TARGET["index"] * 10
 
 
 def start_server(name, mod=True, config=None, port=25599, clean=True, properties=None, seed="8675309"):
@@ -56,9 +56,9 @@ def start_server(name, mod=True, config=None, port=25599, clean=True, properties
 
 # 1.20.1 has neither `tick` nor `execute if loaded`, and its item NBT says Count instead of count.
 # Before 26.x, held items are in HandItems instead of equipment.
-LEGACY_NBT = VERSION == "1.20.1"
-HAS_TICK = VERSION != "1.20.1"
-HAND_ITEMS = VERSION != "26.3"
+LEGACY_NBT = version_key(VERSION) < (1, 20, 5)
+HAS_TICK = version_key(VERSION) >= (1, 20, 3)
+HAND_ITEMS = version_key(VERSION) < (1, 21, 5)
 
 
 def advance(server, ticks, timeout=600):
